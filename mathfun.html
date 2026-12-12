@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Math Fun P4 decimals</title>
+<meta name="claude:search" content="An interactive Primary 4 maths practice app on decimals: tenths, hundredths, thousandths, comparing, rounding, fractions and decimals, and the four operations with decimals including word problems. Pupils type or choose answers, then see the answer with step-by-step column working and long division. A pen scratchpad, saved progress and a review of wrong answers are included.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12141a);--ink:light-dark(#15171c,#eef0f5);--soft:light-dark(#5b6170,#a7adbb);--line:light-dark(#d9dce4,#323745);--card:light-dark(#ffffff,#1b1e26);--tint:light-dark(#f3f5fb,#1f232c);--blue:#1d3fbf;--blue2:light-dark(#2f5fe0,#7d9dff);--sun:#ffc83d;--good:light-dark(#11804a,#4fd18b);--goodbg:light-dark(#e4f6ec,#15301f);--bad:light-dark(#c62d1f,#ff7a6b);--badbg:light-dark(#fdeceb,#3a1a17);--dash:#e0452b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--blue);color:#fff;padding:14px 16px}
+header .in{max-width:900px;margin:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:24px;line-height:1.1;margin:0;font-weight:900;flex:1}
+header h1 small{display:block;font-size:14px;font-weight:600;opacity:.85}
+.hbtn{background:rgba(255,255,255,.15);border:0;border-radius:12px;padding:10px 14px;min-height:44px;color:#fff;font-weight:800}
+main{max-width:900px;margin:auto;padding:16px}
+.btn{border:0;border-radius:14px;padding:12px 18px;min-height:48px;font-weight:800;background:var(--blue2);color:#fff}
+.btn.sec{background:var(--tint);color:var(--ink);border:1.5px solid var(--line)}
+.btn.sun{background:var(--sun);color:#1a1500}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+</style>
+<header><div class="in"><h1 id="ttl">Math Fun · P4<small>Part 1 · Decimals · แบบฝึกหัดทศนิยม</small></h1><button class="hbtn" id="home" hidden>⌂ Home</button></div></header>
+<style>
+.secs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.sc{border:1.5px solid var(--line);border-radius:20px;padding:16px;background:var(--card);display:grid;gap:10px}
+.sc h2{margin:0;font-size:22px;line-height:1.15}
+.sc .sub{color:var(--soft);font-size:14px;font-weight:700}
+.bar{height:12px;border-radius:9px;background:var(--tint);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.stat{font-size:14px;color:var(--soft)}
+.hero{display:grid;gap:8px;margin:4px 0 18px}
+.hero h2{font-size:32px;line-height:1.05;margin:0;font-weight:900}
+.hero p{margin:0;color:var(--soft)}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.qtop b{font-size:15px;color:var(--soft)}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.dots button{width:36px;height:36px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-size:14px;font-weight:800}
+.dots .ok{background:var(--good);border-color:var(--good);color:#fff}
+.dots .wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.dots .fixed{background:var(--goodbg);border-color:var(--good);color:var(--good)}
+.dots .draft{border-color:var(--blue2)}
+.dots .cur{outline:3px solid var(--sun);outline-offset:1px}
+.card{border:1.5px solid var(--line);border-radius:20px;padding:18px;background:var(--card)}
+.qn{font-weight:900;color:var(--blue2);font-size:15px}
+.qt{font-size:20px;font-weight:700;line-height:1.4;margin:4px 0 14px}
+.qt small{display:block;font-size:16px;font-weight:600;color:var(--soft);margin-top:6px}
+.figbox{display:flex;justify-content:center;margin:6px 0 16px}
+.figbox svg{width:100%;max-width:460px;height:auto}
+svg text{fill:var(--ink);font-family:Nunito,system-ui,sans-serif}
+.fig{color:var(--ink)}
+.clues{margin:0 0 14px;padding-left:22px}
+.clues li{margin:4px 0}
+</style>
+<style>
+.opts{display:grid;gap:10px}
+.opts.figs{grid-template-columns:repeat(auto-fill,minmax(min(46%,150px),1fr))}
+.opt{display:flex;align-items:center;gap:10px;text-align:left;border:2px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--card);min-height:52px;font-weight:700;position:relative}
+.figs .opt{flex-direction:column;justify-content:center;text-align:center;padding:10px}
+.opt svg{width:100%;max-width:150px;height:auto}
+.opt.big{font-size:40px;font-weight:900;justify-content:center}
+.opt.sel{border-color:var(--blue2);background:light-dark(#e9efff,#1c2647)}
+.opt.sel::after{content:"✓";position:absolute;top:6px;right:9px;color:var(--blue2);font-weight:900;font-size:18px}
+.opt.good{border-color:var(--good);background:var(--goodbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt.good::after{content:"✓";color:var(--good);position:absolute;top:6px;right:9px;font-weight:900;font-size:18px}
+.opt.bad::after{content:"✗";color:var(--bad);position:absolute;top:6px;right:9px;font-weight:900;font-size:18px}
+.opt.miss{border-color:var(--good);border-style:dashed}
+.blanks{display:grid;gap:12px}
+.blanks.figs{grid-template-columns:repeat(auto-fill,minmax(min(46%,170px),1fr))}
+.bk{border-radius:14px}
+.figs .bk{border:1.5px solid var(--line);padding:10px;text-align:center}
+.bk svg{width:100%;max-width:150px;height:auto}
+.bl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:18px;font-weight:600}
+.figs .bl{justify-content:center}
+input.in,select.in{font-size:18px;font-weight:800;min-height:46px;border:2px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--bg);width:7.5em;text-align:center}
+select.in{width:auto;min-width:6em;text-align:left}
+.in.g{border-color:var(--good);background:var(--goodbg)}
+.in.b{border-color:var(--bad);background:var(--badbg)}
+.fix{font-size:15px;font-weight:800;color:var(--good)}
+table.tb{border-collapse:collapse;width:100%;font-size:16px;min-width:500px}
+.tb th,.tb td{border:1.5px solid var(--line);padding:6px;text-align:center}
+.tb th{background:var(--tint);font-weight:800}
+.tb td:first-child{text-align:left;font-weight:700;background:var(--tint)}
+.tb input.in{width:100%;max-width:5.5em;padding:4px;min-height:40px}
+.tb .fix{display:block;font-size:13px}
+.scroll{overflow-x:auto}
+</style>
+<style>
+.gwrap{display:flex;justify-content:center;margin:4px 0 8px}
+.grid{position:relative;display:grid;border:2px solid var(--ink);touch-action:manipulation;user-select:none}
+.grid .c{border:1px solid light-dark(#b9bfcc,#4a5060);background:var(--bg);aspect-ratio:1;position:relative;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:15px;padding:0}
+.grid .c.g0{background:var(--ink);cursor:default}
+.grid .c.lab{background:#fff2c2;color:#15171c}
+.grid .c.u{background:var(--blue2)}
+.grid .c.miss{box-shadow:inset 0 0 0 4px var(--good);background:var(--goodbg)}
+.grid .c.extra{background:var(--bad)}
+.grid .c.extra::after{content:"✗";color:#fff}
+.grid .c.okc{background:var(--good)}
+.grid svg.ln{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.legend{font-size:14px;color:var(--soft);text-align:center}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin:0 4px 0 10px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;justify-content:space-between}
+.fb{margin-top:16px;border-radius:16px;padding:14px 16px;border:2px solid}
+.fb.ok{border-color:var(--good);background:var(--goodbg)}
+.fb.no{border-color:var(--bad);background:var(--badbg)}
+.fb h3{margin:0 0 6px;font-size:20px}
+.fb.ok h3{color:var(--good)}.fb.no h3{color:var(--bad)}
+.ex{line-height:1.6}
+.ex p{margin:6px 0}
+.ex ul,.ex ol{margin:6px 0;padding-left:22px}
+.ex b{color:var(--ink)}
+table.mul{font-family:ui-monospace,Menlo,monospace;font-size:22px;border-collapse:collapse;margin:8px 0}
+.mul td{width:1.3em;text-align:center;padding:0 2px}
+.mul .cr td{font-size:14px;color:var(--bad);font-weight:800;height:18px}
+.mul .rs td{border-top:2px solid var(--ink);font-weight:900;color:var(--blue2)}
+</style>
+<style>
+.pad{margin-top:18px;border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
+.ptools{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:8px;background:var(--tint);border-bottom:1.5px solid var(--line)}
+.ptools b{font-size:15px;margin-right:auto;padding-left:4px}
+.ptools button{min-width:44px;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:800;font-size:15px;padding:0 10px}
+.ptools button.on{border-color:var(--blue2);box-shadow:inset 0 0 0 2px var(--blue2)}
+.ptools .sw{width:22px;height:22px;border-radius:50%;display:inline-block;vertical-align:middle}
+.pbox{position:relative;overflow:hidden;background-color:#fff;background-image:linear-gradient(#dfe5f2 1px,transparent 1px),linear-gradient(90deg,#dfe5f2 1px,transparent 1px);background-size:28px 28px}
+.pbox canvas{position:absolute;left:0;top:0;width:100%;touch-action:none;display:block}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
+.modal .card{max-width:420px;width:100%}
+.mlist{display:grid;gap:8px}
+.mi{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--card);text-align:left;min-height:52px;width:100%}
+.mi .tag{font-size:12px;font-weight:800;border-radius:8px;padding:2px 8px;color:#fff;background:var(--bad);white-space:nowrap}
+.mi .tag.f{background:var(--good)}
+.big{font-size:44px;font-weight:900;line-height:1}
+.note{font-size:14px;color:var(--soft);margin-top:18px}
+</style>
+<main id="app"></main>
+<script>
+{
+/* ---------- storage ---------- */
+const KEY='p4-mathfun1-v1';
+let S={ans:{},pad:{},view:{v:'home'},tool:{c:'#15171c',er:false,po:false}};
+try{const t=localStorage.getItem(KEY);if(t)Object.assign(S,JSON.parse(t))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- drawing helpers ---------- */
+const sv=(inner,vb='0 0 120 100')=>`<svg class="fig" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+const P=(pts,f='none')=>`<polygon points="${pts}" fill="${f}" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>`;
+const L=(x1,y1,x2,y2,d)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" stroke-width="2.2" ${d?'stroke-dasharray="4 4"':''}/>`;
+const DL=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#e0452b" stroke-width="2.4" stroke-dasharray="5 4"/>`;
+const T=(x,y,t,s=12,a='middle')=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="800" text-anchor="${a}">${t}</text>`;
+const F={
+ trap:P('20,80 100,80 80,25 40,25'),
+ rtri:P('30,85 30,15 78,85'),
+ arrowUp:P('60,10 95,45 75,45 75,90 45,90 45,45 25,45'),
+ letF:P('35,10 90,10 90,25 52,25 52,42 80,42 80,57 52,57 52,90 35,90'),
+ para:P('12,80 42,20 108,20 78,80'),
+ heart:`<path d="M60 88 C22 62 10 38 28 22 C42 11 56 18 60 30 C64 18 78 11 92 22 C110 38 98 62 60 88Z" fill="none" stroke="currentColor" stroke-width="2.5"/>`,
+ square:P('25,15 95,15 95,85 25,85'),
+ rect:P('12,28 108,28 108,72 12,72'),
+ iso:P('60,10 95,88 25,88'),
+ equi:P('60,12 104,88 16,88'),
+ letE:P('30,10 90,10 90,26 48,26 48,42 80,42 80,58 48,58 48,74 90,74 90,90 30,90'),
+ arrowR:P('10,40 66,40 66,18 110,50 66,82 66,60 10,60'),
+};
+/* cuboid helper */
+function box(x,y,w,h,dx,dy){const A=[x,y],B=[x+w,y],C=[x+w,y+h],D=[x,y+h],a=[x+dx,y-dy],b=[x+w+dx,y-dy],c=[x+w+dx,y+h-dy],d=[x+dx,y+h-dy];
+ const l=(p,q,dd)=>L(p[0],p[1],q[0],q[1],dd);
+ return l(A,B)+l(B,C)+l(C,D)+l(D,A)+l(A,a)+l(B,b)+l(C,c)+l(a,b)+l(b,c)+l(D,d,1)+l(d,a,1)+l(d,c,1);}
+const SOL={
+ cube:sv(box(22,38,52,52,26,24)),
+ cuboid:sv(box(10,45,72,38,26,20)),
+ cyl:sv(`<ellipse cx="60" cy="20" rx="34" ry="10" fill="none" stroke="currentColor" stroke-width="2.2"/>`+L(26,20,26,80)+L(94,20,94,80)+`<path d="M26 80 A34 10 0 0 0 94 80" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M26 80 A34 10 0 0 1 94 80" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 4"/>`),
+ cone:sv(L(60,8,25,82)+L(60,8,95,82)+`<path d="M25 82 A35 10 0 0 0 95 82" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M25 82 A35 10 0 0 1 95 82" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 4"/>`),
+ pyr:sv(L(15,82,80,82)+L(80,82,106,62)+L(60,10,15,82)+L(60,10,80,82)+L(60,10,106,62)+L(60,10,41,62,1)+L(15,82,41,62,1)+L(41,62,106,62,1)),
+ prism:sv(P('14,88 56,88 35,52')+L(35,52,85,24)+L(56,88,106,60)+L(85,24,106,60)+L(14,88,64,60,1)+L(64,60,106,60,1)+L(64,60,85,24,1)),
+};
+function net(cells){const s=18,xs=cells.map(c=>c[0]),ys=cells.map(c=>c[1]),w=(Math.max(...xs)+1)*s,h=(Math.max(...ys)+1)*s;
+ return sv(cells.map(([x,y])=>`<rect x="${x*s+2}" y="${y*s+2}" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2"/>`).join(''),`0 0 ${w+4} ${h+4}`);}
+
+/* charts */
+function chart(c){
+ const W=c.w||400,H=c.h||260,Lx=c.yl?58:44,R=W-14,Tp=34,B=H-(c.xl?48:30);
+ const sy=v=>B-(v/c.max)*(B-Tp),n=c.x.length,bw=(R-Lx)/n,cx=i=>Lx+bw*(i+.5);
+ let s=`<text x="${(Lx+R)/2}" y="18" font-size="15" font-weight="900" text-anchor="middle">${c.t}</text>`;
+ const mi=c.minor||c.step;
+ for(let v=0;v<=c.max+1e-9;v+=mi){const y=sy(v),mj=Math.abs(v/c.step-Math.round(v/c.step))<1e-9;
+  s+=`<line x1="${Lx-(mj?6:3)}" x2="${Lx}" y1="${y}" y2="${y}" stroke="currentColor" stroke-width="1.5"/>`;
+  if(mj){s+=`<line x1="${Lx}" x2="${R}" y1="${y}" y2="${y}" stroke="currentColor" stroke-opacity=".13"/>`+T(Lx-9,y+4,v,12,'end')}}
+ if(c.guide!==false)c.y.forEach((v,i)=>{if(v>0)s+=`<line x1="${Lx}" x2="${cx(i)}" y1="${sy(v)}" y2="${sy(v)}" stroke="currentColor" stroke-opacity=".55" stroke-dasharray="3 3"/>`});
+ if(c.type==='bar')c.y.forEach((v,i)=>{s+=`<rect x="${cx(i)-bw*.28}" y="${sy(v)}" width="${bw*.56}" height="${B-sy(v)}" fill="#5b6fb8"/>`});
+ else{s+=`<polyline points="${c.y.map((v,i)=>cx(i)+','+sy(v)).join(' ')}" fill="none" stroke="currentColor" stroke-width="2.4"/>`;
+  c.y.forEach((v,i)=>{s+=`<circle cx="${cx(i)}" cy="${sy(v)}" r="4" fill="currentColor"/><line x1="${cx(i)}" x2="${cx(i)}" y1="${B}" y2="${B+5}" stroke="currentColor" stroke-width="1.5"/>`})}
+ c.x.forEach((t,i)=>{s+=T(cx(i),B+19,t,12)});
+ s+=`<line x1="${Lx}" y1="${Tp-6}" x2="${Lx}" y2="${B}" stroke="currentColor" stroke-width="2"/><line x1="${Lx}" y1="${B}" x2="${R}" y2="${B}" stroke="currentColor" stroke-width="2"/>`;
+ if(c.yl)s+=`<text transform="translate(14 ${(Tp+B)/2}) rotate(-90)" font-size="12" font-weight="800" text-anchor="middle">${c.yl}</text>`;
+ if(c.xl)s+=T((Lx+R)/2,H-8,c.xl,12);
+ return `<svg class="fig" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+}
+
+/* ---------- multiplication working ---------- */
+function mulTable(a,b){const ds=String(a).split('').map(Number),n=ds.length;let carry=0,carries=[],res=[],steps=[];
+ for(let i=n-1;i>=0;i--){const v=ds[i]*b+carry,pl=['ones','tens','hundreds','thousands','ten thousands'][n-1-i];
+  steps.push(`<li><b>${pl}:</b> ${ds[i]} × ${b}${carry?` + ${carry} (carried)`:''} = ${v}. Write <b>${v%10}</b>${Math.floor(v/10)?`, carry <b>${Math.floor(v/10)}</b>`:''}.</li>`);
+  carries[i]=carry;res.unshift(v%10);carry=Math.floor(v/10);}
+ if(carry){res.unshift(carry);steps.push(`<li>Nothing left to multiply, so write the carried <b>${carry}</b> in front.</li>`)}
+ const W=Math.max(res.length,n+1),pad=(arr,len)=>Array(len-arr.length).fill('').concat(arr);
+ const cr=pad(ds.map((_,i)=>i<n-1&&carries[i+1]?carries[i+1]:'').concat(['']).slice(1),W);
+ /* carry shown above the digit it is added to */
+ const crow=pad(ds.map((_,i)=>carries[i]||''),W);
+ const row=a=>'<tr>'+a.map(x=>`<td>${x}</td>`).join('')+'</tr>';
+ const t=`<table class="mul"><tr class="cr">${crow.map(x=>`<td>${x}</td>`).join('')}</tr>${row(pad(ds,W))}${row(pad(['×',b],W))}<tr class="rs">${pad(res,W).map(x=>`<td>${x}</td>`).join('')}</tr></table>`;
+ return {t,steps:`<ol>${steps.join('')}</ol>`,v:a*b};}
+function mulEx(a,b){const m=mulTable(a,b);return `<p>Line up the numbers and multiply each digit by <b>${b}</b>, starting from the ones. Small red numbers are the carries.</p>${m.t}${m.steps}<p>So ${a} × ${b} = <b>${m.v}</b>.</p><p>Check: ${a} is about ${Math.round(a/1000)*1000}, and ${Math.round(a/1000)*1000} × ${b} = ${Math.round(a/1000)*1000*b}, which is close to ${m.v}. ✓</p>`;}
+function tensEx(x,y){/* y is a multiple of 10 */const t=y/10,m=mulTable(x,t);
+ return `<p>${y} = ${t} × 10, so ${x} × ${y} = ${x} × ${t} × 10.</p><p><b>Step 1:</b> work out ${x} × ${t}.</p>${m.t}${m.steps}<p><b>Step 2:</b> multiply by 10 by adding a zero: ${m.v} × 10 = <b>${m.v*10}</b>.</p>`;}
+
+const mir=(l,R,C)=>([r,c])=>l.t==='v'?[r,2*l.at-1-c]:l.t==='h'?[2*l.at-1-r,c]:l.t==='d'?[c,r]:[R-1-c,C-1-r];
+const k=([r,c])=>r+','+c;
+function gridTarget(G){const m=mir(G.line,G.rows,G.cols),s=new Set(G.given.map(k));G.given.forEach(p=>s.add(k(m(p))));return s;}
+/* ---------- questions ---------- */
+const SECS=[
+ {id:'dA',name:'9A Tenths',sub:'Place value to hundreds, renaming tenths'},
+ {id:'dB',name:'9B Hundredths',sub:'Renaming, place value, number lines'},
+ {id:'dC',name:'9C Thousandths',sub:'Renaming, value of digits, puzzles'},
+ {id:'dD',name:'9D Compare & order',sub:'Comparing, ordering, number patterns'},
+ {id:'dE',name:'9E Rounding',sub:'Whole number, 1 and 2 decimal places'},
+ {id:'dF',name:'9F Fractions & decimals',sub:'Converting both ways, comparing'},
+ {id:'oA',name:'10A Add & subtract',sub:'Up to 3 decimal places'},
+ {id:'oB',name:'10B Word problems + −',sub:'Two-step problems'},
+ {id:'oC',name:'10C Multiply & divide',sub:'× ÷ by 1-digit, rounding answers'},
+ {id:'oD',name:'10D Word problems × ÷',sub:'Two-step problems'},
+];
+const Q=[],cnt={};
+const add=(sec,o)=>{cnt[sec]=(cnt[sec]||0)+1;Q.push(Object.assign({sec,id:sec+cnt[sec]},o))};
+const YN=['Yes','No'];
+/* ---------- decimal helpers ---------- */
+const dpOf=s=>(String(s).split('.')[1]||'').length;
+const toI=(s,D)=>Math.round(Number(s)*10**D);
+const fx=(n,D)=>{let s=String(Math.abs(n)).padStart(D+1,'0');return (n<0?'-':'')+(D?s.slice(0,-D)+'.'+s.slice(-D):s)};
+const clean=s=>String(s).includes('.')?String(s).replace(/\.?0+$/,''):String(s);
+const PL=(p,D)=>p<D?['tenths','hundredths','thousandths'][D-1-p]:['ones','tens','hundreds','thousands'][p-D];
+function colTab(rows,res,carry){/* rows: [[sym,str]] all same dp */
+ const W=Math.max(...rows.map(r=>r[1].length),res.length)+1;
+ const cells=s=>Array(W-s.length).fill('').concat(s.split(''));
+ const tr=(a,c='')=>`<tr class="${c}">`+a.map(x=>`<td>${x}</td>`).join('')+'</tr>';
+ let h='';if(carry){const cr=Array(W).fill('');carry.forEach((v,i)=>{if(v)cr[i]=v});h+=tr(cr,'cr')}
+ rows.forEach(([s,str])=>{const c=cells(str);if(s)c[0]=s;h+=tr(c)});
+ return `<table class="mul">${h}<tr class="rs">${cells(res).map(x=>`<td>${x}</td>`).join('')}</tr></table>`;}
+const digs=s=>s.replace('.','').split('').map(Number).reverse();/* p=0 is right-most digit */
+const cIdx=(p,D,W)=>W-1-(p<D?p:p+1);
+function addEx(...nums){const D=Math.max(...nums.map(dpOf)),I=nums.map(x=>toI(x,D)),sum=I.reduce((a,b)=>a+b,0),S=I.map(n=>fx(n,D)),R=fx(sum,D);
+ const W=Math.max(...S.map(s=>s.length),R.length)+1,carry=Array(W).fill('');const ds=S.map(digs),n=Math.max(...ds.map(d=>d.length));let c=0;
+ for(let p=0;p<n;p++){if(c)carry[cIdx(p,D,W)]=c;const t=ds.reduce((a,d)=>a+(d[p]||0),0)+c;c=Math.floor(t/10)}if(c)carry[cIdx(n,D,W)]=c;
+ const pad=nums.some(x=>dpOf(x)<D);const est=nums.reduce((a,x)=>a+Math.round(Number(x)),0);
+ return {v:clean(R),ex:`<p>Line up the <b>decimal points</b>.${pad?` Write extra 0s so every number has ${D} decimal places.`:''} Add from the right. When a column makes 10 or more, rename and carry (small red numbers).</p>${colTab(S.map((s,i)=>[i?'+':'',s]),R,carry)}<p>So ${nums.join(' + ')} = <b>${clean(R)}</b>.</p><p>Check: about ${nums.map(x=>Math.round(Number(x))).join(' + ')} = ${est}, close to ${clean(R)} ✓</p>`};}
+function subEx(a,b){const D=Math.max(dpOf(a),dpOf(b)),A=toI(a,D),B=toI(b,D),R=fx(A-B,D),SA=fx(A,D),SB=fx(B,D);
+ const da=digs(SA),db=digs(SB),notes=[];let br=0;
+ for(let p=0;p<da.length;p++){const top=da[p]-br,bot=db[p]||0,one=PL(p+1,D).replace(/s$/,'');if(top<0){notes.push(`<li><b>${PL(p,D)}:</b> this 0 gave 1 away, so first rename 1 ${one} as 10 ${PL(p,D)}. Now there are 9: 9 − ${bot} = ${9-bot}.</li>`);br=1}else if(top<bot){notes.push(`<li><b>${PL(p,D)}:</b> ${top} is smaller than ${bot}, so rename 1 ${one} as 10 ${PL(p,D)}: ${top+10} − ${bot} = ${top+10-bot}.</li>`);br=1}else{if(bot||top)notes.push(`<li><b>${PL(p,D)}:</b> ${top} − ${bot} = ${top-bot}.</li>`);br=0}}
+ const pad=dpOf(a)<D||dpOf(b)<D;
+ return {v:clean(R),ex:`<p>Line up the <b>decimal points</b>.${pad?` Write extra 0s so both numbers have ${D} decimal places.`:''} Subtract from the right.</p>${colTab([['',SA],['−',SB]],R)}<ol>${notes.join('')}</ol><p>So ${a} − ${b} = <b>${clean(R)}</b>.</p><p>Check by adding back: ${clean(R)} + ${b} = ${a} ✓</p>`};}
+function mulEx(a,b){const D=dpOf(a),A=toI(a,D),m=mulTable(A,b),R=fx(A*b,D);
+ return {v:clean(R),ex:`<p>Multiply as if there were no decimal point: ${A} × ${b}.</p>${m.t}${m.steps}<p>${a} has <b>${D}</b> decimal place${D>1?'s':''}, so the answer also has ${D}: ${A*b} → <b>${R}</b>${clean(R)!==R?` = <b>${clean(R)}</b>`:''}.</p><p>Check: about ${Math.round(Number(a))} × ${b} = ${Math.round(Number(a))*b}, close to ${clean(R)} ✓</p>`};}
+function divEx(a,b,extra=0,round){let [ip,fp=''] =String(a).split('.');fp=fp.padEnd(Math.max(fp.length,extra),'0');
+ const ds=(ip+fp).split('').map(Number),pt=ip.length;let r=0,q=[],st=[];
+ ds.forEach((d,i)=>{const cur=r*10+d,qd=Math.floor(cur/b);r=cur-qd*b;q.push(qd);
+  st.push(`<li>${i?`Bring down ${d} → ${cur}`:`Start with ${cur}`}. ${cur} ÷ ${b} = <b>${qd}</b>${r?`, remainder ${r}`:''}${qd===0&&i>=pt?' — <b>write 0</b> in the quotient!':''}${i===pt-1&&fp?' · then put the decimal point in the quotient':''}</li>`)});
+ let qs=q.slice(0,pt).join('').replace(/^0+(?=\d)/,'')+(fp?'.'+q.slice(pt).join(''):'');
+ let h=`<p>Long division: ${a}${fp.length>dpOf(a)?` (write it as ${ip}.${fp})`:''} ÷ ${b}.</p><ol>${st.join('')}</ol><p>${a} ÷ ${b} = <b>${clean(qs)}</b>${r?' (and it keeps going)':''}.</p>`;
+ let v=clean(qs);
+ if(round!==undefined){const n=Number(qs),rv=(Math.round(n*10**round+1e-9)/10**round).toFixed(round);h+=`<p>We stopped at ${extra} decimal places so we can round to ${round}: ${qs} ≈ <b>${rv}</b> (look at the next digit: ${qs[qs.length-1]} is ${Number(qs[qs.length-1])>=5?'5 or more, so round up':'less than 5, so keep'}).</p>`;v=rv}
+ else h+=`<p>Check: ${clean(qs)} × ${b} = ${a} ✓</p>`;
+ return {v,ex:h};}
+function nline(lo,hi,n,arrows,labs){const x=v=>20+(v-lo)/(hi-lo)*360,step=(hi-lo)/n;let s=`<line x1="10" y1="60" x2="390" y2="60" stroke="currentColor" stroke-width="2"/>`;
+ for(let i=0;i<=n;i++){const v=lo+i*step,big=labs.some(l=>Math.abs(l-v)<1e-9);s+=`<line x1="${x(v)}" x2="${x(v)}" y1="${big?50:54}" y2="${big?70:66}" stroke="currentColor" stroke-width="${big?2:1.4}"/>`;if(big)s+=T(x(v),88,clean(v.toFixed(4)),13)}
+ arrows.forEach(([v,t])=>{s+=`<rect x="${x(v)-13}" y="4" width="26" height="22" rx="5" fill="#fff2c2" stroke="currentColor"/>`+T(x(v),20,t,13)+`<line x1="${x(v)}" x2="${x(v)}" y1="27" y2="50" stroke="currentColor" stroke-width="1.6"/><path d="M${x(v)-4} 45 L${x(v)} 52 L${x(v)+4} 45" fill="currentColor"/>`});
+ return sv(s,'0 0 400 96');}
+const num=(q,a,o={})=>Object.assign({pre:q,a:[String(a)]},o);
+const calc=(sec,label,r,o={})=>add(sec,Object.assign({type:'fill',calc:1,q:`Work it out. Show your working in the scratchpad.<br><span style="font-size:26px">${label} = ?</span>`,blanks:[{pre:'Answer:',a:[r.v]}],ex:r.ex},o));
+const plc=['ones','tens','hundreds','tenths','hundredths','thousandths'];
+
+/* ===== 9A TENTHS (harder) ===== */
+add('dA',{type:'fill',q:'Write each as a decimal.',blanks:[num('(a) 4 hundreds 3 tens 7 ones 6 tenths =',437.6),num('(b) 9 hundreds 5 ones 2 tenths =',905.2),num('(c) 6 tens 8 tenths =',60.8)],
+ ex:`<ol type="a"><li>400 + 30 + 7 + 0.6 = <b>437.6</b></li><li>900 + 5 + 0.2 = <b>905.2</b> (no tens, so write 0 in the tens place)</li><li>60 + 0.8 = <b>60.8</b> (no ones, so write 0 in the ones place)</li></ol>`});
+add('dA',{type:'fill',q:'Fill in the blanks.',blanks:[num('(a) 506.8 = 500 +',6,{post:'+ 0.8'}),num('(b) 730.4 = 700 + 30 +',0.4),num('(c) 82.3 = 80 + 2 +',0.3),num('(d) 1000 + 9 + 0.9 =',1009.9)],
+ ex:`<ol type="a"><li>506.8 = 500 + <b>6</b> + 0.8</li><li>730.4 = 700 + 30 + <b>0.4</b> (0 ones)</li><li>82.3 = 80 + 2 + <b>0.3</b></li><li>1000 + 9 + 0.9 = <b>1009.9</b></li></ol>`});
+add('dA',{type:'fill',q:'Look at the number <b>382.7</b>.',blanks:[{pre:'(a) The digit 7 is in the',ch:plc,a:['tenths'],post:'place.'},num('(b) The value of the digit 7 is',0.7),{pre:'(c) The digit 8 stands for 8',ch:plc,a:['tens'],post:'.'},num('(d) The value of the digit 3 is',300)],
+ ex:`<p>3 hundreds · 8 tens · 2 ones · 7 tenths.</p><ol type="a"><li>7 is in the <b>tenths</b> place.</li><li>Its <b>value</b> is 7 tenths = <b>0.7</b>. (Not 0.700 or 7 — the value is how much it is worth.)</li><li>8 stands for 8 <b>tens</b> (= 80).</li><li>3 is in the hundreds place, so its value is <b>300</b>.</li></ol>`});
+add('dA',{type:'fill',calc:1,q:'Rename and write as a decimal.',blanks:[num('(a) 3 tens 14 ones 25 tenths =',46.5),num('(b) 5 ones 32 tenths =',8.2),num('(c) 1 ten 18 tenths =',11.8)],
+ ex:`<ol type="a"><li>3 tens = 30, 14 ones = 14, 25 tenths = 2.5 → 30 + 14 + 2.5 = <b>46.5</b></li><li>32 tenths = 3.2 → 5 + 3.2 = <b>8.2</b></li><li>18 tenths = 1.8 → 10 + 1.8 = <b>11.8</b></li></ol><p>Remember: 10 tenths = 1 one.</p>`});
+add('dA',{type:'fill',calc:1,q:'Fill in the blanks.',blanks:[num('(a) 72.4 = 6 tens',12,{post:'ones 4 tenths'}),num('(b) 9.3 = 8 ones',13,{post:'tenths'}),num('(c) 50.6 = 4 tens 9 ones',16,{post:'tenths'})],
+ ex:`<ol type="a"><li>6 tens = 60. 72.4 − 60 − 0.4 = 12 → <b>12</b> ones.</li><li>9.3 − 8 = 1.3 = <b>13</b> tenths.</li><li>4 tens 9 ones = 49. 50.6 − 49 = 1.6 = <b>16</b> tenths.</li></ol>`});
+add('dA',{type:'fill',q:'Write the decimal at each arrow.',fig:nline(12,13.5,15,[[12.3,'A'],[12.9,'B'],[13.4,'C']],[12,13]),blanks:[num('A =',12.3),num('B =',12.9),num('C =',13.4)],
+ ex:`<p>From 12 to 13 there are 10 small steps, so each step is <b>0.1</b>.</p><ul><li>A is 3 steps after 12 → <b>12.3</b></li><li>B is 1 step before 13 → <b>12.9</b></li><li>C is 4 steps after 13 → <b>13.4</b></li></ul>`});
+add('dA',{type:'fill',calc:1,q:'Ali has <b>2</b> tens discs, <b>13</b> ones discs and <b>16</b> tenths discs. What decimal do the discs show?',blanks:[num('The decimal is',34.6)],
+ ex:`<p>20 + 13 + 1.6 = <b>34.6</b>. (16 tenths = 1 one and 6 tenths.)</p>`});
+add('dA',{type:'fill',calc:1,q:'Three beakers each hold up to 1 ℓ. They contain <b>0.7 ℓ</b>, <b>0.8 ℓ</b> and <b>0.6 ℓ</b> of water. What is the total volume?',blanks:[num('Total =',2.1,{post:'ℓ'})],
+ ex:`<p>7 tenths + 8 tenths + 6 tenths = 21 tenths = <b>2.1 ℓ</b>.</p>`});
+add('dA',{type:'mc',q:'Which is <b>NOT</b> equal to 40.4?',opts:[{id:'a',t:'4 tens 4 tenths'},{id:'b',t:'40 ones 4 tenths'},{id:'c',t:'404 tenths'},{id:'d',t:'4 tens 4 ones'}],ans:'d',
+ ex:`<ul><li>4 tens 4 tenths = 40 + 0.4 = 40.4 ✓</li><li>40 ones 4 tenths = 40.4 ✓</li><li>404 tenths = 40.4 ✓ (10 tenths = 1)</li><li><b>4 tens 4 ones = 44</b> ✗ — not equal.</li></ul>`});
+add('dA',{type:'fill',q:'Fill in the missing digits.',blanks:[num('(a) 60 + 0.5 = 6□.5 → □ =',0),num('(b) 200 + 8 + 0.3 = 2□8.3 → □ =',0),num('(c) 300 + 40 + 0.9 = 34□.9 → □ =',0)],
+ ex:`<p>When a place has nothing, we write <b>0</b> to hold the place.</p><ol type="a"><li>60.5 → <b>0</b> ones</li><li>208.3 → <b>0</b> tens</li><li>340.9 → <b>0</b> ones</li></ol>`});
+
+/* ===== 9B HUNDREDTHS → thousandths-level thinking ===== */
+add('dB',{type:'fill',q:'Write each as a decimal.',blanks:[num('(a) 5 tens 3 ones 8 hundredths =',53.08),num('(b) 1 hundred 6 tenths 4 hundredths =',100.64),num('(c) 7 tens 9 hundredths =',70.09)],
+ ex:`<ol type="a"><li>50 + 3 + 0.08 = <b>53.08</b> (0 tenths)</li><li>100 + 0.6 + 0.04 = <b>100.64</b></li><li>70 + 0.09 = <b>70.09</b></li></ol>`});
+add('dB',{type:'fill',calc:1,q:'Rename and write as a decimal.',blanks:[num('(a) 6 ones 15 tenths 23 hundredths =',7.73),num('(b) 2 ones 9 tenths 14 hundredths =',3.04),num('(c) 37 tenths 58 hundredths =',4.28)],
+ ex:`<ol type="a"><li>6 + 1.5 + 0.23 = <b>7.73</b></li><li>2 + 0.9 + 0.14 = <b>3.04</b></li><li>3.7 + 0.58 = <b>4.28</b></li></ol>`});
+add('dB',{type:'fill',calc:1,q:'Fill in the blanks.',blanks:[num('(a) 4.37 = 3 ones',137,{post:'hundredths'}),num('(b) 8.06 = 7 ones 9 tenths',16,{post:'hundredths'}),num('(c) 2.4 =',240,{post:'hundredths'})],
+ ex:`<ol type="a"><li>4.37 − 3 = 1.37 = <b>137</b> hundredths.</li><li>7 ones 9 tenths = 7.9. 8.06 − 7.9 = 0.16 = <b>16</b> hundredths.</li><li>1 one = 100 hundredths, 0.4 = 40 hundredths → 200 + 40 = <b>240</b>.</li></ol>`});
+add('dB',{type:'fill',q:'Look at the number <b>905.46</b>.',blanks:[num('(a) The value of the digit 6 is',0.06),{pre:'(b) The digit 4 is in the',ch:plc,a:['tenths'],post:'place.'},num('(c) The value of the digit 5 is',5),{pre:'(d) The digit 0 is in the',ch:plc,a:['tens'],post:'place.'}],
+ ex:`<p>9 hundreds · 0 tens · 5 ones · 4 tenths · 6 hundredths.</p><ol type="a"><li>6 hundredths = <b>0.06</b></li><li>4 is in the <b>tenths</b> place.</li><li>5 ones = <b>5</b></li><li>0 is in the <b>tens</b> place.</li></ol>`});
+add('dB',{type:'fill',q:'Fill in the blanks.',blanks:[num('(a) 70.05 = 70 +',0.05),num('(b) 12.79 = 10 + 2 + 0.7 +',0.09),num('(c) 300 + 0.01 =',300.01),num('(d) 48.6 = 40 + 8 + 0.5 +',0.1)],
+ ex:`<ol type="a"><li><b>0.05</b></li><li><b>0.09</b></li><li><b>300.01</b></li><li>48.6 − 48.5 = <b>0.1</b> (a trick: the parts can be split differently!)</li></ol>`});
+add('dB',{type:'fill',q:'Write the decimal at each arrow.',fig:nline(8.9,9.1,20,[[8.94,'A'],[8.99,'B'],[9.06,'C']],[8.9,9,9.1]),blanks:[num('A =',8.94),num('B =',8.99),num('C =',9.06)],
+ ex:`<p>From 8.9 to 9 there are 10 steps, so each step is <b>0.01</b>.</p><ul><li>A: 8.9 + 0.04 = <b>8.94</b></li><li>B: one step before 9 → <b>8.99</b></li><li>C: 9 + 0.06 = <b>9.06</b></li></ul>`});
+add('dB',{type:'fill',calc:1,q:'Mia has 2 ones discs, 5 tenths discs and some hundredths discs. The discs show <b>3.12</b>. How many hundredths discs does she have?',blanks:[num('',62,{post:'hundredths discs'})],
+ ex:`<p>2 ones + 5 tenths = 2.5. 3.12 − 2.5 = 0.62 = <b>62</b> hundredths.</p>`});
+add('dB',{type:'mc',q:'Which is equal to <b>6.05</b>?',opts:[{id:'a',t:'6 ones 5 tenths'},{id:'b',t:'6 ones 5 hundredths'},{id:'c',t:'60 tenths 50 hundredths'},{id:'d',t:'605 tenths'}],ans:'b',
+ ex:`<ul><li>6 ones 5 tenths = 6.5 ✗</li><li><b>6 ones 5 hundredths = 6.05</b> ✓</li><li>60 tenths 50 hundredths = 6 + 0.5 = 6.5 ✗</li><li>605 tenths = 60.5 ✗</li></ul>`});
+add('dB',{type:'fill',calc:1,q:'How many?',blanks:[num('(a) There are',35,{post:'hundredths in 0.35.'}),num('(b) There are',102,{post:'hundredths in 1.02.'}),num('(c) 470 hundredths =',4.7)],
+ ex:`<ol type="a"><li>0.35 = <b>35</b> hundredths</li><li>1.02 = 100 + 2 = <b>102</b> hundredths</li><li>470 ÷ 100 = <b>4.7</b></li></ol>`});
+add('dB',{type:'fill',q:'A decimal has 2 decimal places. Its digits are 4, 0, 7 and 1 (each used once). What is…',blanks:[num('(a) the greatest such decimal?',74.1,{exact:1,a:['74.10']}),num('(b) the smallest such decimal?',10.47)],
+ ex:`<ol type="a"><li>Put the biggest digits in the biggest places: <b>74.10</b>.</li><li>The number cannot start with 0, so the smallest is <b>10.47</b>.</li></ol>`});
+
+/* ===== 9C THOUSANDTHS (harder) ===== */
+add('dC',{type:'fill',q:'Write each as a decimal.',blanks:[num('(a) 3 tens 7 tenths 4 thousandths =',30.704),num('(b) 2 hundreds 5 hundredths 6 thousandths =',200.056),num('(c) 9 ones 1 thousandth =',9.001)],
+ ex:`<ol type="a"><li>30 + 0.7 + 0.004 = <b>30.704</b></li><li>200 + 0.05 + 0.006 = <b>200.056</b></li><li>9 + 0.001 = <b>9.001</b></li></ol>`});
+add('dC',{type:'fill',calc:1,q:'Rename and write as a decimal.',blanks:[num('(a) 2 ones 13 tenths 24 hundredths 35 thousandths =',3.575),num('(b) 4 ones 18 hundredths 26 thousandths =',4.206)],
+ ex:`<ol type="a"><li>2 + 1.3 + 0.24 + 0.035 = <b>3.575</b></li><li>4 + 0.18 + 0.026 = <b>4.206</b></li></ol>`});
+add('dC',{type:'fill',calc:1,q:'Fill in the blanks.',blanks:[num('(a) 8.406 = 8 ones 3 tenths',106,{post:'thousandths'}),num('(b) 5.12 = 5 ones',120,{post:'thousandths'}),num('(c) 7.2 =',7200,{post:'thousandths'})],
+ ex:`<ol type="a"><li>8.406 − 8.3 = 0.106 = <b>106</b> thousandths.</li><li>0.12 = 0.120 = <b>120</b> thousandths.</li><li>1 = 1000 thousandths, so 7.2 = 7200 thousandths.</li></ol>`});
+add('dC',{type:'fill',q:'Look at the number <b>64.037</b>.',blanks:[num('(a) The value of the digit 3 is',0.03),num('(b) The value of the digit 7 is',0.007),{pre:'(c) The digit 0 is in the',ch:plc,a:['tenths'],post:'place.'},{pre:'(d) The digit 6 stands for 6',ch:plc,a:['tens'],post:'.'}],
+ ex:`<p>6 tens · 4 ones · 0 tenths · 3 hundredths · 7 thousandths.</p><ol type="a"><li><b>0.03</b></li><li><b>0.007</b></li><li><b>tenths</b></li><li><b>tens</b></li></ol>`});
+add('dC',{type:'fill',q:'Fill in the blanks.',blanks:[num('(a) 12.345 = 12 + 0.3 +',0.04,{post:'+ 0.005'}),num('(b) 60.809 = 60 + 0.8 +',0.009),num('(c) 4 + 0.07 + 0.002 =',4.072)],
+ ex:`<ol type="a"><li><b>0.04</b></li><li><b>0.009</b> (0 hundredths)</li><li><b>4.072</b> (0 tenths)</li></ol>`});
+add('dC',{type:'fill',q:'Write the decimal at each arrow.',fig:nline(0.99,1.01,20,[[0.993,'A'],[0.999,'B'],[1.004,'C']],[0.99,1,1.01]),blanks:[num('A =',0.993),num('B =',0.999),num('C =',1.004)],
+ ex:`<p>From 0.99 to 1 there are 10 steps, so each step is <b>0.001</b>.</p><ul><li>A: 0.99 + 0.003 = <b>0.993</b></li><li>B: one step before 1 → <b>0.999</b></li><li>C: 1 + 0.004 = <b>1.004</b></li></ul>`});
+add('dC',{type:'fill',q:'I am a decimal between 5 and 6 with 3 decimal places. All my digits are different and none is 0.<br>• My tenths digit is 3 more than my ones digit.<br>• My hundredths digit is half of my tenths digit.<br>• My thousandths digit is my tenths digit minus my ones digit.',blanks:[num('I am',5.843)],
+ ex:`<ul><li>Between 5 and 6 → ones = 5.</li><li>Tenths = 5 + 3 = 8.</li><li>Hundredths = 8 ÷ 2 = 4.</li><li>Thousandths = 8 − 5 = 3.</li></ul><p>The decimal is <b>5.843</b>.</p>`});
+add('dC',{type:'mc',q:'Which is equal to <b>4.05</b>?',opts:[{id:'a',t:'4 ones 5 thousandths'},{id:'b',t:'40 tenths 5 thousandths'},{id:'c',t:'4 ones 50 thousandths'},{id:'d',t:'4050 hundredths'}],ans:'c',
+ ex:`<ul><li>4 ones 5 thousandths = 4.005 ✗</li><li>40 tenths 5 thousandths = 4.005 ✗</li><li><b>4 ones 50 thousandths = 4 + 0.050 = 4.05</b> ✓</li><li>4050 hundredths = 40.5 ✗</li></ul>`});
+add('dC',{type:'fill',calc:1,q:'Raj uses decimal discs: 1 ten, 3 ones and some thousandths discs. The discs show <b>13.025</b>. How many thousandths discs does he use?',blanks:[num('',25,{post:'thousandths discs'})],
+ ex:`<p>13.025 − 13 = 0.025 = <b>25</b> thousandths. (There are no tenths or hundredths discs, so all 0.025 must be thousandths.)</p>`});
+add('dC',{type:'fill',calc:1,q:'Fill in the blanks.',blanks:[num('(a)',3.574,{post:'= 3 ones 5 tenths 6 hundredths 14 thousandths'}),num('(b) 9.482 = 8 ones 14 tenths 8 hundredths',2,{post:'thousandths'}),num('(c) 6 = 5 ones 9 tenths 9 hundredths',10,{post:'thousandths'})],
+ ex:`<ol type="a"><li>3 + 0.5 + 0.06 + 0.014 = <b>3.574</b></li><li>8 + 1.4 + 0.08 = 9.48 → 9.482 − 9.48 = 0.002 = <b>2</b> thousandths.</li><li>5 + 0.9 + 0.09 = 5.99. 6 − 5.99 = 0.01 = <b>10</b> thousandths.</li></ol>`});
+
+/* ===== 9D COMPARING, ORDERING, PATTERNS ===== */
+const CMP=['>','<','='];
+add('dD',{type:'fill',q:'Choose &gt;, &lt; or =.',blanks:[['3.405','3.45','<'],['0.709','0.71','<'],['12.3','12.300','='],['8.99','9.009','<'],['6.54','6.504','>']].map(([x,y,a])=>({pre:x,ch:CMP,a:[a],post:y})),
+ ex:`<p>Compare place by place from the left. Write zeros to make the same number of decimal places.</p><ul><li>3.405 vs 3.450 → 0 hundredths &lt; 5 hundredths → <b>&lt;</b></li><li>0.709 vs 0.710 → 0 hundredths &lt; 1 hundredth → <b>&lt;</b></li><li>12.3 = 12.300 → <b>=</b></li><li>8.99 vs 9.009 → 8 ones &lt; 9 ones → <b>&lt;</b></li><li>6.540 vs 6.504 → 4 hundredths &gt; 0 hundredths → <b>&gt;</b></li></ul><p>A longer decimal is <b>not</b> always bigger!</p>`});
+const o1=['4.307','4.37','4.073','4.7'];
+add('dD',{type:'fill',q:'Arrange in <b>increasing</b> order (smallest first): 4.307, 4.37, 4.073, 4.7',blanks:['4.073','4.307','4.37','4.7'].map((a,i)=>({pre:['1st','2nd','3rd','4th'][i],ch:o1,a:[a]})),
+ ex:`<p>Write them with 3 decimal places: 4.307, 4.370, 4.073, 4.700. Compare the tenths: 0 &lt; 3 = 3 &lt; 7; then 4.307 &lt; 4.370.</p><p><b>4.073, 4.307, 4.37, 4.7</b></p>`});
+const o2=['0.3','1/4','0.35','3/100'];
+add('dD',{type:'fill',q:'Arrange in <b>decreasing</b> order (greatest first): 0.3, 1/4, 0.35, 3/100',blanks:['0.35','0.3','1/4','3/100'].map((a,i)=>({pre:['1st','2nd','3rd','4th'][i],ch:o2,a:[a]})),
+ ex:`<p>Change fractions to decimals: 1/4 = 0.25, 3/100 = 0.03.</p><p>0.35 &gt; 0.30 &gt; 0.25 &gt; 0.03 → <b>0.35, 0.3, 1/4, 3/100</b></p>`});
+add('dD',{type:'fill',q:'Fill in the blanks.',blanks:[num('(a) 0.01 more than 4.099 is',4.109),num('(b) 0.001 less than 6 is',5.999),num('(c) 0.1 more than 9.95 is',10.05),num('(d) 0.01 less than 3.1 is',3.09)],
+ ex:`<ol type="a"><li>4.099 + 0.01 = <b>4.109</b> (only the hundredths go up: 9 → 10, rename)</li><li>6.000 − 0.001 = <b>5.999</b></li><li>9.95 + 0.1 = <b>10.05</b></li><li>3.10 − 0.01 = <b>3.09</b></li></ol>`});
+add('dD',{type:'fill',q:'Fill in the blanks.',blanks:[num('(a)',0.02,{post:'more than 7.38 is 7.4.'}),num('(b) 0.05 less than',3.03,{post:'is 2.98.'}),num('(c) 0.003 more than',1.999,{post:'is 2.002.'})],
+ ex:`<ol type="a"><li>7.40 − 7.38 = <b>0.02</b></li><li>2.98 + 0.05 = <b>3.03</b></li><li>2.002 − 0.003 = <b>1.999</b></li></ol>`});
+add('dD',{type:'fill',q:'Find the missing numbers in each pattern.',blanks:[num('(a) 3.85, 3.9, 3.95, ',4,{post:','}),num('',4.05,{post:', 4.1'}),num('(b) 10.006, 10.004, 10.002, ',10,{post:','}),num('',9.998)],
+ ex:`<ol type="a"><li>Each number is <b>0.05</b> more: 3.95 + 0.05 = <b>4</b> (4.00), then <b>4.05</b>.</li><li>Each number is <b>0.002</b> less: 10.002 − 0.002 = <b>10</b>, then <b>9.998</b>.</li></ol>`});
+add('dD',{type:'fill',q:'Look at the pattern: 2.375, 2.4, 2.425, …',blanks:[num('(a) The pattern adds',0.025,{post:'each time.'}),num('(b) The next number is',2.45),num('(c) The 7th number is',2.525)],
+ ex:`<ol type="a"><li>2.400 − 2.375 = <b>0.025</b></li><li>2.425 + 0.025 = <b>2.45</b></li><li>4th 2.45, 5th 2.475, 6th 2.5, 7th <b>2.525</b></li></ol>`});
+add('dD',{type:'fill',q:'Use the digits <b>3, 0, 8, 1</b> once each to make a decimal with 3 decimal places.',blanks:[num('(a) The smallest is',0.138),num('(b) The greatest is',8.31,{a:['8.310'],exact:1}),num('(c) The one nearest to 1 is',1.038)],
+ ex:`<ol type="a"><li>Smallest: 0 in the ones place, then 1, 3, 8 → <b>0.138</b></li><li>Greatest: 8 in the ones place, then 3, 1, 0 → <b>8.310</b></li><li>Near 1: try 1.038 (0.038 more than 1) and 0.831 (0.169 less than 1). <b>1.038</b> is nearer.</li></ol>`});
+add('dD',{type:'fill',q:'The height of a building is <b>50 m</b> when rounded to the nearest metre. The actual height has 2 decimal places.',blanks:[num('(a) The shortest possible height is',49.5,{a:['49.50'],exact:1,post:'m.'}),num('(b) The tallest possible height is',50.49,{post:'m.'})],
+ ex:`<ol type="a"><li>Numbers from 49.50 round up to 50. So the shortest is <b>49.50 m</b>.</li><li>50.50 would round to 51, so the tallest with 2 decimal places is <b>50.49 m</b>.</li></ol>`});
+add('dD',{type:'mc',q:'Which number is <b>between</b> 2.05 and 2.1?',opts:[{id:'a',t:'2.009'},{id:'b',t:'2.15'},{id:'c',t:'2.078'},{id:'d',t:'2.105'}],ans:'c',
+ ex:`<p>Write with 3 places: 2.050 and 2.100. Only <b>2.078</b> is bigger than 2.050 and smaller than 2.100.</p>`});
+
+/* ===== 9E ROUNDING ===== */
+add('dE',{type:'fill',q:'Round each decimal. <small>Keep any zeros needed to show the decimal places.</small>',blanks:[num('(a) 0.995 to 2 decimal places ≈',1,{a:['1.00'],exact:1}),num('(b) 9.96 to 1 decimal place ≈',10,{a:['10.0'],exact:1}),num('(c) 0.404 to the nearest hundredth ≈',0.4,{a:['0.40'],exact:1})],
+ ex:`<ol type="a"><li>0.995 is between 0.99 and 1.00. Thousandths digit 5 → round up → <b>1.00</b> (2 decimal places, so keep the zeros).</li><li>9.96 is between 9.9 and 10.0. Hundredths digit 6 → round up → <b>10.0</b>.</li><li>0.404 is between 0.40 and 0.41. Thousandths digit 4 → keep → <b>0.40</b>.</li></ol>`});
+add('dE',{type:'fill',q:'Round <b>19.495</b> to',blanks:[num('(a) the nearest whole number:',19),num('(b) 1 decimal place:',19.5),num('(c) 2 decimal places:',19.5,{a:['19.50'],exact:1})],
+ ex:`<ol type="a"><li>Tenths digit 4 → keep → <b>19</b></li><li>Hundredths digit 9 → round up 19.4 → <b>19.5</b></li><li>Thousandths digit 5 → round up 19.49 → <b>19.50</b></li></ol><p>Look only at the digit <b>right after</b> the place you round to.</p>`});
+add('dE',{type:'fill',q:'Round each to 2 decimal places.',blanks:[num('(a) 7.096 ≈',7.1,{a:['7.10'],exact:1}),num('(b) 3.004 ≈',3,{a:['3.00'],exact:1}),num('(c) 12.555 ≈',12.56)],
+ ex:`<ol type="a"><li>7.09|6 → 6 ≥ 5, round up → 7.10</li><li>3.00|4 → 4 &lt; 5 → 3.00</li><li>12.55|5 → 5 → round up → 12.56</li></ol>`});
+add('dE',{type:'multi',q:'Tick all the numbers that round to <b>4.3</b> (1 decimal place).',opts:['4.25','4.349','4.35','4.209','4.31','4.24'].map(x=>({id:x,t:x})),ans:['4.25','4.349','4.31'],
+ ex:`<p>Numbers from <b>4.25</b> up to (but not including) <b>4.35</b> round to 4.3.</p><ul><li>4.25 ✓ (hundredths 5 → up)</li><li>4.349 ✓ (hundredths 4 → keep)</li><li>4.35 ✗ → 4.4</li><li>4.209 ✗ → 4.2</li><li>4.31 ✓</li><li>4.24 ✗ → 4.2</li></ul>`});
+add('dE',{type:'fill',q:'A number with <b>2</b> decimal places rounds to <b>6.4</b> (1 decimal place).',blanks:[num('(a) The smallest possible number is',6.35),num('(b) The greatest possible number is',6.44)],
+ ex:`<ol type="a"><li>6.35 rounds up to 6.4; 6.34 would round to 6.3. Smallest = <b>6.35</b>.</li><li>6.44 rounds to 6.4; 6.45 would round to 6.5. Greatest = <b>6.44</b>.</li></ol>`});
+add('dE',{type:'fill',q:'A number with <b>3</b> decimal places rounds to <b>2.70</b> (2 decimal places).',blanks:[num('(a) The smallest possible number is',2.695),num('(b) The greatest possible number is',2.704)],
+ ex:`<ol type="a"><li>2.695 rounds up to 2.70. Smallest = <b>2.695</b>.</li><li>2.704 rounds to 2.70; 2.705 would round to 2.71. Greatest = <b>2.704</b>.</li></ol>`});
+add('dE',{type:'table',q:'Complete the table. <small>Keep zeros needed for the decimal places.</small>',
+ table:{head:['Decimal','Nearest whole number','1 decimal place','2 decimal places'],rows:[['15.996',{a:['16']},{a:['16.0'],exact:1},{a:['16.00'],exact:1}],['0.849',{a:['1']},{a:['0.8']},{a:['0.85']}],['20.051',{a:['20']},{a:['20.1']},{a:['20.05']}]]},
+ ex:`<ul><li><b>15.996</b>: whole → 16; 1 d.p. → 15.9|96 → 16.0; 2 d.p. → 15.99|6 → 16.00</li><li><b>0.849</b>: whole → tenths 8 → 1; 1 d.p. → 0.8|49 → 0.8; 2 d.p. → 0.84|9 → 0.85</li><li><b>20.051</b>: whole → 20; 1 d.p. → 20.0|51 → 20.1; 2 d.p. → 20.05|1 → 20.05</li></ul>`});
+add('dE',{type:'multi',q:'A parcel weighs <b>3.4 kg</b> when rounded to 1 decimal place. Which could be its actual mass? Tick all.',opts:['3.35 kg','3.449 kg','3.45 kg','3.349 kg','3.402 kg'].map(x=>({id:x,t:x})),ans:['3.35 kg','3.449 kg','3.402 kg'],
+ ex:`<p>From 3.35 up to (not including) 3.45 rounds to 3.4.</p><ul><li>3.35 ✓, 3.449 ✓, 3.402 ✓</li><li>3.45 → 3.5 ✗</li><li>3.349 → 3.3 ✗</li></ul>`});
+add('dE',{type:'fill',q:'To round <b>8.274</b> to the nearest hundredth…',blanks:[{pre:'(a) I look at the digit in the',ch:['tenths','hundredths','thousandths'],a:['thousandths'],post:'place.'},num('(b) 8.274 ≈',8.27)],
+ ex:`<p>8.274 is between 8.27 and 8.28. Look at the <b>thousandths</b> digit: 4 is less than 5, so round down to the lower hundredth → <b>8.27</b>.</p>`});
+add('dE',{type:'fill',calc:1,q:'Mr Lim has $47.865 worth of shares (to 3 decimal places). Round the amount to the nearest cent (2 decimal places), then to the nearest dollar.',blanks:[num('(a) To the nearest cent: $',47.87),num('(b) To the nearest dollar: $',48)],
+ ex:`<ol type="a"><li>47.86|5 → 5 → round up → <b>$47.87</b></li><li>47.|865 → tenths 8 → round up → <b>$48</b></li></ol>`});
+
+/* ===== 9F FRACTIONS & DECIMALS ===== */
+add('dF',{type:'fill',calc:1,q:'Express each as a decimal.',blanks:[num('(a) 17/50 =',0.34),num('(b) 9/250 =',0.036),num('(c) 3 7/20 =',3.35),num('(d) 21/4 =',5.25),num('(e) 7/1000 =',0.007)],
+ ex:`<p>Make the denominator 10, 100 or 1000.</p><ol type="a"><li>17/50 = 34/100 = <b>0.34</b> (×2)</li><li>9/250 = 36/1000 = <b>0.036</b> (×4)</li><li>7/20 = 35/100 → 3 + 0.35 = <b>3.35</b></li><li>21/4 = 5 1/4 = 5 + 25/100 = <b>5.25</b></li><li>7 thousandths = <b>0.007</b></li></ol>`});
+add('dF',{type:'fill',q:'Express each decimal as a fraction or mixed number in its <b>simplest form</b>.<small>Type like 9/20 or 2 3/50</small>',blanks:[num('(a) 0.45 =','9/20'),num('(b) 0.125 =','1/8'),num('(c) 2.06 =','2 3/50'),num('(d) 4.75 =','4 3/4')].map(b=>({...b,exact:1})),
+ ex:`<ol type="a"><li>0.45 = 45/100 = (÷5) <b>9/20</b></li><li>0.125 = 125/1000 = (÷125) <b>1/8</b></li><li>2.06 = 2 6/100 = (÷2) <b>2 3/50</b></li><li>4.75 = 4 75/100 = (÷25) <b>4 3/4</b></li></ol>`});
+const o3=['0.6','5/8','13/20','0.606'];
+add('dF',{type:'fill',calc:1,q:'Arrange in <b>increasing</b> order: 0.6, 5/8, 13/20, 0.606',blanks:['0.6','0.606','5/8','13/20'].map((a,i)=>({pre:['1st','2nd','3rd','4th'][i],ch:o3,a:[a]})),
+ ex:`<p>5/8 = 625/1000 = 0.625. 13/20 = 65/100 = 0.65.</p><p>0.600 &lt; 0.606 &lt; 0.625 &lt; 0.650 → <b>0.6, 0.606, 5/8, 13/20</b></p>`});
+add('dF',{type:'fill',calc:1,q:'Choose &gt;, &lt; or =.',blanks:[['3/4','0.705','>'],['2 1/5','2.19','>'],['7/20','0.35','='],['0.08','1/25','>']].map(([x,y,a])=>({pre:x,ch:CMP,a:[a],post:y})),
+ ex:`<ul><li>3/4 = 0.75 &gt; 0.705</li><li>2 1/5 = 2.2 &gt; 2.19</li><li>7/20 = 35/100 = 0.35 → =</li><li>1/25 = 4/100 = 0.04, and 0.08 &gt; 0.04</li></ul>`});
+add('dF',{type:'fill',calc:1,q:'Fill in the missing numbers.',blanks:[num('(a) 1.24 = 1 ?/25 → ? =',6),num('(b) 3.65 = 3 ?/20 → ? =',13),num('(c) 0.016 = ?/125 → ? =',2)],
+ ex:`<ol type="a"><li>0.24 = 24/100 = 6/25 → <b>6</b></li><li>0.65 = 65/100 = 13/20 → <b>13</b></li><li>0.016 = 16/1000 = 2/125 (÷8) → <b>2</b></li></ol>`});
+add('dF',{type:'fill',calc:1,q:'Ali drank <b>3/4 ℓ</b> of milk. Ben drank <b>0.68 ℓ</b> of milk.',blanks:[{pre:'(a) Who drank more?',ch:['Ali','Ben'],a:['Ali']},num('(b) How much more?',0.07,{post:'ℓ'})],
+ ex:`<p>3/4 = 0.75 ℓ. 0.75 &gt; 0.68, so <b>Ali</b> drank more by 0.75 − 0.68 = <b>0.07 ℓ</b>.</p>`});
+add('dF',{type:'mc',q:'Which is <b>NOT</b> equal to 0.4?',opts:[{id:'a',t:'2/5'},{id:'b',t:'4/10'},{id:'c',t:'40/100'},{id:'d',t:'4/100'}],ans:'d',
+ ex:`<p>2/5 = 4/10 = 40/100 = 0.4. But <b>4/100 = 0.04</b>, not 0.4.</p>`});
+add('dF',{type:'fill',calc:1,q:'Fill in the blanks.',blanks:[num('(a) 2.5 = ?/4 → ? =',10),num('(b) 1.75 = ?/4 → ? =',7),num('(c) 3.2 = ?/5 → ? =',16)],
+ ex:`<ol type="a"><li>2.5 = 2 1/2 = 2 2/4 = 10/4 → <b>10</b></li><li>1.75 = 1 3/4 = 7/4 → <b>7</b></li><li>3.2 = 3 1/5 = 16/5 → <b>16</b></li></ol>`});
+add('dF',{type:'fill',calc:1,q:'Work out and give the answer as a decimal.',blanks:[num('(a) 9/4 + 0.3 =',2.55),num('(b) 1 3/5 − 0.25 =',1.35)],
+ ex:`<ol type="a"><li>9/4 = 2.25 → 2.25 + 0.3 = <b>2.55</b></li><li>1 3/5 = 1.6 → 1.60 − 0.25 = <b>1.35</b></li></ol>`});
+add('dF',{type:'fill',calc:1,q:'What decimal is exactly halfway between…',blanks:[num('(a) 1/4 and 0.3?',0.275),num('(b) 0.6 and 7/10?',0.65)],
+ ex:`<ol type="a"><li>1/4 = 0.25. Halfway between 0.25 and 0.30 is <b>0.275</b>.</li><li>7/10 = 0.7. Halfway between 0.6 and 0.7 is <b>0.65</b>.</li></ol>`});
+
+/* ===== 10A ADD & SUBTRACT ===== */
+calc('oA','4.567 + 3.858',addEx('4.567','3.858'));
+calc('oA','12.09 + 7.968',addEx('12.09','7.968'));
+calc('oA','9.9 + 0.101 + 3.08',addEx('9.9','0.101','3.08'));
+calc('oA','23.4 − 8.765',subEx('23.4','8.765'));
+calc('oA','50 − 17.084',subEx('50','17.084'));
+calc('oA','6.705 − 2.89',subEx('6.705','2.89'));
+calc('oA','100 − 0.001',subEx('100','0.001'));
+add('oA',{type:'fill',calc:1,q:'Complete the equations.',blanks:[num('(a) 7.48 +',4.82,{post:'= 12.3'}),num('(b)',9.028,{post:'− 3.07 = 5.958'}),num('(c) 20 −',6.375,{post:'= 13.625'})],
+ ex:`<ol type="a"><li>12.3 − 7.48 = <b>4.82</b></li><li>5.958 + 3.07 = <b>9.028</b></li><li>20 − 13.625 = <b>6.375</b></li></ol><p>Use the opposite operation to find a missing number.</p>`});
+add('oA',{type:'fill',calc:1,q:'Find the missing digits: <span style="font-size:24px">4.□6 + 2.7■ = 7.24</span>',blanks:[num('□ =',4),num('■ =',8)],
+ ex:`<ul><li><b>Hundredths:</b> 6 + ■ ends in 4 → 6 + 8 = 14. ■ = <b>8</b>, carry 1.</li><li><b>Tenths:</b> □ + 7 + 1 ends in 2 → □ + 8 = 12. □ = <b>4</b>, carry 1.</li><li><b>Ones:</b> 4 + 2 + 1 = 7 ✓</li></ul><p>Check: 4.46 + 2.78 = 7.24 ✓</p>`});
+add('oA',{type:'fill',calc:1,q:'Work it out.<br><span style="font-size:26px">15.6 − 4.83 + 2.405 = ?</span>',blanks:[num('Answer:',13.175)],
+ ex:`<p>Work from left to right.</p><p>15.60 − 4.83 = 10.77</p><p>10.770 + 2.405 = <b>13.175</b></p>`});
+
+/* ===== 10B WORD PROBLEMS + − ===== */
+const wp=(q,blanks,ex)=>add('oB',{type:'fill',calc:1,q,blanks,ex});
+wp('A rope is 5.2 m long. Sam cuts off 1.75 m and then another 2.375 m. How long is the rope left?',[num('',1.075,{post:'m'})],`<p>5.2 − 1.75 = 3.45</p><p>3.450 − 2.375 = <b>1.075 m</b></p><p>Or: 1.75 + 2.375 = 4.125 m cut, 5.2 − 4.125 = 1.075 m.</p>`);
+wp('Bag A weighs 3.48 kg. Bag B is 1.265 kg heavier than Bag A.',[num('(a) Bag B weighs',4.745,{post:'kg'}),num('(b) Total mass of both bags:',8.225,{post:'kg'})],`<ol type="a"><li>3.48 + 1.265 = <b>4.745 kg</b></li><li>3.48 + 4.745 = <b>8.225 kg</b></li></ol>`);
+wp('Ken had $50. He bought a shirt for $18.95 and a cap for $12.60. How much money did he have left?',[num('$',18.45)],`<p>18.95 + 12.60 = 31.55 spent.</p><p>50.00 − 31.55 = <b>$18.45</b></p>`);
+wp('A jug had some water. Mei poured out 0.85 ℓ, then added 1.4 ℓ. Now the jug has 3.205 ℓ. How much water was in the jug at first?',[num('',2.655,{post:'ℓ'})],`<p>Work backwards (undo each step):</p><p>Before adding 1.4 ℓ: 3.205 − 1.4 = 1.805 ℓ</p><p>Before pouring out 0.85 ℓ: 1.805 + 0.85 = <b>2.655 ℓ</b></p>`);
+wp('Three boxes A, B and C have a total mass of 20 kg. Box A is 6.85 kg. Box B is 1.5 kg lighter than Box A. What is the mass of Box C?',[num('(a) Box B =',5.35,{post:'kg'}),num('(b) Box C =',7.8,{post:'kg'})],`<ol type="a"><li>6.85 − 1.5 = <b>5.35 kg</b></li><li>A + B = 6.85 + 5.35 = 12.2 kg. C = 20 − 12.2 = <b>7.8 kg</b></li></ol>`);
+wp('Ali ran 2.45 km on Monday. On Tuesday he ran 0.8 km more than on Monday. How far did he run on the two days altogether?',[num('',5.7,{post:'km'})],`<p>Tuesday: 2.45 + 0.8 = 3.25 km</p><p>Total: 2.45 + 3.25 = <b>5.7 km</b></p>`);
+wp('Mr Tan mixed 3.75 ℓ of white paint with 2.6 ℓ of blue paint. He used 4.185 ℓ of the mixture. How much paint was left?',[num('',2.165,{post:'ℓ'})],`<p>Mixture: 3.75 + 2.6 = 6.35 ℓ</p><p>Left: 6.350 − 4.185 = <b>2.165 ℓ</b></p>`);
+wp('Mrs Lee bought 1.2 kg of beef and 0.875 kg of chicken. How much more beef than chicken did she buy?',[num('',0.325,{post:'kg'})],`<p>1.200 − 0.875 = <b>0.325 kg</b></p>`);
+wp('Amy’s ribbon is 4.6 m long. Bea’s ribbon is 1.35 m shorter than Amy’s. Cal’s ribbon is 0.9 m longer than Bea’s. How long is Cal’s ribbon?',[num('',4.15,{post:'m'})],`<p>Bea: 4.6 − 1.35 = 3.25 m</p><p>Cal: 3.25 + 0.9 = <b>4.15 m</b></p>`);
+wp('Sue had $35.40. Mei had $8.65 more than Sue. Together they spent $50.20. How much money did they have left altogether?',[num('$',29.25)],`<p>Mei: 35.40 + 8.65 = $44.05</p><p>Together: 35.40 + 44.05 = $79.45</p><p>Left: 79.45 − 50.20 = <b>$29.25</b></p>`);
+
+/* ===== 10C MULTIPLY & DIVIDE ===== */
+calc('oC','3.075 × 6',mulEx('3.075',6));
+calc('oC','40.08 × 7',mulEx('40.08',7));
+calc('oC','0.875 × 8',mulEx('0.875',8));
+calc('oC','12.36 ÷ 4',divEx('12.36',4));
+calc('oC','20.4 ÷ 5',divEx('20.4',5,2));
+calc('oC','7.218 ÷ 6',divEx('7.218',6));
+calc('oC','5 ÷ 8',divEx('5',8,3));
+add('oC',{type:'fill',calc:1,q:'Divide. Give the answer correct to <b>2 decimal places</b>.<br><span style="font-size:26px">17 ÷ 6 ≈ ?</span>',blanks:[{pre:'Answer:',a:[divEx('17',6,3,2).v],exact:1}],ex:divEx('17',6,3,2).ex});
+add('oC',{type:'fill',calc:1,q:'Divide. Give the answer correct to <b>1 decimal place</b>.<br><span style="font-size:26px">9.5 ÷ 3 ≈ ?</span>',blanks:[{pre:'Answer:',a:[divEx('9.5',3,2,1).v],exact:1}],ex:divEx('9.5',3,2,1).ex});
+add('oC',{type:'fill',calc:1,q:'Complete the equations.',blanks:[num('(a) 0.006 ×',7,{post:'= 0.042'}),num('(b)',0.63,{post:'÷ 9 = 0.07'}),num('(c) 4.8 ÷',8,{post:'= 0.6'}),num('(d)',12.6,{post:'÷ 4 = 3.15'})],
+ ex:`<ol type="a"><li>6 thousandths × ? = 42 thousandths → 42 ÷ 6 = <b>7</b></li><li>0.07 × 9 = <b>0.63</b></li><li>48 tenths ÷ ? = 6 tenths → <b>8</b></li><li>3.15 × 4 = <b>12.6</b></li></ol>`});
+
+/* ===== 10D WORD PROBLEMS × ÷ ===== */
+const wq=(q,blanks,ex)=>add('oD',{type:'fill',calc:1,q,blanks,ex});
+wq('A packet of nuts weighs 0.375 kg. What is the total mass of 8 packets?',[num('',3,{post:'kg'})],`<p>8 units = 0.375 × 8 = <b>3 kg</b> (3.000).</p>`+mulEx('0.375',8).ex);
+wq('Four friends shared $27.60 equally. Each friend then spent $2.85. How much money did each friend have left?',[num('$',4.05)],`<p>1 share: 27.60 ÷ 4 = $6.90</p><p>Left: 6.90 − 2.85 = <b>$4.05</b></p>`);
+wq('Tank A contains 6.25 ℓ of water. Tank B contains 3 times as much water as Tank A.',[num('(a) Tank B contains',18.75,{post:'ℓ'}),num('(b) Both tanks contain',25,{post:'ℓ altogether'})],`<ol type="a"><li>6.25 × 3 = <b>18.75 ℓ</b></li><li>6.25 + 18.75 = <b>25 ℓ</b> (or 4 units: 6.25 × 4 = 25)</li></ol>`);
+wq('A ribbon 8.4 m long is cut into 6 equal pieces.',[num('(a) Each piece is',1.4,{post:'m long.'}),num('(b) 4 pieces are',5.6,{post:'m long altogether.'})],`<ol type="a"><li>8.4 ÷ 6 = <b>1.4 m</b></li><li>1.4 × 4 = <b>5.6 m</b></li></ol>`);
+wq('Ella had two 1.5-ℓ bottles of juice. She poured some juice equally into 8 cups and had 0.36 ℓ left. How much juice was in each cup?',[num('',0.33,{post:'ℓ'})],`<p>Total juice: 1.5 × 2 = 3 ℓ</p><p>Poured: 3 − 0.36 = 2.64 ℓ</p><p>Each cup: 2.64 ÷ 8 = <b>0.33 ℓ</b></p>`);
+wq('Mr Jamal bought 3 lamps at $15.85 each. He paid with a $50 note. How much change did he get?',[num('(a) 3 lamps cost $',47.55),num('(b) Change: $',2.45)],`<ol type="a"><li>15.85 × 3 = <b>$47.55</b></li><li>50 − 47.55 = <b>$2.45</b></li></ol>`);
+wq('Rope A is 7.2 m long. Rope A is 3 times as long as Rope B. Rope C is twice as long as Rope A. What is the total length of the three ropes?',[num('',24,{post:'m'})],`<p>B: 7.2 ÷ 3 = 2.4 m</p><p>C: 7.2 × 2 = 14.4 m</p><p>Total: 7.2 + 2.4 + 14.4 = <b>24 m</b></p>`);
+wq('Zara mixed 4.5 kg of flour and 1.38 kg of sugar. She divided the mixture equally into 4 bags. What was the mass of each bag?',[num('',1.47,{post:'kg'})],`<p>Total: 4.5 + 1.38 = 5.88 kg</p><p>Each bag: 5.88 ÷ 4 = <b>1.47 kg</b></p>`);
+wq('Niki saved $14.30 in January. She saved 3 times as much in February. She used all the money to buy 5 books of the same price. How much did each book cost?',[num('$',11.44)],`<p>February: 14.30 × 3 = $42.90</p><p>Total: 14.30 + 42.90 = $57.20</p><p>Each book: 57.20 ÷ 5 = <b>$11.44</b></p>`);
+wq('A pen costs $1.25. A notebook costs 4 times as much as a pen. Ravi buys 3 pens and 2 notebooks. How much does he pay?',[num('$',13.75)],`<p>Notebook: 1.25 × 4 = $5</p><p>3 pens: 1.25 × 3 = $3.75; 2 notebooks: 5 × 2 = $10</p><p>Total: 3.75 + 10 = <b>$13.75</b></p>`);
+
+/* ---------- grid logic ---------- */
+Q.filter(q=>q.type==='grid').forEach(q=>{const t=gridTarget(q.grid),n=t.size-new Set(q.grid.given.map(k)).size;
+ const how={v:'the same row, the same number of squares from the line, on the other side',h:'the same column, the same number of squares above or below the line',d:'the square you get by swapping its row and column number, across the slanted line',a:'the square directly across the slanted line, the same distance away'}[q.grid.line.t];
+ q.ex=`<p>Every shaded square needs a <b>partner</b> on the other side of the line: ${how}.</p><p>Squares on the line itself are their own partner.</p><p>Go through the shaded squares one at a time and shade each partner. You needed to shade <b>${n}</b> squares.</p><p>Green boxes show the squares that should be shaded. Red ✗ shows squares that should not be shaded.</p>`;});
+
+/* ---------- helpers ---------- */
+const norm=s=>String(s??'').toLowerCase().replace(/[\s,$]/g,'');
+const blanksOf=q=>q.type==='table'?q.table.rows.flat().filter(c=>typeof c==='object'):q.blanks;
+const st=id=>(S.ans[id]||{}).st;
+function grade(q,r){
+ if(q.type==='mc')return{ok:r===q.ans};
+ if(q.type==='multi'){const a=new Set(r||[]);return{ok:a.size===q.ans.length&&q.ans.every(x=>a.has(x))}}
+ if(q.type==='grid'){const t=gridTarget(q.grid),u=new Set((r||[]).concat(q.grid.given.map(k)));return{ok:u.size===t.size&&[...t].every(x=>u.has(x))}}
+ const per=blanksOf(q).map((b,i)=>{const x=norm((r||[])[i]);if(b.a.map(norm).includes(x))return true;if(b.exact||x===''||b.ch)return false;const n=Number(x);return !isNaN(n)&&b.a.some(y=>{const m=Number(norm(y));return !isNaN(m)&&Math.abs(m-n)<1e-9})});return{ok:per.every(Boolean),per};}
+
+/* ---------- views ---------- */
+const app=document.getElementById('app'),homeB=document.getElementById('home');
+const go=v=>{S.view=v;save();render();scrollTo(0,0)};
+homeB.onclick=()=>go({v:'home'});
+const qsOf=sec=>Q.filter(q=>q.sec===sec);
+function render(){const v=S.view;homeB.hidden=v.v==='home';
+ if(v.v==='quiz')return quiz(v);if(v.v==='sum')return summary(v.sec);if(v.v==='rev')return review(v);home();}
+
+function counts(list){const c={ok:0,wrong:0,fixed:0,done:0};list.forEach(q=>{const s=st(q.id);if(s&&s!=='draft'){c.done++;c[s]++}});return c;}
+function home(){
+ const all=counts(Q),mist=Q.filter(q=>st(q.id)==='wrong');
+ app.innerHTML=`<div class="hero"><h2>Practise, check, fix.</h2><p>${Q.length} questions · Decimals (Ch 9) and Four operations of decimals (Ch 10) · ${all.done} answered · ${all.ok+all.fixed} correct</p><p>ทำแบบฝึกหัด ดูเฉลยทีละข้อ แล้วกลับมาทบทวนข้อที่ผิด · บันทึกอัตโนมัติ</p></div>
+ <div class="secs">${SECS.map(s=>{const qs=qsOf(s.id),c=counts(qs),w=qs.filter(q=>st(q.id)==='wrong').length,n=qs.length;
+  return `<div class="sc"><div><h2>${s.name}</h2><div class="sub">${s.sub}</div></div>
+  <div class="bar"><i style="width:${c.ok/n*100}%;background:var(--good)"></i><i style="width:${c.fixed/n*100}%;background:#7fd3a6"></i><i style="width:${c.wrong/n*100}%;background:var(--bad)"></i></div>
+  <div class="stat">${c.done}/${n} done · ✓ ${c.ok} first try${c.fixed?` · ${c.fixed} fixed`:''}${c.wrong?` · ✗ ${c.wrong} to fix`:''}</div>
+  <div class="row"><button class="btn" data-s="${s.id}">${c.done===0?'Start':c.done===n?'See results':'Continue'}</button>${w?`<button class="btn sec" data-r="${s.id}">Review mistakes (${w})</button>`:''}</div></div>`}).join('')}</div>
+ <div class="row" style="margin-top:18px">${mist.length?`<button class="btn sun" id="ra">Review all mistakes (${mist.length})</button>`:''}<button class="btn sec" id="rs">Reset progress…</button></div>
+ <p class="note">Progress is saved on this device and browser. Questions are new practice items, one step harder than the book, to get ready for tests.</p>`;
+ app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const qs=qsOf(b.dataset.s),c=counts(qs);
+  if(c.done===qs.length)return go({v:'sum',sec:b.dataset.s});
+  const i=qs.findIndex(q=>!st(q.id)||st(q.id)==='draft');go({v:'quiz',sec:b.dataset.s,i:Math.max(0,i)})});
+ app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>go({v:'rev',ids:qsOf(b.dataset.r).filter(q=>st(q.id)==='wrong').map(q=>q.id),i:0}));
+ const ra=document.getElementById('ra');if(ra)ra.onclick=()=>go({v:'rev',ids:mist.map(q=>q.id),i:0});
+ document.getElementById('rs').onclick=resetDlg;}
+
+function resetDlg(){const m=document.createElement('div');m.className='modal';
+ m.innerHTML=`<div class="card"><h3 style="margin-top:0">Reset progress?</h3><p>This clears answers and scratchpad drawings. It cannot be undone.</p><div class="row" style="margin-bottom:12px">${SECS.map(s=>`<button class="btn sec" data-x="${s.id}">${s.name}</button>`).join('')}</div><div class="row"><button class="btn" style="background:var(--bad)" data-x="all">Reset everything</button><button class="btn sec" data-x="">Cancel</button></div></div>`;
+ document.body.appendChild(m);m.onclick=e=>{const x=e.target.dataset?.x;if(x===undefined&&e.target!==m)return;
+  if(x){Q.filter(q=>x==='all'||q.sec===x).forEach(q=>{delete S.ans[q.id];delete S.pad[q.id]});save();render()}m.remove()};}
+
+function summary(sec){const qs=qsOf(sec),c=counts(qs),s=SECS.find(x=>x.id===sec),w=qs.filter(q=>st(q.id)==='wrong');
+ app.innerHTML=`<div class="card"><div class="qn">${s.name} · results</div><p class="big">${c.ok+c.fixed}/${qs.length}</p><p>✓ ${c.ok} correct first time${c.fixed?` · ${c.fixed} fixed after review`:''} · ✗ ${w.length} still to fix</p>
+ <div class="mlist">${qs.map((q,i)=>{const t=st(q.id);return `<button class="mi" data-i="${i}">${t==='ok'?'✅':t==='fixed'?'🟢':t==='wrong'?'❌':'⬜'} <span style="flex:1">Q${i+1}. ${strip(q.q)}</span></button>`}).join('')}</div>
+ <div class="actions">${w.length?`<button class="btn sun" id="rv">Review my mistakes (${w.length})</button>`:'<span>All correct! 🎉</span>'}<button class="btn sec" id="bh">Back to topics</button></div></div>`;
+ app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>go({v:'quiz',sec,i:+b.dataset.i}));
+ const rv=document.getElementById('rv');if(rv)rv.onclick=()=>go({v:'rev',ids:w.map(q=>q.id),i:0});
+ document.getElementById('bh').onclick=()=>go({v:'home'});}
+const strip=h=>{const d=document.createElement('div');d.innerHTML=h;d.querySelectorAll('small').forEach(x=>x.remove());const t=d.textContent.trim();return t.length>70?t.slice(0,68)+'…':t};
+
+function quiz(v){const qs=qsOf(v.sec),i=Math.min(v.i,qs.length-1),q=qs[i],s=SECS.find(x=>x.id===v.sec);
+ app.innerHTML=`<div class="qtop"><b>${s.name}</b><b>Question ${i+1} of ${qs.length}</b></div>
+ <div class="dots">${qs.map((x,j)=>`<button class="${st(x.id)||''} ${j===i?'cur':''}" data-j="${j}" aria-label="Question ${j+1}">${j+1}</button>`).join('')}</div>
+ <div id="qc"></div>
+ <div class="actions"><button class="btn sec" id="pv" ${i===0?'disabled':''}>← Back</button><button class="btn" id="nx">${i===qs.length-1?'Finish → results':'Next →'}</button></div>`;
+ app.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>go({v:'quiz',sec:v.sec,i:+b.dataset.j}));
+ document.getElementById('pv').onclick=()=>go({v:'quiz',sec:v.sec,i:i-1});
+ document.getElementById('nx').onclick=()=>go(i===qs.length-1?{v:'sum',sec:v.sec}:{v:'quiz',sec:v.sec,i:i+1});
+ qCard(document.getElementById('qc'),q,i+1,()=>quiz(v));}
+
+function review(v){const ids=v.ids.filter(id=>Q.some(q=>q.id===id));if(!ids.length)return go({v:'home'});
+ const i=Math.min(v.i,ids.length-1),q=Q.find(x=>x.id===ids[i]),s=SECS.find(x=>x.id===q.sec),n=qsOf(q.sec).indexOf(q)+1;
+ app.innerHTML=`<div class="qtop"><b>Reviewing mistakes · ${s.name} Q${n}</b><b>${i+1} of ${ids.length}</b></div><div id="qc"></div>
+ <div class="actions"><button class="btn sec" id="pv" ${i===0?'disabled':''}>← Back</button><button class="btn" id="nx">${i===ids.length-1?'Done':'Next mistake →'}</button></div>`;
+ document.getElementById('pv').onclick=()=>go({...v,i:i-1});
+ document.getElementById('nx').onclick=()=>go(i===ids.length-1?{v:'home'}:{...v,i:i+1});
+ qCard(document.getElementById('qc'),q,n,()=>review(v),true);}
+
+/* ---------- question card ---------- */
+function qCard(el,q,num,rerender,inReview){
+ const a=S.ans[q.id]||(S.ans[q.id]={st:'draft',resp:null});const done=a.st!=='draft';
+ const g=done?grade(q,a.resp):null;
+ let body='';
+ if(q.grid&&q.type==='mc')body+=`<div class="gwrap">${gridHTML(q.grid,[],true)}</div>`;
+ if(q.type==='mc'||q.type==='multi'){const figs=q.opts.some(o=>o.svg||o.big);
+  body+=`<div class="opts ${figs?'figs':''}">${q.opts.map(o=>{const sel=q.type==='mc'?a.resp===o.id:(a.resp||[]).includes(o.id);let c=sel?'sel':'';
+   if(done){const right=q.type==='mc'?q.ans===o.id:q.ans.includes(o.id);c=sel&&right?'good':sel&&!right?'bad':right?'miss':''}
+   return `<button class="opt ${c} ${o.big?'big':''}" data-o="${o.id}" ${done?'disabled':''}>${o.svg||''}<span>${o.t}</span></button>`}).join('')}</div>`;
+  if(done&&!g.ok)body+=`<p class="fix">Dashed green = correct answer${q.type==='multi'?'s you missed':''}.</p>`;}
+ if(q.type==='fill'){body+=`<div class="blanks ${q.figs?'figs':''}">${q.blanks.map((b,j)=>{const r=(a.resp||[])[j]??'',cls=done?(g.per[j]?'g':'b'):'';
+   const ctl=b.ch?`<select class="in ${cls}" data-b="${j}" ${done?'disabled':''}><option value="">choose…</option>${b.ch.map(c=>`<option ${c===r?'selected':''}>${c}</option>`).join('')}</select>`
+    :`<input class="in ${cls}" data-b="${j}" value="${String(r).replace(/"/g,'&quot;')}" ${/^[\d.]+$/.test(b.a[0])?'inputmode="decimal"':''} autocomplete="off" ${done?'disabled':''}>`;
+   return `<div class="bk">${b.fig||''}<div class="bl">${b.pre?`<span>${b.pre}</span>`:''}${ctl}${b.post?`<span>${b.post}</span>`:''}${done&&!g.per[j]?`<span class="fix">→ ${b.a[0]}</span>`:''}</div></div>`}).join('')}</div>`;}
+ if(q.type==='table'){let j=0;body+=`<div class="scroll"><table class="tb"><tr>${q.table.head.map(h=>`<th>${h}</th>`).join('')}</tr>${q.table.rows.map(row=>'<tr>'+row.map(c=>{if(typeof c!=='object')return `<td>${c}</td>`;
+   const r=(a.resp||[])[j]??'',cls=done?(g.per[j]?'g':'b'):'';const h=`<td><input class="in ${cls}" data-b="${j}" inputmode="decimal" autocomplete="off" value="${String(r).replace(/"/g,'&quot;')}" ${done?'disabled':''}>${done&&!g.per[j]?`<span class="fix">${c.a[0]}</span>`:''}</td>`;j++;return h}).join('')+'</tr>').join('')}</table></div>`;}
+ if(q.type==='grid'){body+=`<div class="gwrap" id="gw">${gridHTML(q.grid,a.resp||[],false,done)}</div><div class="legend"><i style="background:var(--ink)"></i>given<i style="background:var(--blue2)"></i>you shaded${done?'<i style="box-shadow:inset 0 0 0 3px var(--good)"></i>should be shaded':''}</div>`;}
+ el.innerHTML=`<div class="card"><div class="qn">Q${num}</div><div class="qt">${q.q}</div>${q.clues?`<ul class="clues">${q.clues.map(c=>`<li>${c}</li>`).join('')}</ul>`:''}${q.fig?`<div class="figbox">${q.fig}</div>`:''}${body}
+ ${done?`<div class="fb ${g.ok?'ok':'no'}"><h3>${g.ok?(a.st==='fixed'?'Correct now! 🌟':'Correct! 🎉'):'Not quite. Here is how to do it:'}</h3><div class="ex">${q.ex}</div></div>`:''}
+ <div class="row" style="margin-top:14px">${done?(a.st==='wrong'?`<button class="btn sun" id="again">↻ Try this question again</button>`:''):`<button class="btn sun" id="chk">Check answer ✓</button>`}</div>
+ ${q.calc?padHTML(q.id):''}</div>`;
+ const setR=r=>{a.resp=r;save()};
+ if(!done){
+  el.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const id=b.dataset.o;if(q.type==='mc')setR(id);else{const s=new Set(a.resp||[]);s.has(id)?s.delete(id):s.add(id);setR([...s])}rerender()});
+  el.querySelectorAll('[data-b]').forEach(inp=>{const f=()=>{const r=(a.resp||[]).slice();r[+inp.dataset.b]=inp.value;setR(r)};inp.oninput=f;inp.onchange=f;
+   inp.onkeydown=e=>{if(e.key==='Enter'){const all=[...el.querySelectorAll('[data-b]')],n=all[all.indexOf(inp)+1];n?n.focus():inp.blur()}}});
+  if(q.type==='grid')el.querySelectorAll('.c[data-k]').forEach(c=>c.onclick=()=>{const s=new Set(a.resp||[]),kk=c.dataset.k;s.has(kk)?s.delete(kk):s.add(kk);setR([...s]);c.classList.toggle('u')});
+  el.querySelector('#chk').onclick=()=>{const r=a.resp;
+   const empty=q.type==='grid'?false:q.type==='mc'?!r:q.type==='multi'?!(r&&r.length):!(r&&blanksOf(q).every((_,j)=>String(r[j]??'').trim()));
+   if(empty&&!el.querySelector('.warn')){const p=document.createElement('p');p.className='warn fix';p.style.color='var(--bad)';p.textContent='Some answers are empty. Tap “Check answer” again to check anyway.';el.querySelector('#chk').after(p);return}
+   const ok=grade(q,r).ok;a.st=ok?(a.retry?'fixed':'ok'):'wrong';save();rerender();
+   setTimeout(()=>{const f=el.querySelector('.fb');if(f)f.scrollIntoView({behavior:'smooth',block:'nearest'})},50)};
+ }else{const ag=el.querySelector('#again');if(ag)ag.onclick=()=>{S.ans[q.id]={st:'draft',resp:null,retry:true};save();
+  if(inReview)go({v:'quiz',sec:q.sec,i:qsOf(q.sec).indexOf(q)});else rerender()}}
+ if(q.calc)padInit(el.querySelector('.pad'),q.id);}
+
+function gridHTML(G,resp,ro,done){const given=new Set(G.given.map(k)),u=new Set(resp),t=done?gridTarget(G):null,mx=Math.max(G.cols,G.rows),cs=Math.min(46,Math.floor(560/mx));
+ let cells='';for(let r=0;r<G.rows;r++)for(let c=0;c<G.cols;c++){const kk=r+','+c;let cl='c';
+  if(given.has(kk))cl+=' g0';else if(done){if(u.has(kk)&&t.has(kk))cl+=' u';else if(u.has(kk))cl+=' extra';else if(t.has(kk))cl+=' miss'}else if(u.has(kk))cl+=' u';
+  if(G.labels&&G.labels[kk]&&!given.has(kk))cl+=' lab';cells+=`<button class="${cl}" ${!given.has(kk)&&!ro&&!done?`data-k="${kk}"`:'tabindex="-1"'} aria-label="row ${r+1} column ${c+1}">${G.labels&&G.labels[kk]||''}</button>`;}
+ const l=G.line,R=G.rows,C=G.cols;let ln='';const e=.6;
+ if(l.t==='v')ln=`<line x1="${l.at}" y1="${-e}" x2="${l.at}" y2="${R+e}"/>`;else if(l.t==='h')ln=`<line x1="${-e}" y1="${l.at}" x2="${C+e}" y2="${l.at}"/>`;
+ else if(l.t==='d')ln=`<line x1="${-e}" y1="${-e}" x2="${C+e}" y2="${R+e}"/>`;else ln=`<line x1="${-e}" y1="${R+e}" x2="${C+e}" y2="${-e}"/>`;
+ return `<div class="grid" style="grid-template-columns:repeat(${C},1fr);width:min(100%,${C*cs}px)">${cells}<svg class="ln" viewBox="0 0 ${C} ${R}" preserveAspectRatio="none">${ln.replace('/>',' stroke="#e0452b" stroke-width="3" stroke-dasharray="7 5" vector-effect="non-scaling-stroke"/>')}</svg></div>`;}
+
+/* ---------- scratchpad ---------- */
+const PW=1000,PH=1400;
+function padHTML(id){const t=S.tool;return `<div class="pad"><div class="ptools"><b>✏️ Scratchpad · ทดเลข</b>
+ ${['#15171c','#1f5fd1','#d02b1f'].map(c=>`<button data-c="${c}" class="${!t.er&&t.c===c?'on':''}" aria-label="pen colour"><span class="sw" style="background:${c}"></span></button>`).join('')}
+ <button data-t="er" class="${t.er?'on':''}">Eraser</button><button data-t="un">Undo</button><button data-t="cl">Clear</button><button data-t="sz">Bigger</button><button data-t="po" class="${t.po?'on':''}" title="Ignore finger touches">Pencil only</button></div>
+ <div class="pbox"><canvas width="${PW*2}" height="${PH*2}"></canvas></div></div>`;}
+function padInit(el,id){const cv=el.querySelector('canvas'),bx=el.querySelector('.pbox'),ctx=cv.getContext('2d');ctx.scale(2,2);
+ let strokes=S.pad[id]||[],cur=null,big=false;
+ const size=()=>{const w=bx.clientWidth;bx.style.height=(w*(big?1.4:0.7))+'px';cv.style.height=(w*1.4)+'px'};size();
+ const ro=new ResizeObserver(size);ro.observe(bx);
+ const drawS=s=>{ctx.globalCompositeOperation=s.e?'destination-out':'source-over';ctx.strokeStyle=s.c;ctx.lineWidth=s.w;ctx.lineCap=ctx.lineJoin='round';ctx.beginPath();const p=s.p;ctx.moveTo(p[0],p[1]);if(p.length===2)ctx.lineTo(p[0]+.1,p[1]);for(let i=2;i<p.length;i+=2)ctx.lineTo(p[i],p[i+1]);ctx.stroke()};
+ const redraw=()=>{ctx.clearRect(0,0,PW,PH);strokes.forEach(drawS);ctx.globalCompositeOperation='source-over'};redraw();
+ const persist=()=>{if(strokes.length)S.pad[id]=strokes;else delete S.pad[id];save()};
+ const pos=e=>{const r=cv.getBoundingClientRect();return[Math.round((e.clientX-r.left)/r.width*PW),Math.round((e.clientY-r.top)/r.height*PH)]};
+ const setTA=()=>{cv.style.touchAction=S.tool.po?'pan-y':'none'};setTA();
+ cv.onpointerdown=e=>{if(S.tool.po&&e.pointerType==='touch')return;if(e.button>0)return;e.preventDefault();cv.setPointerCapture(e.pointerId);
+  cur={c:S.tool.c,w:S.tool.er?30:(e.pointerType==='pen'?3.5:4),e:S.tool.er?1:0,p:pos(e)};drawS(cur)};
+ cv.onpointermove=e=>{if(!cur)return;const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+  evs.forEach(ev=>{const[x,y]=pos(ev),p=cur.p;ctx.globalCompositeOperation=cur.e?'destination-out':'source-over';ctx.strokeStyle=cur.c;ctx.lineWidth=cur.w;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(p[p.length-2],p[p.length-1]);ctx.lineTo(x,y);ctx.stroke();p.push(x,y)});ctx.globalCompositeOperation='source-over'};
+ const end=()=>{if(!cur)return;strokes.push(cur);cur=null;persist()};cv.onpointerup=end;cv.onpointercancel=end;cv.onpointerleave=end;
+ el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{S.tool.c=b.dataset.c;S.tool.er=false;save();el.querySelectorAll('[data-c],[data-t=er]').forEach(x=>x.classList.toggle('on',x===b))});
+ el.querySelector('[data-t=er]').onclick=e=>{S.tool.er=true;save();el.querySelectorAll('[data-c]').forEach(x=>x.classList.remove('on'));e.currentTarget.classList.add('on')};
+ el.querySelector('[data-t=un]').onclick=()=>{strokes.pop();redraw();persist()};
+ el.querySelector('[data-t=cl]').onclick=()=>{strokes=[];redraw();persist()};
+ el.querySelector('[data-t=sz]').onclick=e=>{big=!big;e.currentTarget.textContent=big?'Smaller':'Bigger';size()};
+ el.querySelector('[data-t=po]').onclick=e=>{S.tool.po=!S.tool.po;save();e.currentTarget.classList.toggle('on',S.tool.po);setTA()};}
+
+window.__Q=Q;window.__grade=grade;window.__target=gridTarget;
+render();
+}
+</script>
+</body>
+</html>
