@@ -39,6 +39,7 @@ const apps=[
  {t:'Math Fun · Part 1',s:'Decimals · Four operations of decimals',href:'math-fun-1.html',key:'p4-mathfun1-v1',n:100},
  {t:'Science Fun',s:'Materials · particles, melting, chemical reactions',href:'sci-fun.html',key:'p4-scifun-v1',n:80},
  {t:'Science Sup',s:'Light · solar system, day and night, shadows',href:'sci-sup.html',key:'p4-scisup-v1',n:60},
+ {t:'English Fun',s:'Units 6–7 · jobs, tag & short questions, home, present perfect, used for',href:'eng-fun.html',key:'p4-engfun-v1',n:126},
 ];
 const done=k=>{try{const d=JSON.parse(localStorage.getItem(k)||'{}').ans||{};const v=Object.values(d).filter(a=>a.st&&a.st!=='draft');return{d:v.length,ok:v.filter(a=>a.st==='ok'||a.st==='fixed').length}}catch(e){return{d:0,ok:0}}};
 document.getElementById('g').innerHTML=apps.map(a=>{if(!a.href)return `<div class="c"><h2>${a.t}</h2><span class="s">${a.s}</span></div>`;

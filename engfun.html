@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English Fun P4</title>
+<meta name="claude:search" content="An interactive Primary 4 English practice app for units on jobs and things in the home: vocabulary, tag questions, short questions, present perfect and past participles, be used for and be used to, plus guided free writing. Pupils choose or type answers and see explanations of each grammar rule; writing tasks have a plan, a text box or pen pad, a checklist and an example answer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12141a);--ink:light-dark(#15171c,#eef0f5);--soft:light-dark(#5b6170,#a7adbb);--line:light-dark(#d9dce4,#323745);--card:light-dark(#ffffff,#1b1e26);--tint:light-dark(#f3f5fb,#1f232c);--blue:#1d3fbf;--blue2:light-dark(#2f5fe0,#7d9dff);--sun:#ffc83d;--good:light-dark(#11804a,#4fd18b);--goodbg:light-dark(#e4f6ec,#15301f);--bad:light-dark(#c62d1f,#ff7a6b);--badbg:light-dark(#fdeceb,#3a1a17);--dash:#e0452b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--blue);color:#fff;padding:14px 16px}
+header .in{max-width:900px;margin:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:24px;line-height:1.1;margin:0;font-weight:900;flex:1}
+header h1 small{display:block;font-size:14px;font-weight:600;opacity:.85}
+.hbtn{background:rgba(255,255,255,.15);border:0;border-radius:12px;padding:10px 14px;min-height:44px;color:#fff;font-weight:800}
+main{max-width:900px;margin:auto;padding:16px}
+.btn{border:0;border-radius:14px;padding:12px 18px;min-height:48px;font-weight:800;background:var(--blue2);color:#fff}
+.btn.sec{background:var(--tint);color:var(--ink);border:1.5px solid var(--line)}
+.btn.sun{background:var(--sun);color:#1a1500}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+</style>
+<header><div class="in"><h1 id="ttl">English Fun · P4<small>Units 6–7 · ภาษาอังกฤษ</small></h1><a class="hbtn" id="menu" href="./" hidden style="text-decoration:none;align-items:center">☰ All subjects</a><button class="hbtn" id="home" hidden>⌂ Home</button></div></header>
+<style>
+.secs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.sc{border:1.5px solid var(--line);border-radius:20px;padding:16px;background:var(--card);display:grid;gap:10px}
+.sc h2{margin:0;font-size:22px;line-height:1.15}
+.sc .sub{color:var(--soft);font-size:14px;font-weight:700}
+.bar{height:12px;border-radius:9px;background:var(--tint);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.stat{font-size:14px;color:var(--soft)}
+.hero{display:grid;gap:8px;margin:4px 0 18px}
+.hero h2{font-size:32px;line-height:1.05;margin:0;font-weight:900}
+.hero p{margin:0;color:var(--soft)}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.qtop b{font-size:15px;color:var(--soft)}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.dots button{width:36px;height:36px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-size:14px;font-weight:800}
+.dots .ok{background:var(--good);border-color:var(--good);color:#fff}
+.dots .wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.dots .fixed{background:var(--goodbg);border-color:var(--good);color:var(--good)}
+.dots .draft{border-color:var(--blue2)}
+.dots .cur{outline:3px solid var(--sun);outline-offset:1px}
+.card{border:1.5px solid var(--line);border-radius:20px;padding:18px;background:var(--card)}
+.qn{font-weight:900;color:var(--blue2);font-size:15px}
+.qt{font-size:20px;font-weight:700;line-height:1.4;margin:4px 0 14px}
+.qt small{display:block;font-size:16px;font-weight:600;color:var(--soft);margin-top:6px}
+.figbox{display:flex;justify-content:center;margin:6px 0 16px}
+.figbox svg{width:100%;max-width:460px;height:auto}
+svg text{fill:var(--ink);font-family:Nunito,system-ui,sans-serif}
+.fig{color:var(--ink)}
+.clues{margin:0 0 14px;padding-left:22px}
+.clues li{margin:4px 0}
+</style>
+<style>
+.opts{display:grid;gap:10px}
+.opts.figs{grid-template-columns:repeat(auto-fill,minmax(min(46%,150px),1fr))}
+.opt{display:flex;align-items:center;gap:10px;text-align:left;border:2px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--card);min-height:52px;font-weight:700;position:relative}
+.figs .opt{flex-direction:column;justify-content:center;text-align:center;padding:10px}
+.opt svg{width:100%;max-width:150px;height:auto}
+.opt.big{font-size:40px;font-weight:900;justify-content:center}
+.opt.sel{border-color:var(--blue2);background:light-dark(#e9efff,#1c2647)}
+.opt.sel::after{content:"✓";position:absolute;top:6px;right:9px;color:var(--blue2);font-weight:900;font-size:18px}
+.opt.good{border-color:var(--good);background:var(--goodbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt.good::after{content:"✓";color:var(--good);position:absolute;top:6px;right:9px;font-weight:900;font-size:18px}
+.opt.bad::after{content:"✗";color:var(--bad);position:absolute;top:6px;right:9px;font-weight:900;font-size:18px}
+.opt.miss{border-color:var(--good);border-style:dashed}
+.blanks{display:grid;gap:12px}
+.blanks.figs{grid-template-columns:repeat(auto-fill,minmax(min(46%,170px),1fr))}
+.bk{border-radius:14px}
+.figs .bk{border:1.5px solid var(--line);padding:10px;text-align:center}
+.bk svg{width:100%;max-width:150px;height:auto}
+.bl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:18px;font-weight:600}
+.figs .bl{justify-content:center}
+input.in,select.in{font-size:18px;font-weight:800;min-height:46px;border:2px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--bg);width:7.5em;text-align:center}
+select.in{width:auto;min-width:6em;text-align:left}
+.in.g{border-color:var(--good);background:var(--goodbg)}
+.in.b{border-color:var(--bad);background:var(--badbg)}
+.fix{font-size:15px;font-weight:800;color:var(--good)}
+table.tb{border-collapse:collapse;width:100%;font-size:16px;min-width:500px}
+.tb th,.tb td{border:1.5px solid var(--line);padding:6px;text-align:center}
+.tb th{background:var(--tint);font-weight:800}
+.tb td:first-child{text-align:left;font-weight:700;background:var(--tint)}
+.tb input.in{width:100%;max-width:5.5em;padding:4px;min-height:40px}
+.tb .fix{display:block;font-size:13px}
+.scroll{overflow-x:auto}
+</style>
+<style>
+.gwrap{display:flex;justify-content:center;margin:4px 0 8px}
+.grid{position:relative;display:grid;border:2px solid var(--ink);touch-action:manipulation;user-select:none}
+.grid .c{border:1px solid light-dark(#b9bfcc,#4a5060);background:var(--bg);aspect-ratio:1;position:relative;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:15px;padding:0}
+.grid .c.g0{background:var(--ink);cursor:default}
+.grid .c.lab{background:#fff2c2;color:#15171c}
+.grid .c.u{background:var(--blue2)}
+.grid .c.miss{box-shadow:inset 0 0 0 4px var(--good);background:var(--goodbg)}
+.grid .c.extra{background:var(--bad)}
+.grid .c.extra::after{content:"✗";color:#fff}
+.grid .c.okc{background:var(--good)}
+.grid svg.ln{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.legend{font-size:14px;color:var(--soft);text-align:center}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin:0 4px 0 10px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;justify-content:space-between}
+.fb{margin-top:16px;border-radius:16px;padding:14px 16px;border:2px solid}
+.fb.ok{border-color:var(--good);background:var(--goodbg)}
+.fb.no{border-color:var(--bad);background:var(--badbg)}
+.fb h3{margin:0 0 6px;font-size:20px}
+.fb.ok h3{color:var(--good)}.fb.no h3{color:var(--bad)}
+.ex{line-height:1.6}
+.ex p{margin:6px 0}
+.ex ul,.ex ol{margin:6px 0;padding-left:22px}
+.ex b{color:var(--ink)}
+table.mul{font-family:ui-monospace,Menlo,monospace;font-size:22px;border-collapse:collapse;margin:8px 0}
+.mul td{width:1.3em;text-align:center;padding:0 2px}
+.mul .cr td{font-size:14px;color:var(--bad);font-weight:800;height:18px}
+.mul .rs td{border-top:2px solid var(--ink);font-weight:900;color:var(--blue2)}
+</style>
+<style>
+.pad{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;margin-top:18px;border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
+.ptools{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:8px;background:var(--tint);border-bottom:1.5px solid var(--line)}
+.ptools b{font-size:15px;margin-right:auto;padding-left:4px}
+.ptools button{min-width:44px;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:800;font-size:15px;padding:0 10px}
+.ptools button.on{border-color:var(--blue2);box-shadow:inset 0 0 0 2px var(--blue2)}
+.ptools .sw{width:22px;height:22px;border-radius:50%;display:inline-block;vertical-align:middle}
+.pbox{position:relative;overflow:hidden;background-color:#fff;background-image:linear-gradient(#dfe5f2 1px,transparent 1px),linear-gradient(90deg,#dfe5f2 1px,transparent 1px);background-size:28px 28px}
+.pbox canvas{position:absolute;left:0;top:0;width:100%;touch-action:none;display:block}
+.wplan{background:var(--tint);border-radius:14px;padding:12px 14px;margin-bottom:12px;font-size:16px}.wplan ul{margin:6px 0 10px;padding-left:22px}
+.wtxt{width:100%;font:18px/1.6 Nunito,system-ui,sans-serif;border:2px solid var(--line);border-radius:14px;padding:12px;background:var(--bg);color:var(--ink);resize:vertical}
+.wc{font-size:14px;color:var(--soft);margin-top:4px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
+.modal .card{max-width:420px;width:100%}
+.mlist{display:grid;gap:8px}
+.mi{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--card);text-align:left;min-height:52px;width:100%}
+.mi .tag{font-size:12px;font-weight:800;border-radius:8px;padding:2px 8px;color:#fff;background:var(--bad);white-space:nowrap}
+.mi .tag.f{background:var(--good)}
+.big{font-size:44px;font-weight:900;line-height:1}
+.note{font-size:14px;color:var(--soft);margin-top:18px}
+</style>
+<main id="app"></main>
+<script>
+{
+/* ---------- storage ---------- */
+const KEY='p4-engfun-v1';
+let S={ans:{},pad:{},view:{v:'home'},tool:{c:'#15171c',er:false,po:false}};
+try{const t=localStorage.getItem(KEY);if(t)Object.assign(S,JSON.parse(t))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- drawing helpers ---------- */
+const sv=(inner,vb='0 0 120 100')=>`<svg class="fig" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+const P=(pts,f='none')=>`<polygon points="${pts}" fill="${f}" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>`;
+const L=(x1,y1,x2,y2,d)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" stroke-width="2.2" ${d?'stroke-dasharray="4 4"':''}/>`;
+const DL=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#e0452b" stroke-width="2.4" stroke-dasharray="5 4"/>`;
+const T=(x,y,t,s=12,a='middle')=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="800" text-anchor="${a}">${t}</text>`;
+const F={
+ trap:P('20,80 100,80 80,25 40,25'),
+ rtri:P('30,85 30,15 78,85'),
+ arrowUp:P('60,10 95,45 75,45 75,90 45,90 45,45 25,45'),
+ letF:P('35,10 90,10 90,25 52,25 52,42 80,42 80,57 52,57 52,90 35,90'),
+ para:P('12,80 42,20 108,20 78,80'),
+ heart:`<path d="M60 88 C22 62 10 38 28 22 C42 11 56 18 60 30 C64 18 78 11 92 22 C110 38 98 62 60 88Z" fill="none" stroke="currentColor" stroke-width="2.5"/>`,
+ square:P('25,15 95,15 95,85 25,85'),
+ rect:P('12,28 108,28 108,72 12,72'),
+ iso:P('60,10 95,88 25,88'),
+ equi:P('60,12 104,88 16,88'),
+ letE:P('30,10 90,10 90,26 48,26 48,42 80,42 80,58 48,58 48,74 90,74 90,90 30,90'),
+ arrowR:P('10,40 66,40 66,18 110,50 66,82 66,60 10,60'),
+};
+/* cuboid helper */
+function box(x,y,w,h,dx,dy){const A=[x,y],B=[x+w,y],C=[x+w,y+h],D=[x,y+h],a=[x+dx,y-dy],b=[x+w+dx,y-dy],c=[x+w+dx,y+h-dy],d=[x+dx,y+h-dy];
+ const l=(p,q,dd)=>L(p[0],p[1],q[0],q[1],dd);
+ return l(A,B)+l(B,C)+l(C,D)+l(D,A)+l(A,a)+l(B,b)+l(C,c)+l(a,b)+l(b,c)+l(D,d,1)+l(d,a,1)+l(d,c,1);}
+const SOL={
+ cube:sv(box(22,38,52,52,26,24)),
+ cuboid:sv(box(10,45,72,38,26,20)),
+ cyl:sv(`<ellipse cx="60" cy="20" rx="34" ry="10" fill="none" stroke="currentColor" stroke-width="2.2"/>`+L(26,20,26,80)+L(94,20,94,80)+`<path d="M26 80 A34 10 0 0 0 94 80" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M26 80 A34 10 0 0 1 94 80" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 4"/>`),
+ cone:sv(L(60,8,25,82)+L(60,8,95,82)+`<path d="M25 82 A35 10 0 0 0 95 82" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M25 82 A35 10 0 0 1 95 82" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 4"/>`),
+ pyr:sv(L(15,82,80,82)+L(80,82,106,62)+L(60,10,15,82)+L(60,10,80,82)+L(60,10,106,62)+L(60,10,41,62,1)+L(15,82,41,62,1)+L(41,62,106,62,1)),
+ prism:sv(P('14,88 56,88 35,52')+L(35,52,85,24)+L(56,88,106,60)+L(85,24,106,60)+L(14,88,64,60,1)+L(64,60,106,60,1)+L(64,60,85,24,1)),
+};
+function net(cells){const s=18,xs=cells.map(c=>c[0]),ys=cells.map(c=>c[1]),w=(Math.max(...xs)+1)*s,h=(Math.max(...ys)+1)*s;
+ return sv(cells.map(([x,y])=>`<rect x="${x*s+2}" y="${y*s+2}" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2"/>`).join(''),`0 0 ${w+4} ${h+4}`);}
+
+/* charts */
+function chart(c){
+ const W=c.w||400,H=c.h||260,Lx=c.yl?58:44,R=W-14,Tp=34,B=H-(c.xl?48:30);
+ const sy=v=>B-(v/c.max)*(B-Tp),n=c.x.length,bw=(R-Lx)/n,cx=i=>Lx+bw*(i+.5);
+ let s=`<text x="${(Lx+R)/2}" y="18" font-size="15" font-weight="900" text-anchor="middle">${c.t}</text>`;
+ const mi=c.minor||c.step;
+ for(let v=0;v<=c.max+1e-9;v+=mi){const y=sy(v),mj=Math.abs(v/c.step-Math.round(v/c.step))<1e-9;
+  s+=`<line x1="${Lx-(mj?6:3)}" x2="${Lx}" y1="${y}" y2="${y}" stroke="currentColor" stroke-width="1.5"/>`;
+  if(mj){s+=`<line x1="${Lx}" x2="${R}" y1="${y}" y2="${y}" stroke="currentColor" stroke-opacity=".13"/>`+T(Lx-9,y+4,v,12,'end')}}
+ if(c.guide!==false)c.y.forEach((v,i)=>{if(v>0)s+=`<line x1="${Lx}" x2="${cx(i)}" y1="${sy(v)}" y2="${sy(v)}" stroke="currentColor" stroke-opacity=".55" stroke-dasharray="3 3"/>`});
+ if(c.type==='bar')c.y.forEach((v,i)=>{s+=`<rect x="${cx(i)-bw*.28}" y="${sy(v)}" width="${bw*.56}" height="${B-sy(v)}" fill="#5b6fb8"/>`});
+ else{s+=`<polyline points="${c.y.map((v,i)=>cx(i)+','+sy(v)).join(' ')}" fill="none" stroke="currentColor" stroke-width="2.4"/>`;
+  c.y.forEach((v,i)=>{s+=`<circle cx="${cx(i)}" cy="${sy(v)}" r="4" fill="currentColor"/><line x1="${cx(i)}" x2="${cx(i)}" y1="${B}" y2="${B+5}" stroke="currentColor" stroke-width="1.5"/>`})}
+ c.x.forEach((t,i)=>{s+=T(cx(i),B+19,t,12)});
+ s+=`<line x1="${Lx}" y1="${Tp-6}" x2="${Lx}" y2="${B}" stroke="currentColor" stroke-width="2"/><line x1="${Lx}" y1="${B}" x2="${R}" y2="${B}" stroke="currentColor" stroke-width="2"/>`;
+ if(c.yl)s+=`<text transform="translate(14 ${(Tp+B)/2}) rotate(-90)" font-size="12" font-weight="800" text-anchor="middle">${c.yl}</text>`;
+ if(c.xl)s+=T((Lx+R)/2,H-8,c.xl,12);
+ return `<svg class="fig" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+}
+
+/* ---------- multiplication working ---------- */
+function mulTable(a,b){const ds=String(a).split('').map(Number),n=ds.length;let carry=0,carries=[],res=[],steps=[];
+ for(let i=n-1;i>=0;i--){const v=ds[i]*b+carry,pl=['ones','tens','hundreds','thousands','ten thousands'][n-1-i];
+  steps.push(`<li><b>${pl}:</b> ${ds[i]} × ${b}${carry?` + ${carry} (carried)`:''} = ${v}. Write <b>${v%10}</b>${Math.floor(v/10)?`, carry <b>${Math.floor(v/10)}</b>`:''}.</li>`);
+  carries[i]=carry;res.unshift(v%10);carry=Math.floor(v/10);}
+ if(carry){res.unshift(carry);steps.push(`<li>Nothing left to multiply, so write the carried <b>${carry}</b> in front.</li>`)}
+ const W=Math.max(res.length,n+1),pad=(arr,len)=>Array(len-arr.length).fill('').concat(arr);
+ const cr=pad(ds.map((_,i)=>i<n-1&&carries[i+1]?carries[i+1]:'').concat(['']).slice(1),W);
+ /* carry shown above the digit it is added to */
+ const crow=pad(ds.map((_,i)=>carries[i]||''),W);
+ const row=a=>'<tr>'+a.map(x=>`<td>${x}</td>`).join('')+'</tr>';
+ const t=`<table class="mul"><tr class="cr">${crow.map(x=>`<td>${x}</td>`).join('')}</tr>${row(pad(ds,W))}${row(pad(['×',b],W))}<tr class="rs">${pad(res,W).map(x=>`<td>${x}</td>`).join('')}</tr></table>`;
+ return {t,steps:`<ol>${steps.join('')}</ol>`,v:a*b};}
+function mulEx(a,b){const m=mulTable(a,b);return `<p>Line up the numbers and multiply each digit by <b>${b}</b>, starting from the ones. Small red numbers are the carries.</p>${m.t}${m.steps}<p>So ${a} × ${b} = <b>${m.v}</b>.</p><p>Check: ${a} is about ${Math.round(a/1000)*1000}, and ${Math.round(a/1000)*1000} × ${b} = ${Math.round(a/1000)*1000*b}, which is close to ${m.v}. ✓</p>`;}
+function tensEx(x,y){/* y is a multiple of 10 */const t=y/10,m=mulTable(x,t);
+ return `<p>${y} = ${t} × 10, so ${x} × ${y} = ${x} × ${t} × 10.</p><p><b>Step 1:</b> work out ${x} × ${t}.</p>${m.t}${m.steps}<p><b>Step 2:</b> multiply by 10 by adding a zero: ${m.v} × 10 = <b>${m.v*10}</b>.</p>`;}
+
+const mir=(l,R,C)=>([r,c])=>l.t==='v'?[r,2*l.at-1-c]:l.t==='h'?[2*l.at-1-r,c]:l.t==='d'?[c,r]:[R-1-c,C-1-r];
+const k=([r,c])=>r+','+c;
+function gridTarget(G){const m=mir(G.line,G.rows,G.cols),s=new Set(G.given.map(k));G.given.forEach(p=>s.add(k(m(p))));return s;}
+/* ---------- questions ---------- */
+const SECS=[{id:'e1',name:'Jobs',sub:'Unit 6 · jobs and places of work'},{id:'e2',name:'Tag questions',sub:'Unit 6 · …, isn’t she? / …, can he?'},{id:'e3',name:'Short questions',sub:'Unit 6 · Does he? Have you?'},{id:'e4',name:'Things in the home',sub:'Unit 7 · home words, adjectives, too / enough'},{id:'e5',name:'Present perfect',sub:'Unit 7 · have/has + past participle'},{id:'e6',name:'be used for / to',sub:'Unit 7 · What is it used for?'},{id:'e7',name:'Free writing',sub:'Plan, write, then check'},];
+const Q=[],cnt={};
+const add=(sec,o)=>{cnt[sec]=(cnt[sec]||0)+1;Q.push(Object.assign({sec,id:sec+cnt[sec]},o))};
+const YN=['Yes','No'];
+/* ---------- science helpers ---------- */
+const hashS=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+const shuf=(arr,seed)=>{let a=arr.slice(),t=seed>>>0;const rnd=()=>{t=t+0x6D2B79F5>>>0;let r=Math.imul(t^t>>>15,1|t);r^=r+Math.imul(r^r>>>7,61|r);return((r^r>>>14)>>>0)/4294967296};for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const nextId=sec=>sec+((cnt[sec]||0)+1);
+/* MC: first option is correct; options are shuffled per question */
+const MC=(sec,q,opts,ex,o={})=>{const id=nextId(sec);const os=opts.map((t,i)=>typeof t==='string'?{id:'o'+i,t}:{id:'o'+i,...t});add(sec,Object.assign({type:'mc',q,opts:o.keep?os:shuf(os,hashS(id)),ans:'o0',ex},o))};
+/* MU: tick all — right[] then wrong[] */
+const MU=(sec,q,right,wrong,ex,o={})=>{const id=nextId(sec);const os=right.concat(wrong).map((t,i)=>typeof t==='string'?{id:'o'+i,t}:{id:'o'+i,...t});add(sec,Object.assign({type:'multi',q:q+'<small>Tick all that are correct.</small>',opts:shuf(os,hashS(id)),ans:right.map((_,i)=>'o'+i),ex},o))};
+const TF2=['True','False'];
+const TF=(sec,q,st,ex,ch=TF2)=>add(sec,{type:'fill',q,blanks:st.map(([t,a])=>({pre:t,ch,a:[a]})),ex});
+const SEL=(sec,q,bl,ex,o={})=>add(sec,Object.assign({type:'fill',q,blanks:bl.map(([pre,ch,a,post])=>({pre,ch,a:[a],post})),ex},o));
+/* particle pictures */
+const circ=(x,y,r=6.5,f='#5b6fb8')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="#2a3570" stroke-width="1"/>`;
+const PS=()=>{let s='';for(let r=0;r<5;r++)for(let c=0;c<7;c++)s+=circ(18+c*14,22+r*14);return s};
+const PLQ=[[16,44],[29,40],[43,46],[57,41],[71,47],[85,42],[98,48],[22,57],[36,55],[50,59],[64,55],[78,60],[93,61],[15,71],[30,70],[44,73],[58,69],[72,74],[87,73],[101,75],[23,85],[37,86],[52,84],[66,87],[80,86],[95,88]];
+const PL=()=>PLQ.map(([x,y])=>circ(x,y)).join('');
+const PG=()=>[[20,20],[70,15],[100,40],[40,55],[85,80],[20,85],[55,90]].map(([x,y])=>circ(x,y)).join('');
+const fbox=s=>sv(`<rect x="4" y="4" width="112" height="92" rx="6" fill="none" stroke="currentColor" stroke-width="2"/>`+s);
+const solidPic=fbox(PS()),liquidPic=fbox(PL()),gasPic=fbox(PG());
+/* ---------- English helpers ---------- */
+const FILL=(sec,q,bl,ex,o={})=>add(sec,Object.assign({type:'fill',q,blanks:bl.map(([pre,a,post,ch])=>({pre,a:Array.isArray(a)?a:[a],post,ch,txt:1})),ex},o));
+const PP=(sec,q,pairs,ex)=>FILL(sec,q,pairs.map(([v,p],i)=>[`(${'abcde'[i]}) ${v} →`,p]),ex);
+const AT=["just","already","yet"];
+
+/* ===== JOBS VOCABULARY ===== */
+const J='e1';
+MC(J,"This person flies a plane. What is the job?",["pilot","mechanic","waiter","engineer","photographer"],`<p>A <b>pilot</b> flies a plane.</p>`);
+MC(J,"This person repairs cars and machines.",["mechanic","manager","pilot","cook","businessman"],`<p>A <b>mechanic</b> repairs cars and machines.</p>`);
+MC(J,"This person takes photos for newspapers and magazines.",["photographer","firefighter","waiter","engineer","pop star"],`<p>A <b>photographer</b> takes photos.</p>`);
+MC(J,"This person puts out fires and saves people.",["firefighter","police officer","nurse","mechanic","manager"],`<p>A <b>firefighter</b> puts out fires.</p>`);
+MC(J,"This person brings food to people in a restaurant.",["waiter","cook","manager","pilot","engineer"],`<p>A <b>waiter</b> (woman: waitress) brings food to the tables. The <b>cook</b> makes the food in the kitchen.</p>`);
+MC(J,"This person designs and builds bridges, roads and machines.",["engineer","waiter","photographer","pop star","cook"],`<p>An <b>engineer</b> designs and builds things like bridges and machines.</p>`);
+MC(J,"This person is in charge of other people in an office or a shop.",["manager","mechanic","firefighter","nurse","pilot"],`<p>A <b>manager</b> is in charge of other workers.</p>`);
+MC(J,"This person stops other people doing bad things.",["police officer","film star","waiter","engineer","cook"],`<p>A <b>police officer</b> stops people doing bad things.</p>`);
+FILL(J,"Write the job. <small>Check your spelling!</small>",[["(a) A person who makes food in a restaurant is a",["cook","chef"]],["(b) A woman who buys and sells things for a company is a","businesswoman"],["(c) A man who buys and sells things for a company is a","businessman"]],`<ol type="a"><li><b>cook</b> (or chef)</li><li><b>businesswoman</b> — one word: business + woman</li><li><b>businessman</b></li></ol>`);
+FILL(J,"Put the letters in order to make a job.",[["(a) n e e g i n r e →","engineer"],["(b) c h a n m i c e →","mechanic"],["(c) r i f e g h t f r e i →","firefighter"],["(d) l o t i p →","pilot"]],`<ol type="a"><li><b>engineer</b> (e-n-g-i-n-e-e-r)</li><li><b>mechanic</b> (m-e-c-h-a-n-i-c)</li><li><b>firefighter</b> (fire + fighter)</li><li><b>pilot</b></li></ol>`);
+FILL(J,"Write the job. <small>Check your spelling!</small>",[["(a) She takes photos. She is a","photographer"],["(b) He brings food to your table. He is a","waiter"],["(c) She sings pop songs and is famous. She is a",["pop star","popstar"]]],`<ol type="a"><li><b>photographer</b> — p-h-o-t-o-g-r-a-p-h-e-r (ph sounds like f)</li><li><b>waiter</b></li><li><b>pop star</b></li></ol>`);
+MC(J,"Which word is different? <b>firefighter · fire engine · helmet · fire station · pillow</b>",["pillow","firefighter","fire engine","helmet","fire station"],`<p>All the others are about a firefighter’s job. A <b>pillow</b> is for your bed.</p>`);
+MC(J,"Which word is different? <b>waiter · restaurant · menu · cook · comb</b>",["comb","waiter","restaurant","menu","cook"],`<p>Waiter, restaurant, menu and cook are all about a restaurant. A <b>comb</b> is for your hair.</p>`);
+MC(J,"What do we call the special clothes people have to wear for some jobs?",["a uniform","a helmet","a pocket","a factory","a desk"],`<p>A <b>uniform</b> is the special clothes for a job — for example a police officer’s or a nurse’s uniform.</p>`);
+MC(J,"A nurse works in a…",["hospital","factory","fire station","post office","airport"],`<p>Nurses and doctors work in a <b>hospital</b>.</p>`);
+MC(J,"Robots make cars in a…",["factory","office","restaurant","hospital","train station"],`<p>Things like cars are made in a <b>factory</b>.</p>`);
+MC(J,"This is the big lorry that firefighters use.",["fire engine","ambulance","taxi","bus","tractor"],`<p>Firefighters drive a <b>fire engine</b>. An <b>ambulance</b> takes sick people to hospital.</p>`);
+MC(J,"Where do managers usually work, with desks, telephones and computers?",["in an office","in a fire station","in a garden","on a farm","in a pond"],`<p>An <b>office</b> has desks, telephones and computers.</p>`);
+SEL(J,"Compound nouns: which word is <b>stressed</b> (said more strongly)?",[["(a) film star →",["film","star"],"film"],["(b) bus stop →",["bus","stop"],"bus"],["(c) post office →",["post","office"],"post"],["(d) train station →",["train","station"],"train"]],`<p>In compound nouns like these, we usually stress the <b>first</b> word: <b>FILM</b> star, <b>BUS</b> stop, <b>POST</b> office, <b>TRAIN</b> station.</p>`);
+MC(J,"Which sentence is correct?",["My uncle is a mechanic. He repairs cars.","My uncle is a mechanic. He flies planes.","My uncle is a pilot. He repairs cars.","My uncle is a waiter. He puts out fires.","My uncle is a cook. He takes photos."],`<p>A <b>mechanic repairs cars</b>. The other sentences match the wrong job to the wrong work.</p>`);
+
+/* ===== TAG QUESTIONS ===== */
+const G='e2';
+const tagEx=(st,tag,why)=>`<p><b>${st} ${tag}</b></p><p>${why}</p><p>Rule: <b>positive</b> sentence → <b>negative</b> tag. <b>Negative</b> sentence → <b>positive</b> tag. Use the same helping verb and a pronoun (he, she, it, they, you, we).</p>`;
+const TQ=(st,ok,wrong,why)=>MC(G,`Choose the correct tag.<br><b>${st} ___?</b>`,[ok+"?",...wrong.map(w=>w+"?")],tagEx(st,ok+"?",why));
+TQ("You're a pilot,","aren't you",["are you","don't you","isn't you","weren't you"],"You're = you <b>are</b> (positive) → <b>aren't you</b>.");
+TQ("She isn't a nurse,","is she",["isn't she","does she","is it","was she"],"isn't = negative → positive tag <b>is she</b>.");
+TQ("They live in Bangkok,","don't they",["aren't they","do they","doesn't they","didn't they"],"Present simple with <i>live</i> (no helping verb) → use <b>do</b>: <b>don't they</b>.");
+TQ("He works in a factory,","doesn't he",["don't he","isn't he","does he","didn't he"],"He works (present simple, he/she/it) → <b>doesn't he</b>.");
+TQ("You didn't send the email,","did you",["didn't you","do you","were you","have you"],"didn't = negative past → positive <b>did you</b>.");
+TQ("She made a cake,","didn't she",["doesn't she","did she","wasn't she","hasn't she"],"made = past simple (positive) → <b>didn't she</b>.");
+TQ("We can swim,","can't we",["can we","don't we","aren't we","won't we"],"can (positive) → <b>can't we</b>.");
+TQ("He can't drive,","can he",["can't he","does he","is he","can't it"],"can't (negative) → <b>can he</b>.");
+TQ("You've met my cousin,","haven't you",["have you","didn't you","don't you","aren't you"],"You've = you <b>have</b> → <b>haven't you</b>.");
+TQ("Tom hasn't finished his homework,","has he",["hasn't he","did he","is he","has Tom"],"hasn't (negative) → <b>has he</b>. Use the pronoun <i>he</i>, not the name.");
+TQ("They were at the post office,","weren't they",["were they","aren't they","didn't they","wasn't they"],"were (positive) → <b>weren't they</b>.");
+TQ("It wasn't cold yesterday,","was it",["wasn't it","is it","did it","was he"],"wasn't (negative) → <b>was it</b>.");
+TQ("Your dad will help us,","won't he",["will he","doesn't he","isn't he","wouldn't he"],"will (positive) → <b>won't he</b> (won't = will not).");
+TQ("The robots are cleaning the floor,","aren't they",["are they","don't they","isn't it","weren't they"],"are (positive) → <b>aren't they</b>. Robots → they.");
+TQ("Mia has got a new bike,","hasn't she",["has she","doesn't she","isn't she","hadn't she"],"has got (positive) → <b>hasn't she</b>.");
+TQ("Ben doesn't like rice,","does he",["doesn't he","is he","did he","does Ben"],"doesn't (negative) → <b>does he</b>.");
+FILL(G,"Write the tag question. <small>Example: isn't she?</small>",[["(a) The firefighters were brave,","weren't they?"],["(b) You don't eat meat,","do you?"],["(c) Anna went to the airport,","didn't she?"]],`<ol type="a"><li>were (positive) → <b>weren't they?</b></li><li>don't (negative) → <b>do you?</b></li><li>went = past simple → <b>didn't she?</b></li></ol>`);
+FILL(G,"Write the tag question.",[["(a) He's a waiter,","isn't he?"],["(b) You haven't seen my keys,","have you?"],["(c) Your sister can cook,","can't she?"]],`<ol type="a"><li>He’s = he <b>is</b> → <b>isn't he?</b></li><li>haven't → <b>have you?</b></li><li>can → <b>can't she?</b></li></ol>`);
+FILL(G,"Write the tag question.",[["(a) They won't be late,","will they?"],["(b) It's raining,","isn't it?"],["(c) The children played football,","didn't they?"]],`<ol type="a"><li>won't → <b>will they?</b></li><li>It's = it <b>is</b> → <b>isn't it?</b></li><li>played = past → <b>didn't they?</b></li></ol>`);
+MC(G,"Which tag question is correct?",["She's a manager, isn't she?","She's a manager, is she?","She's a manager, doesn't she?","She isn't a manager, isn't she?","She's a manager, isn't he?"],`<p>She’s = she <b>is</b> (positive) → <b>isn't she?</b> The tag must be negative, use the same verb (is), and the right pronoun (she).</p>`);
+
+/* ===== SHORT QUESTIONS ===== */
+const H='e3';
+const sqEx=(st,sq,why)=>`<p>“${st}” → “<b>${sq}</b>”</p><p>${why}</p><p>Rule: a <b>short question</b> shows interest or surprise. Use the <b>same</b> helping verb and keep it <b>positive or negative like the sentence</b>, then add the pronoun.</p>`;
+const SQ=(st,ok,wrong,why)=>MC(H,`Reply with a short question to show interest.<br><b>“${st}”</b>`,[ok,...wrong],sqEx(st,ok,why));
+SQ("My son works in a factory.","Does he?",["Is he?","Doesn't he?","Did he?","Does she?"],"works = present simple (he) → <b>Does he?</b>");
+SQ("Her cousin's just fallen into the pond!","Has she?",["Is she?","Did she?","Hasn't she?","Has he?"],"cousin's just fallen = cousin <b>has</b> fallen → <b>Has she?</b>");
+SQ("They didn't have a meeting last week.","Didn't they?",["Did they?","Don't they?","Weren't they?","Didn't he?"],"didn't (negative) → stays negative: <b>Didn't they?</b>");
+SQ("He won't tidy his room!","Won't he?",["Will he?","Doesn't he?","Isn't he?","Won't it?"],"won't → <b>Won't he?</b>");
+SQ("I'm going to be a pilot.","Are you?",["Am I?","Do you?","Aren't you?","Is he?"],"I'm = I <b>am</b> → we answer about <i>you</i>: <b>Are you?</b>");
+SQ("We went to Korea last year.","Did you?",["Were you?","Do you?","Didn't you?","Went you?"],"went = past simple → <b>Did you?</b>");
+SQ("My sister can play the violin.","Can she?",["Does she?","Can't she?","Is she?","Can he?"],"can → <b>Can she?</b>");
+SQ("Tom isn't at school today.","Isn't he?",["Is he?","Doesn't he?","Wasn't he?","Isn't she?"],"isn't (negative) → <b>Isn't he?</b>");
+SQ("I've repaired twelve cars.","Have you?",["Did you?","Haven't you?","Are you?","Has he?"],"I've = I <b>have</b> → <b>Have you?</b>");
+SQ("The robots clean the floor every day.","Do they?",["Does it?","Are they?","Don't they?","Did they?"],"clean (present simple, they) → <b>Do they?</b>");
+SQ("My dad doesn't like coffee.","Doesn't he?",["Does he?","Isn't he?","Didn't he?","Don't he?"],"doesn't (negative) → <b>Doesn't he?</b>");
+SQ("It was very cold yesterday.","Was it?",["Is it?","Did it?","Wasn't it?","Was he?"],"was → <b>Was it?</b>");
+SQ("Sam has got three dogs.","Has he?",["Does he?","Is he?","Hasn't he?","Has it?"],"has got → <b>Has he?</b>");
+SQ("I can't swim.","Can't you?",["Can you?","Don't you?","Can't I?","Aren't you?"],"can't (negative) → <b>Can't you?</b>");
+SQ("Lisa, the film star, will come to our school.","Will she?",["Won't she?","Does she?","Is she?","Will he?"],"will → <b>Will she?</b> (Lisa = she)");
+FILL(H,"Write a short question to reply. <small>Example: Does he?</small>",[["(a) “My mum works in a hospital.” →","Does she?"],["(b) “We didn't see the fire engine.” →","Didn't you?"],["(c) “Jack was at the train station.” →","Was he?"]],`<ol type="a"><li>works → <b>Does she?</b></li><li>didn't → <b>Didn't you?</b> (we → you)</li><li>was → <b>Was he?</b></li></ol>`);
+FILL(H,"Write a short question to reply.",[["(a) “I've been to London.” →","Have you?"],["(b) “They aren't hungry.” →","Aren't they?"],["(c) “The engineer built that bridge.” →",["Did he?","Did she?"]]],`<ol type="a"><li>I've = I have → <b>Have you?</b></li><li>aren't → <b>Aren't they?</b></li><li>built = past → <b>Did he?</b> (or Did she?)</li></ol>`);
+FILL(H,"Write a short question to reply.",[["(a) “My brother is a firefighter.” →","Is he?"],["(b) “I don't like ice cream.” →","Don't you?"],["(c) “We'll go to the beach tomorrow.” →","Will you?"]],`<ol type="a"><li>is → <b>Is he?</b></li><li>don't → <b>Don't you?</b></li><li>We'll = we will → <b>Will you?</b></li></ol>`);
+MC(H,"Why do we use short questions like “Does he?” or “Haven't you?”",["To show interest or surprise","To say goodbye","To check a word’s spelling","To give an order","To say sorry"],`<p>Short questions show that we are <b>interested</b> or <b>surprised</b>: “I’ve got a robot!” – “Have you?”</p>`);
+MC(H,"Which is a <b>short question</b> (not a tag question)?",["“I passed the test!” – “Did you?”","You passed the test, didn't you?","She's a nurse, isn't she?","They can swim, can't they?","It's cold, isn't it?"],`<p>A <b>short question</b> is a reply on its own: “Did you?” A <b>tag question</b> is added to the end of your own sentence: “…, isn't she?”</p>`);
+
+/* ===== THINGS IN THE HOME ===== */
+const K='e4';
+MC(K,"You keep food and drinks cold in this.",["fridge","oven","cupboard","shelf","sofa"],`<p>A <b>fridge</b> keeps food cold.</p>`);
+MC(K,"You cook or bake food in this.",["oven","fridge","towel","toilet","gate"],`<p>We cook and bake in an <b>oven</b>.</p>`);
+MC(K,"You dry yourself with this after a shower.",["towel","soap","shampoo","shelf","key"],`<p>A <b>towel</b> dries you.</p>`);
+MC(K,"You wash your hair with this.",["shampoo","soap","towel","comb","glass"],`<p><b>Shampoo</b> is for washing hair. <b>Soap</b> is usually for hands and body.</p>`);
+MC(K,"You use this to open a door.",["key","gate","comb","oven","shelf"],`<p>A <b>key</b> opens a door.</p>`);
+MC(K,"You put books on this on the wall.",["shelf","sofa","toilet","fridge","towel"],`<p>A <b>shelf</b> holds books and things. Plural: shelves.</p>`);
+MC(K,"You sit on this in the living room.",["sofa","shelf","oven","sink","gate"],`<p>A <b>sofa</b> is a long soft seat.</p>`);
+MC(K,"You go through this to get into the garden.",["gate","oven","fridge","towel","comb"],`<p>A <b>gate</b> is a door in a fence or wall outside.</p>`);
+FILL(K,"Put the letters in order.",[["(a) g d r i f e →","fridge"],["(b) l e t o i t →","toilet"],["(c) n o v e →","oven"],["(d) w e l t o →","towel"]],`<ol type="a"><li><b>fridge</b> (j sound = dge)</li><li><b>toilet</b></li><li><b>oven</b></li><li><b>towel</b></li></ol>`);
+FILL(K,"Write the word.",[["(a) You use it to wash your hands. s___","soap"],["(b) You brush your teeth with a t___","toothbrush"],["(c) You keep plates and cups in a c___","cupboard"]],`<ol type="a"><li><b>soap</b></li><li><b>toothbrush</b> (tooth + brush)</li><li><b>cupboard</b> — the p is silent: “cub-erd”</li></ol>`);
+SEL(K,"Complete the words with <b>ge</b>, <b>dge</b>, <b>gi</b> or <b>j</b>.",[["(a) banda___",["ge","dge","gi","j"],"ge"],["(b) sle___",["ge","dge","gi","j"],"dge"],["(c) fire en___ne",["ge","dge","gi","j"],"gi"],["(d) py___amas",["ge","dge","gi","j"],"j"],["(e) fri___",["ge","dge","gi","j"],"dge"]],`<ol type="a"><li>banda<b>ge</b></li><li>sle<b>dge</b></li><li>en<b>gi</b>ne</li><li>py<b>j</b>amas</li><li>fri<b>dge</b></li></ol><p>After a short vowel sound we often write <b>dge</b> (fridge, sledge, bridge).</p>`);
+const ADJ=["tidy","untidy","full","empty","broken","cheap","expensive","heavy","light","unusual"];
+SEL(K,"Choose the best adjective.",[["(a) There's too much juice in the glass. It's too",ADJ,"full","."],["(b) Would you like more lemonade? Your glass is",ADJ,"empty","."],["(c) We need to repair the toilet because it's",ADJ,"broken","."],["(d) The camera cost only 20 baht. It was really",ADJ,"cheap","."]],`<ol type="a"><li><b>full</b></li><li><b>empty</b> — nothing in it</li><li><b>broken</b> — it doesn’t work</li><li><b>cheap</b> — it didn’t cost much (opposite: expensive)</li></ol>`);
+SEL(K,"Choose the best adjective.",[["(a) Please tidy your room. It's very",ADJ,"untidy","."],["(b) You need a million pounds to buy that car. It's very",ADJ,"expensive","."],["(c) Grandma can't carry her suitcase. It's too",ADJ,"heavy","for her."],["(d) I've never seen a lamp like that. It's very",ADJ,"unusual","."]],`<ol type="a"><li><b>untidy</b></li><li><b>expensive</b></li><li><b>heavy</b></li><li><b>unusual</b> — different, not normal</li></ol>`);
+SEL(K,"Choose <b>too</b> or <b>enough</b>.",[["(a) This box is",["too","enough"],"too","heavy for me to lift."],["(b) Is the bag light",["too","enough"],"enough","to take on the plane?"],["(c) My room isn't tidy",["too","enough"],"enough","."],["(d) I like that watch, but it's",["too","enough"],"too","expensive."]],`<p><b>too</b> + adjective = more than you want: <b>too heavy</b>, <b>too expensive</b>.</p><p>adjective + <b>enough</b> = as much as you need: <b>light enough</b>, <b>tidy enough</b>. Notice <i>enough</i> goes <b>after</b> the adjective.</p>`);
+MC(K,"Which sentence is correct?",["My bag isn't big enough for all my books.","My bag isn't enough big for all my books.","My bag is too enough big.","My bag isn't big too for my books.","My bag enough isn't big."],`<p><i>enough</i> comes <b>after</b> the adjective: <b>big enough</b>.</p>`);
+MC(K,"What is the opposite of <b>tidy</b>?",["untidy","empty","broken","heavy","cheap"],`<p>The opposite of tidy is <b>untidy</b> (un + tidy).</p>`);
+MC(K,"What is the opposite of <b>heavy</b>?",["light","full","cheap","tidy","unusual"],`<p>The opposite of heavy is <b>light</b>.</p>`);
+MC(K,"Where do you usually find a <b>toilet</b>, <b>soap</b> and <b>shampoo</b>?",["in the bathroom","in the garden","in the living room","in the garage","on the roof"],`<p>They are in the <b>bathroom</b>.</p>`);
+MU(K,"Which things do you usually find in the <b>kitchen</b>?",["oven","fridge","cupboard"],["shampoo","bed","gate"],`<p>An <b>oven</b>, a <b>fridge</b> and <b>cupboards</b> are in the kitchen.</p>`);
+
+MC(K,"Which word is spelt correctly?",["fridge","fride","frige","fridj","frigde"],`<p><b>fridge</b> — f-r-i-d-g-e. The j sound after a short vowel is spelt <b>dge</b>.</p>`);
+
+/* ===== PRESENT PERFECT & PAST PARTICIPLES ===== */
+const PR='e5';
+const ppEx=l=>`<ul>${l.map(([v,a,b])=>`<li>${v} → ${a} → <b>${b}</b></li>`).join('')}</ul><p>Format: verb → past simple → <b>past participle</b>.</p>`;
+PP(PR,"Write the past participle.",[["fly","flown"],["give","given"],["come","come"],["know","known"],["make","made"]],ppEx([["fly","flew","flown"],["give","gave","given"],["come","came","come"],["know","knew","known"],["make","made","made"]]));
+PP(PR,"Write the past participle.",[["choose","chosen"],["drive","driven"],["break","broken"],["leave","left"],["forget","forgotten"]],ppEx([["choose","chose","chosen"],["drive","drove","driven"],["break","broke","broken"],["leave","left","left"],["forget","forgot","forgotten"]]));
+PP(PR,"Write the past participle.",[["hurt","hurt"],["find","found"],["stand","stood"],["ride","ridden"],["catch","caught"]],ppEx([["hurt","hurt","hurt"],["find","found","found"],["stand","stood","stood"],["ride","rode","ridden"],["catch","caught","caught"]]));
+PP(PR,"Write the past participle.",[["swim","swum"],["sleep","slept"],["lose","lost"],["draw","drawn"],["read","read"]],ppEx([["swim","swam","swum"],["sleep","slept","slept"],["lose","lost","lost"],["draw","drew","drawn"],["read","read","read (say “red”)"]]));
+PP(PR,"Write the past participle.",[["grow","grown"],["sit","sat"],["buy","bought"],["drink","drunk"],["take","taken"]],ppEx([["grow","grew","grown"],["sit","sat","sat"],["buy","bought","bought"],["drink","drank","drunk"],["take","took","taken"]]));
+PP(PR,"Write the past participle.",[["hear","heard"],["send","sent"],["eat","eaten"],["meet","met"],["cut","cut"]],ppEx([["hear","heard","heard"],["send","sent","sent"],["eat","ate","eaten"],["meet","met","met"],["cut","cut","cut"]]));
+const PQ=(st,ok,wrong,why)=>MC(PR,`Choose the correct word.<br><b>${st}</b>`,[ok,...wrong],`<p>${st.replace('___','<b>'+ok+'</b>')}</p><p>${why}</p>`);
+PQ("Michael has just ___ 200 metres butterfly.","swum",["swam","swim","swimmed","swimming"],"has + past participle. swim → swam → <b>swum</b>.");
+PQ("Why are you tired? You've just ___ for two hours!","slept",["sleeped","sleep","sleeping","sleept"],"sleep → slept → <b>slept</b>.");
+PQ("My little cousin has ___ his favourite teddy.","lost",["losed","lose","loosed","losing"],"lose → lost → <b>lost</b>.");
+PQ("Grandpa has been at the lake for hours, but he hasn't ___ any fish yet.","caught",["catched","catch","catching","cought"],"catch → caught → <b>caught</b> (not catched).");
+PQ("I've ___ a picture for my friend and one for my mum.","drawn",["drew","drawed","draw","drown"],"draw → drew → <b>drawn</b>. (Drown is a different word!)");
+PQ("You've ___ a lot since the last time we saw you!","grown",["grew","growed","grow","growing"],"grow → grew → <b>grown</b>.");
+PQ("Richard isn't pleased. He's just ___ on a banana!","sat",["sit","sitted","seat","sitting"],"sit → sat → <b>sat</b>.");
+MC(PR,"Choose the helping verb: <b>She ___ just finished her lunch.</b>",["has","have","is","did","was"],`<p>Present perfect = <b>have/has</b> + past participle. With <i>she</i> use <b>has</b>.</p>`);
+MC(PR,"Choose the helping verb: <b>Mum and Dad ___ gone to the old city.</b>",["have","has","are","did","was"],`<p>With <i>they</i> (Mum and Dad) use <b>have</b>: They have gone.</p>`);
+SEL(PR,"Choose <b>just</b>, <b>already</b> or <b>yet</b>.",[["(a) I haven't caught any fish",AT,"yet","."],["(b) Holly has",AT,"already","read 200 pages of her new book."],["(c) Look! Jenny has",AT,"just","fallen off her horse!"],["(d) Have you finished your homework",AT,"yet","?"]],`<ul><li><b>just</b> = a very short time ago: “has <b>just</b> fallen”.</li><li><b>already</b> = sooner than expected: “has <b>already</b> read”.</li><li><b>yet</b> = in questions and negatives, at the <b>end</b>: “haven't … <b>yet</b>”, “Have you … <b>yet</b>?”</li></ul>`);
+FILL(PR,"Write the correct form of the verb.",[["(a) Jenny has","broken","(break) her leg."],["(b) Ivan has","flown","(fly) to Cairo."],["(c) We have","forgotten","(forget) our camera!"]],`<ol type="a"><li>break → broke → <b>broken</b></li><li>fly → flew → <b>flown</b></li><li>forget → forgot → <b>forgotten</b></li></ol>`);
+MC(PR,"Which sentence is correct?",["I have eaten breakfast.","I have ate breakfast.","I has eaten breakfast.","I have eat breakfast.","I am eaten breakfast."],`<p>have + <b>past participle</b>: eat → ate → <b>eaten</b>. With <i>I</i> use <b>have</b>.</p>`);
+TF(PR,"Read: <i>Jenny has just come back from Cairo. She has ridden a camel, but she has hurt her knee. She hasn't lost her camera, but she has forgotten her hat.</i>",[["(a) Has Jenny ridden a camel?","Yes"],["(b) Has she lost her camera?","No"],["(c) Has she hurt her knee?","Yes"],["(d) Has she forgotten her hat?","Yes"]],`<ol type="a"><li>“She <b>has ridden</b> a camel” → <b>Yes</b></li><li>“She <b>hasn't lost</b> her camera” → <b>No</b></li><li>“she <b>has hurt</b> her knee” → <b>Yes</b></li><li>“she <b>has forgotten</b> her hat” → <b>Yes</b></li></ol>`,["Yes","No"]);
+
+PQ("Ivan has ___ a kitten for his sister.","bought",["buyed","buy","brought","buying"],"buy → bought → <b>bought</b>. (<i>brought</i> comes from <i>bring</i>.)");
+
+/* ===== BE USED FOR / TO ===== */
+const U='e6';
+const UQ=(item,ok,wrong)=>{const pl=['scissors','combs'].includes(item);MC(U,`What ${pl?'are':'is'} <b>${item}</b> used for?`,[ok,...wrong],`<p><b>${ok}</b></p><p>Pattern: <b>${pl?'They’re':'It’s'} used for</b> + <b>-ing</b> verb.</p>`)};
+UQ("scissors","They're used for cutting paper.",["They're used for washing your hair.","They're used for holding a drink.","They're used for combing your hair.","They're used for cleaning your teeth."]);
+UQ("shampoo","It's used for washing your hair.",["It's used for cutting paper.","It's used for holding a drink.","It's used for opening a door.","It's used for cooking food."]);
+UQ("a toothbrush","It's used for cleaning your teeth.",["It's used for washing your hands.","It's used for drying your body.","It's used for cutting paper.","It's used for keeping food cold."]);
+UQ("a glass","It's used for holding a drink.",["It's used for combing your hair.","It's used for opening a door.","It's used for cleaning your teeth.","It's used for cooking food."]);
+UQ("combs","They're used for combing your hair.",["They're used for cutting paper.","They're used for washing your hands.","They're used for holding a drink.","They're used for opening doors."]);
+UQ("soap","It's used for washing your hands.",["It's used for drying your hair.","It's used for cutting paper.","It's used for keeping food cold.","It's used for holding a drink."]);
+UQ("a key","It's used for opening a door.",["It's used for cleaning your teeth.","It's used for cooking food.","It's used for washing your hair.","It's used for drying your hands."]);
+UQ("an oven","It's used for cooking food.",["It's used for keeping food cold.","It's used for washing clothes.","It's used for cutting paper.","It's used for combing your hair."]);
+UQ("a fridge","It's used for keeping food cold.",["It's used for cooking food.","It's used for drying your body.","It's used for opening a door.","It's used for holding a drink."]);
+UQ("a towel","It's used for drying yourself.",["It's used for washing your hair.","It's used for cooking food.","It's used for cutting paper.","It's used for keeping food cold."]);
+SEL(U,"Choose <b>for</b> or <b>to</b>.",[["(a) A pen is used",["for","to"],"to","write."],["(b) A pen is used",["for","to"],"for","writing."],["(c) An umbrella is used",["for","to"],"to","keep you dry."],["(d) A ladder is used",["for","to"],"for","climbing up high."]],`<ul><li>used <b>for</b> + <b>-ing</b>: used for writing, used for climbing</li><li>used <b>to</b> + <b>verb</b> (no -ing): used to write, used to keep</li></ul>`);
+SEL(U,"Choose the correct form.",[["(a) Scissors are used for",["cut","cutting","to cut"],"cutting","paper."],["(b) Scissors are used to",["cut","cutting","cuts"],"cut","paper."],["(c) A camera is used for",["take","taking","took"],"taking","photos."],["(d) Nets were used to",["catch","catching","caught"],"catch","fish."]],`<p><b>for</b> + -ing (cutting, taking). <b>to</b> + base verb (cut, catch).</p>`);
+SEL(U,"Choose <b>It's</b> or <b>They're</b>.",[["(a) Scissors:",["It's","They're"],"They're","used for cutting paper."],["(b) A glass:",["It's","They're"],"It's","used for holding a drink."],["(c) Combs:",["It's","They're"],"They're","used for combing your hair."],["(d) Shampoo:",["It's","They're"],"It's","used for washing your hair."]],`<p>One thing (or a word like shampoo, soap) → <b>It's</b>. More than one (scissors, combs) → <b>They're</b>. Scissors is always plural!</p>`);
+FILL(U,"Write the correct form of the verb.",[["(a) We saw an old oven which was used for","cooking","(cook) meat."],["(b) People used soap to","wash","(wash) their clothes."],["(c) Long ago, eggs were used to","pay","(pay) for things."]],`<ol type="a"><li>used for + -ing → <b>cooking</b></li><li>used ... to + verb → <b>wash</b></li><li>used to + verb → <b>pay</b></li></ol>`);
+FILL(U,"Write <b>for</b> or <b>to</b>.",[["(a) There was a big stone and nobody knew what it was used","for","!"],["(b) We could use our phones","for","taking pictures outside."],["(c) The Ancient Egyptians used levers","to","lift the rocks."]],`<ol type="a"><li>“what it was used <b>for</b>” — the question ends with <i>for</i>.</li><li>for + -ing (taking) → <b>for</b></li><li>to + verb (lift) → <b>to</b></li></ol>`);
+MC(U,"What is a camera used for?",["It's used for taking photos.","It's used for taking photo.","It's used to taking photos.","It's use for taking photos.","They're used for taking photos."],`<p>A camera (one thing) → <b>It's used for taking photos.</b></p>`);
+MC(U,"Which sentence is correct?",["A fridge is used for keeping food cold.","A fridge is used for keep food cold.","A fridge is used to keeping food cold.","A fridge is use for keeping food cold.","A fridge is using for keeping food cold."],`<p><b>is used for</b> + <b>-ing</b>: is used for <b>keeping</b>.</p>`);
+MC(U,"Which sentence is correct?",["A ladder is used to climb up high.","A ladder is used to climbing up high.","A ladder is used for climb up high.","A ladder used for climbing up high.","A ladder is use to climb up high."],`<p><b>is used to</b> + base verb: is used to <b>climb</b>.</p>`);
+MC(U,"Complete the question: <b>What ___ a toothbrush used for?</b>",["is","are","does","do","was it"],`<p>One toothbrush → <b>What is a toothbrush used for?</b> (For scissors we say: What <b>are</b> scissors used for?)</p>`);
+
+UQ("an umbrella","It's used for keeping you dry in the rain.",["It's used for cooking food.","It's used for cleaning your teeth.","It's used for cutting paper.","It's used for opening a door."]);
+
+/* ===== FREE WRITING ===== */
+const W='e7';
+const WR=(title,prompt,plan,words,model,min=50)=>add(W,{type:'write',q:`<b>${title}</b><small>${prompt}</small>`,plan,words,min,calc:1,padLabel:'✏️ Writing pad · เขียนด้วยปากกา',
+ ex:`<p><b>Check your writing:</b></p><ul><li>Did you answer all the planning questions?</li><li>Does every sentence start with a capital letter and end with a full stop (.) or question mark (?)?</li><li>Did you use some new words from the unit?</li><li>Is your spelling correct? Check the useful words.</li><li>Did you write at least ${min} words?</li></ul><p><b>Example answer:</b></p><p style="background:var(--tint);padding:10px 12px;border-radius:12px">${model}</p>`});
+WR("My dream job","Write about the job you want to do when you grow up.",["What job do you want to do?","Where will you work?","What will you do every day?","Do you need to wear a uniform?","Why do you want this job?"],["engineer","pilot","photographer","firefighter","manager","uniform","office","factory","because"],"When I grow up, I want to be a pilot. I will work at an airport and fly big planes to different countries. Every day I will check the plane before I fly. I will wear a smart uniform with a hat. I want to be a pilot because I love travelling and I think flying is exciting. It's a great job, isn't it?");
+WR("A robot I invented","Describe a robot that you invented.",["What is your robot called?","What does it look like?","What is it used for?","How does it help people?","Where does it work?"],["It's used for …","It can …","kitchen","factory","clean","repair","helpful","unusual"],"My robot is called Tidy-Bot. It is small and silver, with long arms and wheels instead of legs. It's used for tidying bedrooms. It picks up toys and books and puts them on the shelf. It can also clean the floor. Tidy-Bot helps children who are too busy to tidy their rooms. My mum loves it!");
+WR("My favourite room at home","Write about your favourite room.",["Which room is it?","What things are in the room?","What are they used for?","What do you do there?","Why do you like it?"],["sofa","shelf","cupboard","fridge","oven","It's used for …","tidy","comfortable"],"My favourite room is the kitchen. There is a big fridge, an oven and lots of cupboards. The oven is used for baking cakes, and the fridge is used for keeping our food cold. On Saturdays I help my mum cook lunch there. I like the kitchen because it always smells delicious and my family talks together there.");
+WR("Things I have done this year","Write about things you have done this year. Use the present perfect (have/has + past participle).",["Where have you been?","What new things have you tried?","What have you learnt at school?","What haven't you done yet?","What would you like to do next?"],["I have just …","I have already …","I haven't … yet","been","seen","eaten","won","learnt"],"This year has been very busy. I have been to Chiang Mai with my family and I have seen elephants. I have tried a new sport — I have learnt to swim butterfly! At school I have read three English books. I haven't won a competition yet, but I will try again next year. I have already made two new friends.");
+WR("My favourite season (forum post)","Write a forum post for Harry’s blog about your favourite season.",["What's your favourite season?","What is the weather like?","What do you like doing?","Where did you go last year?","What will you do differently this year?"],["sunny","rainy","cool","hot","because","last year","this year","isn't it?"],"Hi Harry! My favourite season is the rainy season. The weather is cooler and the plants are very green. I love playing in the rain with my friends. Last year we went to a waterfall and it was amazing. This year I'll take an umbrella and a raincoat, because I got very wet last time! Rain is fun, isn't it?");
+WR("My teacher's topic","Write the topic your teacher gave you in the first line, then write your answer.",["What is the topic?","What do you want to say first?","Give two or three details or examples.","How do you feel about it?","Write an ending sentence."],["First, …","Also, …","Then, …","Finally, …","because","I think …"],"Topic: My best friend.<br>My best friend is Nat. We have been friends since Grade 1. First, he is very funny and always makes me laugh. Also, he is good at maths and helps me when I find it hard. Then, after school we play football together. Finally, I think a good friend is someone who helps you, and Nat always does.",40);
+
+/* ---------- grid logic ---------- */
+Q.filter(q=>q.type==='grid').forEach(q=>{const t=gridTarget(q.grid),n=t.size-new Set(q.grid.given.map(k)).size;
+ const how={v:'the same row, the same number of squares from the line, on the other side',h:'the same column, the same number of squares above or below the line',d:'the square you get by swapping its row and column number, across the slanted line',a:'the square directly across the slanted line, the same distance away'}[q.grid.line.t];
+ q.ex=`<p>Every shaded square needs a <b>partner</b> on the other side of the line: ${how}.</p><p>Squares on the line itself are their own partner.</p><p>Go through the shaded squares one at a time and shade each partner. You needed to shade <b>${n}</b> squares.</p><p>Green boxes show the squares that should be shaded. Red ✗ shows squares that should not be shaded.</p>`;});
+
+/* ---------- helpers ---------- */
+const wcount=t=>(String(t).trim().match(/[A-Za-z0-9’']+/g)||[]).length;
+const norm=s=>String(s??'').toLowerCase().replace(/[‘’`´]/g,"'").replace(/[\s,$?.!]/g,'');
+const blanksOf=q=>q.type==='table'?q.table.rows.flat().filter(c=>typeof c==='object'):q.blanks;
+const st=id=>(S.ans[id]||{}).st;
+function grade(q,r){
+ if(q.type==='write')return{ok:true};
+ if(q.type==='mc')return{ok:r===q.ans};
+ if(q.type==='multi'){const a=new Set(r||[]);return{ok:a.size===q.ans.length&&q.ans.every(x=>a.has(x))}}
+ if(q.type==='grid'){const t=gridTarget(q.grid),u=new Set((r||[]).concat(q.grid.given.map(k)));return{ok:u.size===t.size&&[...t].every(x=>u.has(x))}}
+ const per=blanksOf(q).map((b,i)=>b.a.map(norm).includes(norm((r||[])[i])));return{ok:per.every(Boolean),per};}
+
+/* ---------- views ---------- */
+const app=document.getElementById('app'),homeB=document.getElementById('home');
+const go=v=>{S.view=v;save();render();scrollTo(0,0)};
+homeB.onclick=()=>go({v:'home'});
+if(/github\.io$/.test(location.hostname))document.getElementById('menu').hidden=false;
+const qsOf=sec=>Q.filter(q=>q.sec===sec);
+function render(){const v=S.view;homeB.hidden=v.v==='home';
+ if(v.v==='quiz')return quiz(v);if(v.v==='sum')return summary(v.sec);if(v.v==='rev')return review(v);home();}
+
+function counts(list){const c={ok:0,wrong:0,fixed:0,done:0};list.forEach(q=>{const s=st(q.id);if(s&&s!=='draft'){c.done++;c[s]++}});return c;}
+function home(){
+ const all=counts(Q),mist=Q.filter(q=>st(q.id)==='wrong');
+ app.innerHTML=`<div class="hero"><h2>Practise, check, fix.</h2><p>${Q.length} questions · Units 6 and 7 · ${all.done} answered · ${all.ok+all.fixed} correct</p><p>ทำแบบฝึกหัด ดูเฉลยทีละข้อ แล้วกลับมาทบทวนข้อที่ผิด · บันทึกอัตโนมัติ</p></div>
+ <div class="secs">${SECS.map(s=>{const qs=qsOf(s.id),c=counts(qs),w=qs.filter(q=>st(q.id)==='wrong').length,n=qs.length;
+  return `<div class="sc"><div><h2>${s.name}</h2><div class="sub">${s.sub}</div></div>
+  <div class="bar"><i style="width:${c.ok/n*100}%;background:var(--good)"></i><i style="width:${c.fixed/n*100}%;background:#7fd3a6"></i><i style="width:${c.wrong/n*100}%;background:var(--bad)"></i></div>
+  <div class="stat">${c.done}/${n} done · ✓ ${c.ok} first try${c.fixed?` · ${c.fixed} fixed`:''}${c.wrong?` · ✗ ${c.wrong} to fix`:''}</div>
+  <div class="row"><button class="btn" data-s="${s.id}">${c.done===0?'Start':c.done===n?'See results':'Continue'}</button>${w?`<button class="btn sec" data-r="${s.id}">Review mistakes (${w})</button>`:''}</div></div>`}).join('')}</div>
+ <div class="row" style="margin-top:18px">${mist.length?`<button class="btn sun" id="ra">Review all mistakes (${mist.length})</button>`:''}<button class="btn sec" id="rs">Reset progress…</button></div>
+ <p class="note">Progress is saved on this device and browser. Questions are new practice items written to match the topics in the book.</p>`;
+ app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const qs=qsOf(b.dataset.s),c=counts(qs);
+  if(c.done===qs.length)return go({v:'sum',sec:b.dataset.s});
+  const i=qs.findIndex(q=>!st(q.id)||st(q.id)==='draft');go({v:'quiz',sec:b.dataset.s,i:Math.max(0,i)})});
+ app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>go({v:'rev',ids:qsOf(b.dataset.r).filter(q=>st(q.id)==='wrong').map(q=>q.id),i:0}));
+ const ra=document.getElementById('ra');if(ra)ra.onclick=()=>go({v:'rev',ids:mist.map(q=>q.id),i:0});
+ document.getElementById('rs').onclick=resetDlg;}
+
+function resetDlg(){const m=document.createElement('div');m.className='modal';
+ m.innerHTML=`<div class="card"><h3 style="margin-top:0">Reset progress?</h3><p>This clears answers and scratchpad drawings. It cannot be undone.</p><div class="row" style="margin-bottom:12px">${SECS.map(s=>`<button class="btn sec" data-x="${s.id}">${s.name}</button>`).join('')}</div><div class="row"><button class="btn" style="background:var(--bad)" data-x="all">Reset everything</button><button class="btn sec" data-x="">Cancel</button></div></div>`;
+ document.body.appendChild(m);m.onclick=e=>{const x=e.target.dataset?.x;if(x===undefined&&e.target!==m)return;
+  if(x){Q.filter(q=>x==='all'||q.sec===x).forEach(q=>{delete S.ans[q.id];delete S.pad[q.id]});save();render()}m.remove()};}
+
+function summary(sec){const qs=qsOf(sec),c=counts(qs),s=SECS.find(x=>x.id===sec),w=qs.filter(q=>st(q.id)==='wrong');
+ app.innerHTML=`<div class="card"><div class="qn">${s.name} · results</div><p class="big">${c.ok+c.fixed}/${qs.length}</p><p>✓ ${c.ok} correct first time${c.fixed?` · ${c.fixed} fixed after review`:''} · ✗ ${w.length} still to fix</p>
+ <div class="mlist">${qs.map((q,i)=>{const t=st(q.id);return `<button class="mi" data-i="${i}">${t==='ok'?'✅':t==='fixed'?'🟢':t==='wrong'?'❌':'⬜'} <span style="flex:1">Q${i+1}. ${strip(q.q)}</span></button>`}).join('')}</div>
+ <div class="actions">${w.length?`<button class="btn sun" id="rv">Review my mistakes (${w.length})</button>`:'<span>All correct! 🎉</span>'}<button class="btn sec" id="bh">Back to topics</button></div></div>`;
+ app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>go({v:'quiz',sec,i:+b.dataset.i}));
+ const rv=document.getElementById('rv');if(rv)rv.onclick=()=>go({v:'rev',ids:w.map(q=>q.id),i:0});
+ document.getElementById('bh').onclick=()=>go({v:'home'});}
+const strip=h=>{const d=document.createElement('div');d.innerHTML=h;d.querySelectorAll('small').forEach(x=>x.remove());const t=d.textContent.trim();return t.length>70?t.slice(0,68)+'…':t};
+
+function quiz(v){const qs=qsOf(v.sec),i=Math.min(v.i,qs.length-1),q=qs[i],s=SECS.find(x=>x.id===v.sec);
+ app.innerHTML=`<div class="qtop"><b>${s.name}</b><b>Question ${i+1} of ${qs.length}</b></div>
+ <div class="dots">${qs.map((x,j)=>`<button class="${st(x.id)||''} ${j===i?'cur':''}" data-j="${j}" aria-label="Question ${j+1}">${j+1}</button>`).join('')}</div>
+ <div id="qc"></div>
+ <div class="actions"><button class="btn sec" id="pv" ${i===0?'disabled':''}>← Back</button><button class="btn" id="nx">${i===qs.length-1?'Finish → results':'Next →'}</button></div>`;
+ app.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>go({v:'quiz',sec:v.sec,i:+b.dataset.j}));
+ document.getElementById('pv').onclick=()=>go({v:'quiz',sec:v.sec,i:i-1});
+ document.getElementById('nx').onclick=()=>go(i===qs.length-1?{v:'sum',sec:v.sec}:{v:'quiz',sec:v.sec,i:i+1});
+ qCard(document.getElementById('qc'),q,i+1,()=>quiz(v));}
+
+function review(v){const ids=v.ids.filter(id=>Q.some(q=>q.id===id));if(!ids.length)return go({v:'home'});
+ const i=Math.min(v.i,ids.length-1),q=Q.find(x=>x.id===ids[i]),s=SECS.find(x=>x.id===q.sec),n=qsOf(q.sec).indexOf(q)+1;
+ app.innerHTML=`<div class="qtop"><b>Reviewing mistakes · ${s.name} Q${n}</b><b>${i+1} of ${ids.length}</b></div><div id="qc"></div>
+ <div class="actions"><button class="btn sec" id="pv" ${i===0?'disabled':''}>← Back</button><button class="btn" id="nx">${i===ids.length-1?'Done':'Next mistake →'}</button></div>`;
+ document.getElementById('pv').onclick=()=>go({...v,i:i-1});
+ document.getElementById('nx').onclick=()=>go(i===ids.length-1?{v:'home'}:{...v,i:i+1});
+ qCard(document.getElementById('qc'),q,n,()=>review(v),true);}
+
+/* ---------- question card ---------- */
+function qCard(el,q,num,rerender,inReview){
+ const a=S.ans[q.id]||(S.ans[q.id]={st:'draft',resp:null});const done=a.st!=='draft';
+ const g=done?grade(q,a.resp):null;
+ let body='';
+ if(q.grid&&q.type==='mc')body+=`<div class="gwrap">${gridHTML(q.grid,[],true)}</div>`;
+ if(q.type==='mc'||q.type==='multi'){const figs=q.opts.some(o=>o.svg||o.big);
+  body+=`<div class="opts ${figs?'figs':''}">${q.opts.map(o=>{const sel=q.type==='mc'?a.resp===o.id:(a.resp||[]).includes(o.id);let c=sel?'sel':'';
+   if(done){const right=q.type==='mc'?q.ans===o.id:q.ans.includes(o.id);c=sel&&right?'good':sel&&!right?'bad':right?'miss':''}
+   return `<button class="opt ${c} ${o.big?'big':''}" data-o="${o.id}" ${done?'disabled':''}>${o.svg||''}<span>${o.t}</span></button>`}).join('')}</div>`;
+  if(done&&!g.ok)body+=`<p class="fix">Dashed green = correct answer${q.type==='multi'?'s you missed':''}.</p>`;}
+ if(q.type==='fill'){body+=`<div class="blanks ${q.figs?'figs':''}">${q.blanks.map((b,j)=>{const r=(a.resp||[])[j]??'',cls=done?(g.per[j]?'g':'b'):'';
+   const ctl=b.ch?`<select class="in ${cls}" data-b="${j}" ${done?'disabled':''}><option value="">choose…</option>${b.ch.map(c=>`<option ${c===r?'selected':''}>${c}</option>`).join('')}</select>`
+    :`<input class="in ${cls}" data-b="${j}" value="${String(r).replace(/"/g,'&quot;')}" ${/^\d+$/.test(b.a[0])?'inputmode="numeric"':''} autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" ${b.txt?'style="width:12em;text-align:left"':''} ${done?'disabled':''}>`;
+   return `<div class="bk">${b.fig||''}<div class="bl">${b.pre?`<span>${b.pre}</span>`:''}${ctl}${b.post?`<span>${b.post}</span>`:''}${done&&!g.per[j]?`<span class="fix">→ ${b.a[0]}</span>`:''}</div></div>`}).join('')}</div>`;}
+ if(q.type==='table'){let j=0;body+=`<div class="scroll"><table class="tb"><tr>${q.table.head.map(h=>`<th>${h}</th>`).join('')}</tr>${q.table.rows.map(row=>'<tr>'+row.map(c=>{if(typeof c!=='object')return `<td>${c}</td>`;
+   const r=(a.resp||[])[j]??'',cls=done?(g.per[j]?'g':'b'):'';const h=`<td><input class="in ${cls}" data-b="${j}" inputmode="numeric" autocomplete="off" value="${String(r).replace(/"/g,'&quot;')}" ${done?'disabled':''}>${done&&!g.per[j]?`<span class="fix">${c.a[0]}</span>`:''}</td>`;j++;return h}).join('')+'</tr>').join('')}</table></div>`;}
+ if(q.type==='write'){const t=a.resp||'',esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');body+=`<div class="wplan"><b>Plan — answer these in your writing:</b><ul>${q.plan.map(x=>`<li>${x}</li>`).join('')}</ul><b>Useful words:</b> ${q.words.join(' · ')}</div><textarea class="wtxt" data-w rows="9" placeholder="Type your writing here… or write with your pencil in the writing pad below." ${done?'disabled':''}>${esc(t)}</textarea><div class="wc" id="wc">${wcount(t)} words · aim for ${q.min} or more</div>`}
+ if(q.type==='grid'){body+=`<div class="gwrap" id="gw">${gridHTML(q.grid,a.resp||[],false,done)}</div><div class="legend"><i style="background:var(--ink)"></i>given<i style="background:var(--blue2)"></i>you shaded${done?'<i style="box-shadow:inset 0 0 0 3px var(--good)"></i>should be shaded':''}</div>`;}
+ el.innerHTML=`<div class="card"><div class="qn">Q${num}</div><div class="qt">${q.q}</div>${q.clues?`<ul class="clues">${q.clues.map(c=>`<li>${c}</li>`).join('')}</ul>`:''}${q.fig?`<div class="figbox">${q.fig}</div>`:''}${body}
+ ${done?`<div class="fb ${g.ok?'ok':'no'}"><h3>${q.type==='write'?'Finished! ✍️ Now check your writing':g.ok?(a.st==='fixed'?'Correct now! 🌟':'Correct! 🎉'):'Not quite. Here is how to do it:'}</h3><div class="ex">${q.ex}</div></div>`:''}
+ <div class="row" style="margin-top:14px">${done?(a.st==='wrong'||q.type==='write'?`<button class="btn sun" id="again">${q.type==='write'?'✎ Edit my writing':'↻ Try this question again'}</button>`:''):`<button class="btn sun" id="chk">${q.type==='write'?'I’ve finished ✓':'Check answer ✓'}</button>`}</div>
+ ${q.calc?padHTML(q.id,q.padLabel):''}</div>`;
+ const setR=r=>{a.resp=r;save()};
+ if(!done&&q.type==='write'){const ta=el.querySelector('[data-w]');ta.oninput=()=>{setR(ta.value);el.querySelector('#wc').textContent=`${wcount(ta.value)} words · aim for ${q.min} or more`}}
+ if(!done){
+  el.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const id=b.dataset.o;if(q.type==='mc')setR(id);else{const s=new Set(a.resp||[]);s.has(id)?s.delete(id):s.add(id);setR([...s])}rerender()});
+  el.querySelectorAll('[data-b]').forEach(inp=>{const f=()=>{const r=(a.resp||[]).slice();r[+inp.dataset.b]=inp.value;setR(r)};inp.oninput=f;inp.onchange=f;
+   inp.onkeydown=e=>{if(e.key==='Enter'){const all=[...el.querySelectorAll('[data-b]')],n=all[all.indexOf(inp)+1];n?n.focus():inp.blur()}}});
+  if(q.type==='grid')el.querySelectorAll('.c[data-k]').forEach(c=>c.onclick=()=>{const s=new Set(a.resp||[]),kk=c.dataset.k;s.has(kk)?s.delete(kk):s.add(kk);setR([...s]);c.classList.toggle('u')});
+  el.querySelector('#chk').onclick=()=>{const r=a.resp;
+   const empty=q.type==='write'?!((r&&r.trim())||(S.pad[q.id]||[]).length):q.type==='grid'?false:q.type==='mc'?!r:q.type==='multi'?!(r&&r.length):!(r&&blanksOf(q).every((_,j)=>String(r[j]??'').trim()));
+   if(empty&&!el.querySelector('.warn')){const p=document.createElement('p');p.className='warn fix';p.style.color='var(--bad)';p.textContent='Some answers are empty. Tap “Check answer” again to check anyway.';el.querySelector('#chk').after(p);return}
+   const ok=grade(q,r).ok;a.st=ok?(a.retry?'fixed':'ok'):'wrong';save();rerender();
+   setTimeout(()=>{const f=el.querySelector('.fb');if(f)f.scrollIntoView({behavior:'smooth',block:'nearest'})},50)};
+ }else{const ag=el.querySelector('#again');if(ag)ag.onclick=()=>{S.ans[q.id]={st:'draft',resp:q.type==='write'?a.resp:null,retry:q.type!=='write'};save();
+  if(inReview)go({v:'quiz',sec:q.sec,i:qsOf(q.sec).indexOf(q)});else rerender()}}
+ if(q.calc)padInit(el.querySelector('.pad'),q.id);}
+
+function gridHTML(G,resp,ro,done){const given=new Set(G.given.map(k)),u=new Set(resp),t=done?gridTarget(G):null,mx=Math.max(G.cols,G.rows),cs=Math.min(46,Math.floor(560/mx));
+ let cells='';for(let r=0;r<G.rows;r++)for(let c=0;c<G.cols;c++){const kk=r+','+c;let cl='c';
+  if(given.has(kk))cl+=' g0';else if(done){if(u.has(kk)&&t.has(kk))cl+=' u';else if(u.has(kk))cl+=' extra';else if(t.has(kk))cl+=' miss'}else if(u.has(kk))cl+=' u';
+  if(G.labels&&G.labels[kk]&&!given.has(kk))cl+=' lab';cells+=`<button class="${cl}" ${!given.has(kk)&&!ro&&!done?`data-k="${kk}"`:'tabindex="-1"'} aria-label="row ${r+1} column ${c+1}">${G.labels&&G.labels[kk]||''}</button>`;}
+ const l=G.line,R=G.rows,C=G.cols;let ln='';const e=.6;
+ if(l.t==='v')ln=`<line x1="${l.at}" y1="${-e}" x2="${l.at}" y2="${R+e}"/>`;else if(l.t==='h')ln=`<line x1="${-e}" y1="${l.at}" x2="${C+e}" y2="${l.at}"/>`;
+ else if(l.t==='d')ln=`<line x1="${-e}" y1="${-e}" x2="${C+e}" y2="${R+e}"/>`;else ln=`<line x1="${-e}" y1="${R+e}" x2="${C+e}" y2="${-e}"/>`;
+ return `<div class="grid" style="grid-template-columns:repeat(${C},1fr);width:min(100%,${C*cs}px)">${cells}<svg class="ln" viewBox="0 0 ${C} ${R}" preserveAspectRatio="none">${ln.replace('/>',' stroke="#e0452b" stroke-width="3" stroke-dasharray="7 5" vector-effect="non-scaling-stroke"/>')}</svg></div>`;}
+
+/* ---------- scratchpad ---------- */
+const PW=1000,PH=1400;
+function padHTML(id,lab){const t=S.tool;return `<div class="pad"><div class="ptools"><b>${lab||'✏️ Scratchpad · ทดเลข'}</b>
+ ${['#15171c','#1f5fd1','#d02b1f'].map(c=>`<button data-c="${c}" class="${!t.er&&t.c===c?'on':''}" aria-label="pen colour"><span class="sw" style="background:${c}"></span></button>`).join('')}
+ <button data-t="er" class="${t.er?'on':''}">Eraser</button><button data-t="un">Undo</button><button data-t="cl">Clear</button><button data-t="sz">Bigger</button><button data-t="po" class="${t.po?'on':''}" title="Ignore finger touches">Pencil only</button></div>
+ <div class="pbox"><canvas width="${PW*2}" height="${PH*2}"></canvas></div></div>`;}
+function padInit(el,id){const cv=el.querySelector('canvas'),bx=el.querySelector('.pbox'),ctx=cv.getContext('2d');ctx.scale(2,2);
+ let strokes=S.pad[id]||[],cur=null,curId=null,big=false,saveT=null;
+ const size=()=>{const w=bx.clientWidth;bx.style.height=(w*(big?1.4:0.7))+'px';cv.style.height=(w*1.4)+'px'};size();
+ const ro=new ResizeObserver(size);ro.observe(bx);
+ const drawS=s=>{ctx.globalCompositeOperation=s.e?'destination-out':'source-over';ctx.strokeStyle=s.c;ctx.lineWidth=s.w;ctx.lineCap=ctx.lineJoin='round';ctx.beginPath();const p=s.p;ctx.moveTo(p[0],p[1]);if(p.length===2)ctx.lineTo(p[0]+.1,p[1]);for(let i=2;i<p.length;i+=2)ctx.lineTo(p[i],p[i+1]);ctx.stroke();ctx.globalCompositeOperation='source-over'};
+ const redraw=()=>{ctx.clearRect(0,0,PW,PH);strokes.forEach(drawS);if(cur)drawS(cur)};redraw();
+ const persist=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{if(strokes.length)S.pad[id]=strokes;else delete S.pad[id];save()},400)};
+ const pos=e=>{const r=cv.getBoundingClientRect();return[Math.round((e.clientX-r.left)/r.width*PW*10)/10,Math.round((e.clientY-r.top)/r.height*PH*10)/10]};
+ /* finger drawing is allowed until an Apple Pencil / stylus is used, or "Pencil only" is on */
+ const fingerOK=()=>!(S.tool.po||S.tool.pen);
+ const setTA=()=>{cv.style.touchAction=fingerOK()?'none':'pan-y';el.querySelector('[data-t=po]').classList.toggle('on',!fingerOK())};setTA();
+ const start=e=>{if(e.button>0)return;
+  if(e.pointerType==='pen'){if(!S.tool.pen){S.tool.pen=true;save();setTA()}if(cur&&cur.k!=='pen'){cur=null;curId=null;redraw()}}
+  else if(e.pointerType==='touch'&&!fingerOK())return;
+  if(cur)return;/* another finger/palm while drawing: ignore */
+  e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}
+  curId=e.pointerId;cur={c:S.tool.c,w:S.tool.er?30:(e.pointerType==='pen'?3.2:4),e:S.tool.er?1:0,p:pos(e),k:e.pointerType};drawS(cur)};
+ const move=e=>{if(!cur||e.pointerId!==curId)return;e.preventDefault();const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+  ctx.globalCompositeOperation=cur.e?'destination-out':'source-over';ctx.strokeStyle=cur.c;ctx.lineWidth=cur.w;ctx.lineCap=ctx.lineJoin='round';
+  const p=cur.p;ctx.beginPath();ctx.moveTo(p[p.length-2],p[p.length-1]);(evs.length?evs:[e]).forEach(ev=>{const[x,y]=pos(ev);ctx.lineTo(x,y);p.push(x,y)});ctx.stroke();ctx.globalCompositeOperation='source-over'};
+ const end=e=>{if(!cur||e.pointerId!==curId)return;strokes.push({c:cur.c,w:cur.w,e:cur.e,p:cur.p});cur=null;curId=null;persist()};
+ cv.addEventListener('pointerdown',start,{passive:false});cv.addEventListener('pointermove',move,{passive:false});
+ cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+ /* stop iPad from scrolling, zooming or starting handwriting (Scribble) while drawing */
+ const block=ev=>{const pen=[...ev.touches].some(t=>t.touchType==='stylus');if(pen||fingerOK()||cur)ev.preventDefault()};
+ cv.addEventListener('touchstart',block,{passive:false});cv.addEventListener('touchmove',block,{passive:false});
+ cv.addEventListener('contextmenu',ev=>ev.preventDefault());
+ el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{S.tool.c=b.dataset.c;S.tool.er=false;save();el.querySelectorAll('[data-c],[data-t=er]').forEach(x=>x.classList.toggle('on',x===b))});
+ el.querySelector('[data-t=er]').onclick=e=>{S.tool.er=true;save();el.querySelectorAll('[data-c]').forEach(x=>x.classList.remove('on'));e.currentTarget.classList.add('on')};
+ el.querySelector('[data-t=un]').onclick=()=>{strokes.pop();redraw();persist()};
+ el.querySelector('[data-t=cl]').onclick=()=>{strokes=[];redraw();persist()};
+ el.querySelector('[data-t=sz]').onclick=e=>{big=!big;e.currentTarget.textContent=big?'Smaller':'Bigger';size()};
+ el.querySelector('[data-t=po]').onclick=()=>{const on=!fingerOK();S.tool.po=!on;if(on)S.tool.pen=false;save();setTA()};}
+
+window.__Q=Q;window.__grade=grade;window.__target=gridTarget;
+render();
+}
+</script>
+</body>
+</html>
