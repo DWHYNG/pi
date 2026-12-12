@@ -128,7 +128,7 @@ table.mul{font-family:ui-monospace,Menlo,monospace;font-size:22px;border-collaps
 .mul .rs td{border-top:2px solid var(--ink);font-weight:900;color:var(--blue2)}
 </style>
 <style>
-.pad{margin-top:18px;border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
+.pad{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;margin-top:18px;border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
 .ptools{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:8px;background:var(--tint);border-bottom:1.5px solid var(--line)}
 .ptools b{font-size:15px;margin-right:auto;padding-left:4px}
 .ptools button{min-width:44px;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:800;font-size:15px;padding:0 10px}
@@ -481,6 +481,8 @@ wq('Zara mixed 4.5 kg of flour and 1.38 kg of sugar. She divided the mixture equ
 wq('Niki saved $14.30 in January. She saved 3 times as much in February. She used all the money to buy 5 books of the same price. How much did each book cost?',[num('$',11.44)],`<p>February: 14.30 × 3 = $42.90</p><p>Total: 14.30 + 42.90 = $57.20</p><p>Each book: 57.20 ÷ 5 = <b>$11.44</b></p>`);
 wq('A pen costs $1.25. A notebook costs 4 times as much as a pen. Ravi buys 3 pens and 2 notebooks. How much does he pay?',[num('$',13.75)],`<p>Notebook: 1.25 × 4 = $5</p><p>3 pens: 1.25 × 3 = $3.75; 2 notebooks: 5 × 2 = $10</p><p>Total: 3.75 + 10 = <b>$13.75</b></p>`);
 
+/* ---------- 5th option for 4-option questions ---------- */
+{const X={'dA9':{t:"400 tenths 4 tenths",ex:"<p>400 tenths 4 tenths = 40 + 0.4 = 40.4, so it IS equal.</p>"},'dB8':{t:"65 hundredths",ex:"<p>65 hundredths = 0.65 ✗</p>"},'dC8':{t:"405 thousandths",ex:"<p>405 thousandths = 0.405 ✗</p>"},'dD10':{t:"2.04",ex:"<p>2.04 = 2.040, which is smaller than 2.050 ✗</p>"},'dF7':{t:"20/50",ex:"<p>20/50 = 4/10 = 0.4, so it IS equal.</p>"}};Q.forEach(q=>{const x=X[q.id];if(!x||q.type!=='mc'||q.opts.length!==4)return;const o={id:'o4x',t:x.t};if(x.svg)o.svg=x.svg;if(x.lab)Object.assign(q.grid.labels,x.lab);if(x.ex)q.ex+=x.ex;q.opts.push(o);})}
 /* ---------- grid logic ---------- */
 Q.filter(q=>q.type==='grid').forEach(q=>{const t=gridTarget(q.grid),n=t.size-new Set(q.grid.given.map(k)).size;
  const how={v:'the same row, the same number of squares from the line, on the other side',h:'the same column, the same number of squares above or below the line',d:'the square you get by swapping its row and column number, across the slanted line',a:'the square directly across the slanted line, the same distance away'}[q.grid.line.t];
@@ -608,25 +610,38 @@ function padHTML(id){const t=S.tool;return `<div class="pad"><div class="ptools"
  <button data-t="er" class="${t.er?'on':''}">Eraser</button><button data-t="un">Undo</button><button data-t="cl">Clear</button><button data-t="sz">Bigger</button><button data-t="po" class="${t.po?'on':''}" title="Ignore finger touches">Pencil only</button></div>
  <div class="pbox"><canvas width="${PW*2}" height="${PH*2}"></canvas></div></div>`;}
 function padInit(el,id){const cv=el.querySelector('canvas'),bx=el.querySelector('.pbox'),ctx=cv.getContext('2d');ctx.scale(2,2);
- let strokes=S.pad[id]||[],cur=null,big=false;
+ let strokes=S.pad[id]||[],cur=null,curId=null,big=false,saveT=null;
  const size=()=>{const w=bx.clientWidth;bx.style.height=(w*(big?1.4:0.7))+'px';cv.style.height=(w*1.4)+'px'};size();
  const ro=new ResizeObserver(size);ro.observe(bx);
- const drawS=s=>{ctx.globalCompositeOperation=s.e?'destination-out':'source-over';ctx.strokeStyle=s.c;ctx.lineWidth=s.w;ctx.lineCap=ctx.lineJoin='round';ctx.beginPath();const p=s.p;ctx.moveTo(p[0],p[1]);if(p.length===2)ctx.lineTo(p[0]+.1,p[1]);for(let i=2;i<p.length;i+=2)ctx.lineTo(p[i],p[i+1]);ctx.stroke()};
- const redraw=()=>{ctx.clearRect(0,0,PW,PH);strokes.forEach(drawS);ctx.globalCompositeOperation='source-over'};redraw();
- const persist=()=>{if(strokes.length)S.pad[id]=strokes;else delete S.pad[id];save()};
- const pos=e=>{const r=cv.getBoundingClientRect();return[Math.round((e.clientX-r.left)/r.width*PW),Math.round((e.clientY-r.top)/r.height*PH)]};
- const setTA=()=>{cv.style.touchAction=S.tool.po?'pan-y':'none'};setTA();
- cv.onpointerdown=e=>{if(S.tool.po&&e.pointerType==='touch')return;if(e.button>0)return;e.preventDefault();cv.setPointerCapture(e.pointerId);
-  cur={c:S.tool.c,w:S.tool.er?30:(e.pointerType==='pen'?3.5:4),e:S.tool.er?1:0,p:pos(e)};drawS(cur)};
- cv.onpointermove=e=>{if(!cur)return;const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
-  evs.forEach(ev=>{const[x,y]=pos(ev),p=cur.p;ctx.globalCompositeOperation=cur.e?'destination-out':'source-over';ctx.strokeStyle=cur.c;ctx.lineWidth=cur.w;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(p[p.length-2],p[p.length-1]);ctx.lineTo(x,y);ctx.stroke();p.push(x,y)});ctx.globalCompositeOperation='source-over'};
- const end=()=>{if(!cur)return;strokes.push(cur);cur=null;persist()};cv.onpointerup=end;cv.onpointercancel=end;cv.onpointerleave=end;
+ const drawS=s=>{ctx.globalCompositeOperation=s.e?'destination-out':'source-over';ctx.strokeStyle=s.c;ctx.lineWidth=s.w;ctx.lineCap=ctx.lineJoin='round';ctx.beginPath();const p=s.p;ctx.moveTo(p[0],p[1]);if(p.length===2)ctx.lineTo(p[0]+.1,p[1]);for(let i=2;i<p.length;i+=2)ctx.lineTo(p[i],p[i+1]);ctx.stroke();ctx.globalCompositeOperation='source-over'};
+ const redraw=()=>{ctx.clearRect(0,0,PW,PH);strokes.forEach(drawS);if(cur)drawS(cur)};redraw();
+ const persist=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{if(strokes.length)S.pad[id]=strokes;else delete S.pad[id];save()},400)};
+ const pos=e=>{const r=cv.getBoundingClientRect();return[Math.round((e.clientX-r.left)/r.width*PW*10)/10,Math.round((e.clientY-r.top)/r.height*PH*10)/10]};
+ /* finger drawing is allowed until an Apple Pencil / stylus is used, or "Pencil only" is on */
+ const fingerOK=()=>!(S.tool.po||S.tool.pen);
+ const setTA=()=>{cv.style.touchAction=fingerOK()?'none':'pan-y';el.querySelector('[data-t=po]').classList.toggle('on',!fingerOK())};setTA();
+ const start=e=>{if(e.button>0)return;
+  if(e.pointerType==='pen'){if(!S.tool.pen){S.tool.pen=true;save();setTA()}if(cur&&cur.k!=='pen'){cur=null;curId=null;redraw()}}
+  else if(e.pointerType==='touch'&&!fingerOK())return;
+  if(cur)return;/* another finger/palm while drawing: ignore */
+  e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}
+  curId=e.pointerId;cur={c:S.tool.c,w:S.tool.er?30:(e.pointerType==='pen'?3.2:4),e:S.tool.er?1:0,p:pos(e),k:e.pointerType};drawS(cur)};
+ const move=e=>{if(!cur||e.pointerId!==curId)return;e.preventDefault();const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+  ctx.globalCompositeOperation=cur.e?'destination-out':'source-over';ctx.strokeStyle=cur.c;ctx.lineWidth=cur.w;ctx.lineCap=ctx.lineJoin='round';
+  const p=cur.p;ctx.beginPath();ctx.moveTo(p[p.length-2],p[p.length-1]);(evs.length?evs:[e]).forEach(ev=>{const[x,y]=pos(ev);ctx.lineTo(x,y);p.push(x,y)});ctx.stroke();ctx.globalCompositeOperation='source-over'};
+ const end=e=>{if(!cur||e.pointerId!==curId)return;strokes.push({c:cur.c,w:cur.w,e:cur.e,p:cur.p});cur=null;curId=null;persist()};
+ cv.addEventListener('pointerdown',start,{passive:false});cv.addEventListener('pointermove',move,{passive:false});
+ cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+ /* stop iPad from scrolling, zooming or starting handwriting (Scribble) while drawing */
+ const block=ev=>{const pen=[...ev.touches].some(t=>t.touchType==='stylus');if(pen||fingerOK()||cur)ev.preventDefault()};
+ cv.addEventListener('touchstart',block,{passive:false});cv.addEventListener('touchmove',block,{passive:false});
+ cv.addEventListener('contextmenu',ev=>ev.preventDefault());
  el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{S.tool.c=b.dataset.c;S.tool.er=false;save();el.querySelectorAll('[data-c],[data-t=er]').forEach(x=>x.classList.toggle('on',x===b))});
  el.querySelector('[data-t=er]').onclick=e=>{S.tool.er=true;save();el.querySelectorAll('[data-c]').forEach(x=>x.classList.remove('on'));e.currentTarget.classList.add('on')};
  el.querySelector('[data-t=un]').onclick=()=>{strokes.pop();redraw();persist()};
  el.querySelector('[data-t=cl]').onclick=()=>{strokes=[];redraw();persist()};
  el.querySelector('[data-t=sz]').onclick=e=>{big=!big;e.currentTarget.textContent=big?'Smaller':'Bigger';size()};
- el.querySelector('[data-t=po]').onclick=e=>{S.tool.po=!S.tool.po;save();e.currentTarget.classList.toggle('on',S.tool.po);setTA()};}
+ el.querySelector('[data-t=po]').onclick=()=>{const on=!fingerOK();S.tool.po=!on;if(on)S.tool.pen=false;save();setTA()};}
 
 window.__Q=Q;window.__grade=grade;window.__target=gridTarget;
 render();

@@ -128,7 +128,7 @@ table.mul{font-family:ui-monospace,Menlo,monospace;font-size:22px;border-collaps
 .mul .rs td{border-top:2px solid var(--ink);font-weight:900;color:var(--blue2)}
 </style>
 <style>
-.pad{margin-top:18px;border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
+.pad{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;margin-top:18px;border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
 .ptools{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:8px;background:var(--tint);border-bottom:1.5px solid var(--line)}
 .ptools b{font-size:15px;margin-right:auto;padding-left:4px}
 .ptools button{min-width:44px;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:800;font-size:15px;padding:0 10px}
@@ -300,7 +300,7 @@ add('sym',{type:'grid',q:'Shade the <b>smallest number</b> of squares needed to 
 add('sym',{type:'mc',q:'Which square must be shaded so that the figure is symmetric about the dotted line?',
  grid:{rows:5,cols:6,line:{t:'v',at:3},given:[[0,1],[1,0],[1,1],[1,2],[2,2],[3,0],[3,1],[4,2],[0,4],[1,5],[1,3],[2,3],[3,5],[3,4],[4,3]],labels:{'1,4':'K','0,5':'L','2,4':'M','4,5':'N'}},
  opts:['K','L','M','N'].map(x=>({id:x,t:x})),ans:'K',
- ex:`<p>Check each shaded square on the left and look for its partner on the right: <b>same row, same distance from the line</b>.</p><p>In the 2nd row, the left side has a shaded square that is the 2nd square from the line, but its partner (the 2nd square from the line on the right) on the right is empty. That empty square is <b>K</b>.</p><p>L, M and N have <b>unshaded</b> partners on the left, so shading any of them would make the figure non-symmetric.</p>`});
+ ex:`<p>Check each shaded square on the left and look for its partner on the right: <b>same row, same distance from the line</b>.</p><p>In the 2nd row, the left side has a shaded square that is the 2nd square from the line, but its partner (the 2nd square from the line on the right) on the right is empty. That empty square is <b>K</b>.</p><p>L, M, N and J have <b>unshaded</b> partners on the left, so shading any of them would make the figure non-symmetric.</p>`});
 
 /* ===== TABLES & GRAPHS ===== */
 const g1=chart({type:'bar',t:'Favourite Sports',x:['Football','Swimming','Badminton','Basketball'],y:[30,15,20,10],max:40,step:10,minor:5,yl:'Number of Pupils',xl:'Sport'});
@@ -437,7 +437,7 @@ add('symA',{type:'mc',q:'Ada says: “A rectangle has 4 lines of symmetry becaus
 const sq=F.square;
 add('symA',{type:'mc',q:'Which picture shows <b>all</b> the lines of symmetry of a square?',
  opts:[{id:'A',t:'A',svg:sv(sq+DL(60,6,60,94)+DL(16,50,104,50))},{id:'B',t:'B',svg:sv(sq+DL(18,8,102,92)+DL(18,92,102,8))},{id:'C',t:'C',svg:sv(sq+DL(60,6,60,94)+DL(16,50,104,50)+DL(18,8,102,92)+DL(18,92,102,8))},{id:'D',t:'D',svg:sv(sq+DL(60,6,60,94))}],ans:'C',
- ex:`<p>A square has <b>4</b> lines of symmetry: up–down, across, and both diagonals. Pictures A, B and D each miss some of them. Only <b>C</b> shows all 4.</p>`});
+ ex:`<p>A square has <b>4</b> lines of symmetry: up–down, across, and both diagonals. Pictures A, B, D and E each miss some of them. Only <b>C</b> shows all 4.</p>`});
 add('symA',{type:'mc',q:'Which triangle has <b>3</b> lines of symmetry?',
  opts:[{id:'a',t:'Sides 4 cm, 4 cm, 4 cm'},{id:'b',t:'Sides 4 cm, 4 cm, 6 cm'},{id:'c',t:'Sides 3 cm, 4 cm, 5 cm'},{id:'d',t:'Sides 5 cm, 6 cm, 7 cm'}],ans:'a',
  ex:`<ul><li>All 3 sides equal (4, 4, 4): <b>3</b> lines ✓ — one from each corner to the middle of the opposite side.</li><li>2 sides equal (4, 4, 6): only 1 line.</li><li>All sides different (3, 4, 5 and 5, 6, 7): 0 lines.</li></ul>`});
@@ -453,11 +453,11 @@ add('symB',{type:'grid',q:'Shade exactly <b>4</b> squares to make the figure sym
 add('symB',{type:'mc',q:'Which square must be shaded so that the figure is symmetric about the dotted line?',
  grid:{rows:6,cols:5,line:{t:'h',at:3},given:drop(full([[0,1],[0,3],[1,2],[2,0],[2,4]],([r,c])=>[5-r,c]),['4,2']),labels:{'4,2':'P','4,0':'Q','5,2':'R','3,2':'S'}},
  opts:['P','Q','R','S'].map(x=>({id:x,t:x})),ans:'P',
- ex:`<p>The line goes <b>across</b>, so each shaded square's partner is in the <b>same column</b>, the same number of rows below the line.</p><p>The middle square in the 2nd row (2nd row above the line) is shaded, but its partner — 2nd row below the line, same column — is empty. That is <b>P</b>.</p><p>Q, R and S have unshaded partners above the line, so shading them would break the symmetry.</p>`});
+ ex:`<p>The line goes <b>across</b>, so each shaded square's partner is in the <b>same column</b>, the same number of rows below the line.</p><p>The middle square in the 2nd row (2nd row above the line) is shaded, but its partner — 2nd row below the line, same column — is empty. That is <b>P</b>.</p><p>Q, R, S and T have unshaded partners above the line, so shading them would break the symmetry.</p>`});
 add('symB',{type:'mc',q:'Which square must be shaded so that the figure is symmetric about the slanted dotted line?',
  grid:{rows:5,cols:5,line:{t:'d'},given:[[0,1],[1,0],[0,3],[2,4],[4,2],[1,1],[3,3]],labels:{'3,0':'W','4,0':'X','2,1':'Y','4,1':'Z'}},
  opts:['W','X','Y','Z'].map(x=>({id:x,t:x})),ans:'W',
- ex:`<p>For this slanted line, a square in row <i>r</i>, column <i>c</i> has its partner in row <i>c</i>, column <i>r</i>. (Imagine folding the grid corner to corner.)</p><p>The shaded square in row 1, column 4 has its partner in row 4, column 1 — that is <b>W</b>, which is empty. So W must be shaded.</p><p>The partners of X, Y and Z are not shaded.</p>`});
+ ex:`<p>For this slanted line, a square in row <i>r</i>, column <i>c</i> has its partner in row <i>c</i>, column <i>r</i>. (Imagine folding the grid corner to corner.)</p><p>The shaded square in row 1, column 4 has its partner in row 4, column 1 — that is <b>W</b>, which is empty. So W must be shaded.</p><p>The partners of X, Y, Z and V are not shaded.</p>`});
 add('symB',{type:'fill',q:'Fill in the blanks about a symmetric figure.',
  fig:gridHTML({rows:4,cols:8,line:{t:'v',at:4},given:[],labels:{'1,1':'A','1,6':'B'}},[],true),
  blanks:[{pre:'(a) There are',a:['2'],post:'squares between square A and the line of symmetry.'},{pre:'(b) There are',a:['2'],post:'squares between square B and the line of symmetry.'},{pre:'(c) Are A and B partners (does the figure stay symmetric with both shaded)?',ch:YN,a:['Yes']},{pre:'(d) A square 2 units to the left of the line has its partner 2 units to the',ch:['left','right'],a:['right'],post:'of the line.'}],
@@ -555,6 +555,8 @@ add('lineB',{type:'fill',calc:1,q:'Look at the battery graph again.',fig:gBat,
 {const A=['sym1','sym2','sym3','sym4','sym5','sym6','sym7','sym8','sym9','sym19','sym20'],TA=['graph1','graph2','graph3','graph4','graph5','graph15','graph16'];
  Q.forEach(q=>{if(q.sec==='sym')q.sec=A.includes(q.id)?'symA':'symB';if(q.sec==='graph')q.sec=TA.includes(q.id)?'tabA':'lineB'});
  const ord=['symA','symB','tabA','lineB'];Q.sort((x,y)=>ord.indexOf(x.sec)-ord.indexOf(y.sec));}
+/* ---------- 5th option for 4-option questions ---------- */
+{const X={'symA2':{t:"0",ex:"<p>0 is wrong — a circle is symmetric in every direction.</p>"},'symA6':{t:"A side"},'symA9':{t:"Sides 6 cm, 6 cm, 4 cm",ex:"<p>6, 6, 4 cm has only 2 equal sides → 1 line.</p>"},'sym19':{t:"E",svg:sv(F.para),ex:"<p>E Parallelogram: 0 lines.</p>"},'symA8':{t:"E",svg:sv(sq+DL(60,6,60,94)+DL(16,50,104,50)+DL(18,8,102,92)),ex:"<p>Picture E shows only 3 lines — one diagonal is missing.</p>"},'sym16':{t:"J",lab:{"4,1": "J"}},'symB7':{t:"T",lab:{"5,0": "T"}},'symB8':{t:"V",lab:{"2,0": "V"}},'tabA12':{t:"Mon 20 · Tue 35 · Wed 15 · Thu 25",ex:"<p>E has Thu 25 instead of 30.</p>"},'graph12':{t:"Graph E",svg:mini([30,45,40,25,45]),ex:"<p>Graph E has Fri = 45 instead of 50 ✗</p>"},'graph20':{t:"Graph E",svg:miniB([20,35,50,30,10]),ex:"<p>Graph E has Apr = 30 instead of 40 ✗</p>"},'lineB6':{t:"The battery was empty at 4 pm.",ex:"<p>At 4 pm the battery was 20%, not empty.</p>"}};Q.forEach(q=>{const x=X[q.id];if(!x||q.type!=='mc'||q.opts.length!==4)return;const o={id:'o4x',t:x.t};if(x.svg)o.svg=x.svg;if(x.lab)Object.assign(q.grid.labels,x.lab);if(x.ex)q.ex+=x.ex;q.opts.push(o);})}
 /* ---------- grid logic ---------- */
 Q.filter(q=>q.type==='grid').forEach(q=>{const t=gridTarget(q.grid),n=t.size-new Set(q.grid.given.map(k)).size;
  const how={v:'the same row, the same number of squares from the line, on the other side',h:'the same column, the same number of squares above or below the line',d:'the square you get by swapping its row and column number, across the slanted line',a:'the square directly across the slanted line, the same distance away'}[q.grid.line.t];
@@ -682,25 +684,38 @@ function padHTML(id){const t=S.tool;return `<div class="pad"><div class="ptools"
  <button data-t="er" class="${t.er?'on':''}">Eraser</button><button data-t="un">Undo</button><button data-t="cl">Clear</button><button data-t="sz">Bigger</button><button data-t="po" class="${t.po?'on':''}" title="Ignore finger touches">Pencil only</button></div>
  <div class="pbox"><canvas width="${PW*2}" height="${PH*2}"></canvas></div></div>`;}
 function padInit(el,id){const cv=el.querySelector('canvas'),bx=el.querySelector('.pbox'),ctx=cv.getContext('2d');ctx.scale(2,2);
- let strokes=S.pad[id]||[],cur=null,big=false;
+ let strokes=S.pad[id]||[],cur=null,curId=null,big=false,saveT=null;
  const size=()=>{const w=bx.clientWidth;bx.style.height=(w*(big?1.4:0.7))+'px';cv.style.height=(w*1.4)+'px'};size();
  const ro=new ResizeObserver(size);ro.observe(bx);
- const drawS=s=>{ctx.globalCompositeOperation=s.e?'destination-out':'source-over';ctx.strokeStyle=s.c;ctx.lineWidth=s.w;ctx.lineCap=ctx.lineJoin='round';ctx.beginPath();const p=s.p;ctx.moveTo(p[0],p[1]);if(p.length===2)ctx.lineTo(p[0]+.1,p[1]);for(let i=2;i<p.length;i+=2)ctx.lineTo(p[i],p[i+1]);ctx.stroke()};
- const redraw=()=>{ctx.clearRect(0,0,PW,PH);strokes.forEach(drawS);ctx.globalCompositeOperation='source-over'};redraw();
- const persist=()=>{if(strokes.length)S.pad[id]=strokes;else delete S.pad[id];save()};
- const pos=e=>{const r=cv.getBoundingClientRect();return[Math.round((e.clientX-r.left)/r.width*PW),Math.round((e.clientY-r.top)/r.height*PH)]};
- const setTA=()=>{cv.style.touchAction=S.tool.po?'pan-y':'none'};setTA();
- cv.onpointerdown=e=>{if(S.tool.po&&e.pointerType==='touch')return;if(e.button>0)return;e.preventDefault();cv.setPointerCapture(e.pointerId);
-  cur={c:S.tool.c,w:S.tool.er?30:(e.pointerType==='pen'?3.5:4),e:S.tool.er?1:0,p:pos(e)};drawS(cur)};
- cv.onpointermove=e=>{if(!cur)return;const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
-  evs.forEach(ev=>{const[x,y]=pos(ev),p=cur.p;ctx.globalCompositeOperation=cur.e?'destination-out':'source-over';ctx.strokeStyle=cur.c;ctx.lineWidth=cur.w;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(p[p.length-2],p[p.length-1]);ctx.lineTo(x,y);ctx.stroke();p.push(x,y)});ctx.globalCompositeOperation='source-over'};
- const end=()=>{if(!cur)return;strokes.push(cur);cur=null;persist()};cv.onpointerup=end;cv.onpointercancel=end;cv.onpointerleave=end;
+ const drawS=s=>{ctx.globalCompositeOperation=s.e?'destination-out':'source-over';ctx.strokeStyle=s.c;ctx.lineWidth=s.w;ctx.lineCap=ctx.lineJoin='round';ctx.beginPath();const p=s.p;ctx.moveTo(p[0],p[1]);if(p.length===2)ctx.lineTo(p[0]+.1,p[1]);for(let i=2;i<p.length;i+=2)ctx.lineTo(p[i],p[i+1]);ctx.stroke();ctx.globalCompositeOperation='source-over'};
+ const redraw=()=>{ctx.clearRect(0,0,PW,PH);strokes.forEach(drawS);if(cur)drawS(cur)};redraw();
+ const persist=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{if(strokes.length)S.pad[id]=strokes;else delete S.pad[id];save()},400)};
+ const pos=e=>{const r=cv.getBoundingClientRect();return[Math.round((e.clientX-r.left)/r.width*PW*10)/10,Math.round((e.clientY-r.top)/r.height*PH*10)/10]};
+ /* finger drawing is allowed until an Apple Pencil / stylus is used, or "Pencil only" is on */
+ const fingerOK=()=>!(S.tool.po||S.tool.pen);
+ const setTA=()=>{cv.style.touchAction=fingerOK()?'none':'pan-y';el.querySelector('[data-t=po]').classList.toggle('on',!fingerOK())};setTA();
+ const start=e=>{if(e.button>0)return;
+  if(e.pointerType==='pen'){if(!S.tool.pen){S.tool.pen=true;save();setTA()}if(cur&&cur.k!=='pen'){cur=null;curId=null;redraw()}}
+  else if(e.pointerType==='touch'&&!fingerOK())return;
+  if(cur)return;/* another finger/palm while drawing: ignore */
+  e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}
+  curId=e.pointerId;cur={c:S.tool.c,w:S.tool.er?30:(e.pointerType==='pen'?3.2:4),e:S.tool.er?1:0,p:pos(e),k:e.pointerType};drawS(cur)};
+ const move=e=>{if(!cur||e.pointerId!==curId)return;e.preventDefault();const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+  ctx.globalCompositeOperation=cur.e?'destination-out':'source-over';ctx.strokeStyle=cur.c;ctx.lineWidth=cur.w;ctx.lineCap=ctx.lineJoin='round';
+  const p=cur.p;ctx.beginPath();ctx.moveTo(p[p.length-2],p[p.length-1]);(evs.length?evs:[e]).forEach(ev=>{const[x,y]=pos(ev);ctx.lineTo(x,y);p.push(x,y)});ctx.stroke();ctx.globalCompositeOperation='source-over'};
+ const end=e=>{if(!cur||e.pointerId!==curId)return;strokes.push({c:cur.c,w:cur.w,e:cur.e,p:cur.p});cur=null;curId=null;persist()};
+ cv.addEventListener('pointerdown',start,{passive:false});cv.addEventListener('pointermove',move,{passive:false});
+ cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+ /* stop iPad from scrolling, zooming or starting handwriting (Scribble) while drawing */
+ const block=ev=>{const pen=[...ev.touches].some(t=>t.touchType==='stylus');if(pen||fingerOK()||cur)ev.preventDefault()};
+ cv.addEventListener('touchstart',block,{passive:false});cv.addEventListener('touchmove',block,{passive:false});
+ cv.addEventListener('contextmenu',ev=>ev.preventDefault());
  el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{S.tool.c=b.dataset.c;S.tool.er=false;save();el.querySelectorAll('[data-c],[data-t=er]').forEach(x=>x.classList.toggle('on',x===b))});
  el.querySelector('[data-t=er]').onclick=e=>{S.tool.er=true;save();el.querySelectorAll('[data-c]').forEach(x=>x.classList.remove('on'));e.currentTarget.classList.add('on')};
  el.querySelector('[data-t=un]').onclick=()=>{strokes.pop();redraw();persist()};
  el.querySelector('[data-t=cl]').onclick=()=>{strokes=[];redraw();persist()};
  el.querySelector('[data-t=sz]').onclick=e=>{big=!big;e.currentTarget.textContent=big?'Smaller':'Bigger';size()};
- el.querySelector('[data-t=po]').onclick=e=>{S.tool.po=!S.tool.po;save();e.currentTarget.classList.toggle('on',S.tool.po);setTA()};}
+ el.querySelector('[data-t=po]').onclick=()=>{const on=!fingerOK();S.tool.po=!on;if(on)S.tool.pen=false;save();setTA()};}
 
 window.__Q=Q;window.__grade=grade;window.__target=gridTarget;
 render();
