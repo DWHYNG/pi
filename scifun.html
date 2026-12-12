@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Science Fun P4 materials</title>
+<meta name="claude:search" content="An interactive Primary 4 science quiz app on materials: substances and particles, how solids and liquids behave, melting and solidifying, and chemical reactions such as rusting. Pupils choose answers, tick boxes and pick true or false, then read a short explanation. Progress is saved and wrong answers can be reviewed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12141a);--ink:light-dark(#15171c,#eef0f5);--soft:light-dark(#5b6170,#a7adbb);--line:light-dark(#d9dce4,#323745);--card:light-dark(#ffffff,#1b1e26);--tint:light-dark(#f3f5fb,#1f232c);--blue:#1d3fbf;--blue2:light-dark(#2f5fe0,#7d9dff);--sun:#ffc83d;--good:light-dark(#11804a,#4fd18b);--goodbg:light-dark(#e4f6ec,#15301f);--bad:light-dark(#c62d1f,#ff7a6b);--badbg:light-dark(#fdeceb,#3a1a17);--dash:#e0452b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--blue);color:#fff;padding:14px 16px}
+header .in{max-width:900px;margin:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:24px;line-height:1.1;margin:0;font-weight:900;flex:1}
+header h1 small{display:block;font-size:14px;font-weight:600;opacity:.85}
+.hbtn{background:rgba(255,255,255,.15);border:0;border-radius:12px;padding:10px 14px;min-height:44px;color:#fff;font-weight:800}
+main{max-width:900px;margin:auto;padding:16px}
+.btn{border:0;border-radius:14px;padding:12px 18px;min-height:48px;font-weight:800;background:var(--blue2);color:#fff}
+.btn.sec{background:var(--tint);color:var(--ink);border:1.5px solid var(--line)}
+.btn.sun{background:var(--sun);color:#1a1500}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+</style>
+<header><div class="in"><h1 id="ttl">Science Fun · P4<small>Materials (Ch 3) · วิทยาศาสตร์</small></h1><a class="hbtn" id="menu" href="./" hidden style="text-decoration:none;align-items:center">☰ All subjects</a><button class="hbtn" id="home" hidden>⌂ Home</button></div></header>
+<style>
+.secs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.sc{border:1.5px solid var(--line);border-radius:20px;padding:16px;background:var(--card);display:grid;gap:10px}
+.sc h2{margin:0;font-size:22px;line-height:1.15}
+.sc .sub{color:var(--soft);font-size:14px;font-weight:700}
+.bar{height:12px;border-radius:9px;background:var(--tint);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.stat{font-size:14px;color:var(--soft)}
+.hero{display:grid;gap:8px;margin:4px 0 18px}
+.hero h2{font-size:32px;line-height:1.05;margin:0;font-weight:900}
+.hero p{margin:0;color:var(--soft)}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.qtop b{font-size:15px;color:var(--soft)}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.dots button{width:36px;height:36px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-size:14px;font-weight:800}
+.dots .ok{background:var(--good);border-color:var(--good);color:#fff}
+.dots .wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.dots .fixed{background:var(--goodbg);border-color:var(--good);color:var(--good)}
+.dots .draft{border-color:var(--blue2)}
+.dots .cur{outline:3px solid var(--sun);outline-offset:1px}
+.card{border:1.5px solid var(--line);border-radius:20px;padding:18px;background:var(--card)}
+.qn{font-weight:900;color:var(--blue2);font-size:15px}
+.qt{font-size:20px;font-weight:700;line-height:1.4;margin:4px 0 14px}
+.qt small{display:block;font-size:16px;font-weight:600;color:var(--soft);margin-top:6px}
+.figbox{display:flex;justify-content:center;margin:6px 0 16px}
+.figbox svg{width:100%;max-width:460px;height:auto}
+svg text{fill:var(--ink);font-family:Nunito,system-ui,sans-serif}
+.fig{color:var(--ink)}
+.clues{margin:0 0 14px;padding-left:22px}
+.clues li{margin:4px 0}
+</style>
+<style>
+.opts{display:grid;gap:10px}
+.opts.figs{grid-template-columns:repeat(auto-fill,minmax(min(46%,150px),1fr))}
+.opt{display:flex;align-items:center;gap:10px;text-align:left;border:2px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--card);min-height:52px;font-weight:700;position:relative}
+.figs .opt{flex-direction:column;justify-content:center;text-align:center;padding:10px}
+.opt svg{width:100%;max-width:150px;height:auto}
+.opt.big{font-size:40px;font-weight:900;justify-content:center}
+.opt.sel{border-color:var(--blue2);background:light-dark(#e9efff,#1c2647)}
+.opt.sel::after{content:"✓";position:absolute;top:6px;right:9px;color:var(--blue2);font-weight:900;font-size:18px}
+.opt.good{border-color:var(--good);background:var(--goodbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt.good::after{content:"✓";color:var(--good);position:absolute;top:6px;right:9px;font-weight:900;font-size:18px}
+.opt.bad::after{content:"✗";color:var(--bad);position:absolute;top:6px;right:9px;font-weight:900;font-size:18px}
+.opt.miss{border-color:var(--good);border-style:dashed}
+.blanks{display:grid;gap:12px}
+.blanks.figs{grid-template-columns:repeat(auto-fill,minmax(min(46%,170px),1fr))}
+.bk{border-radius:14px}
+.figs .bk{border:1.5px solid var(--line);padding:10px;text-align:center}
+.bk svg{width:100%;max-width:150px;height:auto}
+.bl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:18px;font-weight:600}
+.figs .bl{justify-content:center}
+input.in,select.in{font-size:18px;font-weight:800;min-height:46px;border:2px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--bg);width:7.5em;text-align:center}
+select.in{width:auto;min-width:6em;text-align:left}
+.in.g{border-color:var(--good);background:var(--goodbg)}
+.in.b{border-color:var(--bad);background:var(--badbg)}
+.fix{font-size:15px;font-weight:800;color:var(--good)}
+table.tb{border-collapse:collapse;width:100%;font-size:16px;min-width:500px}
+.tb th,.tb td{border:1.5px solid var(--line);padding:6px;text-align:center}
+.tb th{background:var(--tint);font-weight:800}
+.tb td:first-child{text-align:left;font-weight:700;background:var(--tint)}
+.tb input.in{width:100%;max-width:5.5em;padding:4px;min-height:40px}
+.tb .fix{display:block;font-size:13px}
+.scroll{overflow-x:auto}
+</style>
+<style>
+.gwrap{display:flex;justify-content:center;margin:4px 0 8px}
+.grid{position:relative;display:grid;border:2px solid var(--ink);touch-action:manipulation;user-select:none}
+.grid .c{border:1px solid light-dark(#b9bfcc,#4a5060);background:var(--bg);aspect-ratio:1;position:relative;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:15px;padding:0}
+.grid .c.g0{background:var(--ink);cursor:default}
+.grid .c.lab{background:#fff2c2;color:#15171c}
+.grid .c.u{background:var(--blue2)}
+.grid .c.miss{box-shadow:inset 0 0 0 4px var(--good);background:var(--goodbg)}
+.grid .c.extra{background:var(--bad)}
+.grid .c.extra::after{content:"✗";color:#fff}
+.grid .c.okc{background:var(--good)}
+.grid svg.ln{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.legend{font-size:14px;color:var(--soft);text-align:center}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin:0 4px 0 10px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;justify-content:space-between}
+.fb{margin-top:16px;border-radius:16px;padding:14px 16px;border:2px solid}
+.fb.ok{border-color:var(--good);background:var(--goodbg)}
+.fb.no{border-color:var(--bad);background:var(--badbg)}
+.fb h3{margin:0 0 6px;font-size:20px}
+.fb.ok h3{color:var(--good)}.fb.no h3{color:var(--bad)}
+.ex{line-height:1.6}
+.ex p{margin:6px 0}
+.ex ul,.ex ol{margin:6px 0;padding-left:22px}
+.ex b{color:var(--ink)}
+table.mul{font-family:ui-monospace,Menlo,monospace;font-size:22px;border-collapse:collapse;margin:8px 0}
+.mul td{width:1.3em;text-align:center;padding:0 2px}
+.mul .cr td{font-size:14px;color:var(--bad);font-weight:800;height:18px}
+.mul .rs td{border-top:2px solid var(--ink);font-weight:900;color:var(--blue2)}
+</style>
+<style>
+.pad{margin-top:18px;border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
+.ptools{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:8px;background:var(--tint);border-bottom:1.5px solid var(--line)}
+.ptools b{font-size:15px;margin-right:auto;padding-left:4px}
+.ptools button{min-width:44px;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:800;font-size:15px;padding:0 10px}
+.ptools button.on{border-color:var(--blue2);box-shadow:inset 0 0 0 2px var(--blue2)}
+.ptools .sw{width:22px;height:22px;border-radius:50%;display:inline-block;vertical-align:middle}
+.pbox{position:relative;overflow:hidden;background-color:#fff;background-image:linear-gradient(#dfe5f2 1px,transparent 1px),linear-gradient(90deg,#dfe5f2 1px,transparent 1px);background-size:28px 28px}
+.pbox canvas{position:absolute;left:0;top:0;width:100%;touch-action:none;display:block}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
+.modal .card{max-width:420px;width:100%}
+.mlist{display:grid;gap:8px}
+.mi{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--card);text-align:left;min-height:52px;width:100%}
+.mi .tag{font-size:12px;font-weight:800;border-radius:8px;padding:2px 8px;color:#fff;background:var(--bad);white-space:nowrap}
+.mi .tag.f{background:var(--good)}
+.big{font-size:44px;font-weight:900;line-height:1}
+.note{font-size:14px;color:var(--soft);margin-top:18px}
+</style>
+<main id="app"></main>
+<script>
+{
+/* ---------- storage ---------- */
+const KEY='p4-scifun-v1';
+let S={ans:{},pad:{},view:{v:'home'},tool:{c:'#15171c',er:false,po:false}};
+try{const t=localStorage.getItem(KEY);if(t)Object.assign(S,JSON.parse(t))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- drawing helpers ---------- */
+const sv=(inner,vb='0 0 120 100')=>`<svg class="fig" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+const P=(pts,f='none')=>`<polygon points="${pts}" fill="${f}" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>`;
+const L=(x1,y1,x2,y2,d)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" stroke-width="2.2" ${d?'stroke-dasharray="4 4"':''}/>`;
+const DL=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#e0452b" stroke-width="2.4" stroke-dasharray="5 4"/>`;
+const T=(x,y,t,s=12,a='middle')=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="800" text-anchor="${a}">${t}</text>`;
+const F={
+ trap:P('20,80 100,80 80,25 40,25'),
+ rtri:P('30,85 30,15 78,85'),
+ arrowUp:P('60,10 95,45 75,45 75,90 45,90 45,45 25,45'),
+ letF:P('35,10 90,10 90,25 52,25 52,42 80,42 80,57 52,57 52,90 35,90'),
+ para:P('12,80 42,20 108,20 78,80'),
+ heart:`<path d="M60 88 C22 62 10 38 28 22 C42 11 56 18 60 30 C64 18 78 11 92 22 C110 38 98 62 60 88Z" fill="none" stroke="currentColor" stroke-width="2.5"/>`,
+ square:P('25,15 95,15 95,85 25,85'),
+ rect:P('12,28 108,28 108,72 12,72'),
+ iso:P('60,10 95,88 25,88'),
+ equi:P('60,12 104,88 16,88'),
+ letE:P('30,10 90,10 90,26 48,26 48,42 80,42 80,58 48,58 48,74 90,74 90,90 30,90'),
+ arrowR:P('10,40 66,40 66,18 110,50 66,82 66,60 10,60'),
+};
+/* cuboid helper */
+function box(x,y,w,h,dx,dy){const A=[x,y],B=[x+w,y],C=[x+w,y+h],D=[x,y+h],a=[x+dx,y-dy],b=[x+w+dx,y-dy],c=[x+w+dx,y+h-dy],d=[x+dx,y+h-dy];
+ const l=(p,q,dd)=>L(p[0],p[1],q[0],q[1],dd);
+ return l(A,B)+l(B,C)+l(C,D)+l(D,A)+l(A,a)+l(B,b)+l(C,c)+l(a,b)+l(b,c)+l(D,d,1)+l(d,a,1)+l(d,c,1);}
+const SOL={
+ cube:sv(box(22,38,52,52,26,24)),
+ cuboid:sv(box(10,45,72,38,26,20)),
+ cyl:sv(`<ellipse cx="60" cy="20" rx="34" ry="10" fill="none" stroke="currentColor" stroke-width="2.2"/>`+L(26,20,26,80)+L(94,20,94,80)+`<path d="M26 80 A34 10 0 0 0 94 80" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M26 80 A34 10 0 0 1 94 80" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 4"/>`),
+ cone:sv(L(60,8,25,82)+L(60,8,95,82)+`<path d="M25 82 A35 10 0 0 0 95 82" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M25 82 A35 10 0 0 1 95 82" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 4"/>`),
+ pyr:sv(L(15,82,80,82)+L(80,82,106,62)+L(60,10,15,82)+L(60,10,80,82)+L(60,10,106,62)+L(60,10,41,62,1)+L(15,82,41,62,1)+L(41,62,106,62,1)),
+ prism:sv(P('14,88 56,88 35,52')+L(35,52,85,24)+L(56,88,106,60)+L(85,24,106,60)+L(14,88,64,60,1)+L(64,60,106,60,1)+L(64,60,85,24,1)),
+};
+function net(cells){const s=18,xs=cells.map(c=>c[0]),ys=cells.map(c=>c[1]),w=(Math.max(...xs)+1)*s,h=(Math.max(...ys)+1)*s;
+ return sv(cells.map(([x,y])=>`<rect x="${x*s+2}" y="${y*s+2}" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2"/>`).join(''),`0 0 ${w+4} ${h+4}`);}
+
+/* charts */
+function chart(c){
+ const W=c.w||400,H=c.h||260,Lx=c.yl?58:44,R=W-14,Tp=34,B=H-(c.xl?48:30);
+ const sy=v=>B-(v/c.max)*(B-Tp),n=c.x.length,bw=(R-Lx)/n,cx=i=>Lx+bw*(i+.5);
+ let s=`<text x="${(Lx+R)/2}" y="18" font-size="15" font-weight="900" text-anchor="middle">${c.t}</text>`;
+ const mi=c.minor||c.step;
+ for(let v=0;v<=c.max+1e-9;v+=mi){const y=sy(v),mj=Math.abs(v/c.step-Math.round(v/c.step))<1e-9;
+  s+=`<line x1="${Lx-(mj?6:3)}" x2="${Lx}" y1="${y}" y2="${y}" stroke="currentColor" stroke-width="1.5"/>`;
+  if(mj){s+=`<line x1="${Lx}" x2="${R}" y1="${y}" y2="${y}" stroke="currentColor" stroke-opacity=".13"/>`+T(Lx-9,y+4,v,12,'end')}}
+ if(c.guide!==false)c.y.forEach((v,i)=>{if(v>0)s+=`<line x1="${Lx}" x2="${cx(i)}" y1="${sy(v)}" y2="${sy(v)}" stroke="currentColor" stroke-opacity=".55" stroke-dasharray="3 3"/>`});
+ if(c.type==='bar')c.y.forEach((v,i)=>{s+=`<rect x="${cx(i)-bw*.28}" y="${sy(v)}" width="${bw*.56}" height="${B-sy(v)}" fill="#5b6fb8"/>`});
+ else{s+=`<polyline points="${c.y.map((v,i)=>cx(i)+','+sy(v)).join(' ')}" fill="none" stroke="currentColor" stroke-width="2.4"/>`;
+  c.y.forEach((v,i)=>{s+=`<circle cx="${cx(i)}" cy="${sy(v)}" r="4" fill="currentColor"/><line x1="${cx(i)}" x2="${cx(i)}" y1="${B}" y2="${B+5}" stroke="currentColor" stroke-width="1.5"/>`})}
+ c.x.forEach((t,i)=>{s+=T(cx(i),B+19,t,12)});
+ s+=`<line x1="${Lx}" y1="${Tp-6}" x2="${Lx}" y2="${B}" stroke="currentColor" stroke-width="2"/><line x1="${Lx}" y1="${B}" x2="${R}" y2="${B}" stroke="currentColor" stroke-width="2"/>`;
+ if(c.yl)s+=`<text transform="translate(14 ${(Tp+B)/2}) rotate(-90)" font-size="12" font-weight="800" text-anchor="middle">${c.yl}</text>`;
+ if(c.xl)s+=T((Lx+R)/2,H-8,c.xl,12);
+ return `<svg class="fig" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+}
+
+/* ---------- multiplication working ---------- */
+function mulTable(a,b){const ds=String(a).split('').map(Number),n=ds.length;let carry=0,carries=[],res=[],steps=[];
+ for(let i=n-1;i>=0;i--){const v=ds[i]*b+carry,pl=['ones','tens','hundreds','thousands','ten thousands'][n-1-i];
+  steps.push(`<li><b>${pl}:</b> ${ds[i]} × ${b}${carry?` + ${carry} (carried)`:''} = ${v}. Write <b>${v%10}</b>${Math.floor(v/10)?`, carry <b>${Math.floor(v/10)}</b>`:''}.</li>`);
+  carries[i]=carry;res.unshift(v%10);carry=Math.floor(v/10);}
+ if(carry){res.unshift(carry);steps.push(`<li>Nothing left to multiply, so write the carried <b>${carry}</b> in front.</li>`)}
+ const W=Math.max(res.length,n+1),pad=(arr,len)=>Array(len-arr.length).fill('').concat(arr);
+ const cr=pad(ds.map((_,i)=>i<n-1&&carries[i+1]?carries[i+1]:'').concat(['']).slice(1),W);
+ /* carry shown above the digit it is added to */
+ const crow=pad(ds.map((_,i)=>carries[i]||''),W);
+ const row=a=>'<tr>'+a.map(x=>`<td>${x}</td>`).join('')+'</tr>';
+ const t=`<table class="mul"><tr class="cr">${crow.map(x=>`<td>${x}</td>`).join('')}</tr>${row(pad(ds,W))}${row(pad(['×',b],W))}<tr class="rs">${pad(res,W).map(x=>`<td>${x}</td>`).join('')}</tr></table>`;
+ return {t,steps:`<ol>${steps.join('')}</ol>`,v:a*b};}
+function mulEx(a,b){const m=mulTable(a,b);return `<p>Line up the numbers and multiply each digit by <b>${b}</b>, starting from the ones. Small red numbers are the carries.</p>${m.t}${m.steps}<p>So ${a} × ${b} = <b>${m.v}</b>.</p><p>Check: ${a} is about ${Math.round(a/1000)*1000}, and ${Math.round(a/1000)*1000} × ${b} = ${Math.round(a/1000)*1000*b}, which is close to ${m.v}. ✓</p>`;}
+function tensEx(x,y){/* y is a multiple of 10 */const t=y/10,m=mulTable(x,t);
+ return `<p>${y} = ${t} × 10, so ${x} × ${y} = ${x} × ${t} × 10.</p><p><b>Step 1:</b> work out ${x} × ${t}.</p>${m.t}${m.steps}<p><b>Step 2:</b> multiply by 10 by adding a zero: ${m.v} × 10 = <b>${m.v*10}</b>.</p>`;}
+
+const mir=(l,R,C)=>([r,c])=>l.t==='v'?[r,2*l.at-1-c]:l.t==='h'?[2*l.at-1-r,c]:l.t==='d'?[c,r]:[R-1-c,C-1-r];
+const k=([r,c])=>r+','+c;
+function gridTarget(G){const m=mir(G.line,G.rows,G.cols),s=new Set(G.given.map(k));G.given.forEach(p=>s.add(k(m(p))));return s;}
+/* ---------- questions ---------- */
+const SECS=[{id:'sf1',name:'3.1 Materials & particles',sub:'Materials, substances, the particle model'},{id:'sf2',name:'3.2 Solids & liquids',sub:'Properties, powders, fair tests'},{id:'sf3',name:'3.3 Melting & solidifying',sub:'Change of state and particles'},{id:'sf4',name:'3.4 Chemical reactions',sub:'New substances, burning, rusting'},];
+const Q=[],cnt={};
+const add=(sec,o)=>{cnt[sec]=(cnt[sec]||0)+1;Q.push(Object.assign({sec,id:sec+cnt[sec]},o))};
+const YN=['Yes','No'];
+/* ---------- science helpers ---------- */
+const hashS=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+const shuf=(arr,seed)=>{let a=arr.slice(),t=seed>>>0;const rnd=()=>{t=t+0x6D2B79F5>>>0;let r=Math.imul(t^t>>>15,1|t);r^=r+Math.imul(r^r>>>7,61|r);return((r^r>>>14)>>>0)/4294967296};for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const nextId=sec=>sec+((cnt[sec]||0)+1);
+/* MC: first option is correct; options are shuffled per question */
+const MC=(sec,q,opts,ex,o={})=>{const id=nextId(sec);const os=opts.map((t,i)=>typeof t==='string'?{id:'o'+i,t}:{id:'o'+i,...t});add(sec,Object.assign({type:'mc',q,opts:o.keep?os:shuf(os,hashS(id)),ans:'o0',ex},o))};
+/* MU: tick all — right[] then wrong[] */
+const MU=(sec,q,right,wrong,ex,o={})=>{const id=nextId(sec);const os=right.concat(wrong).map((t,i)=>typeof t==='string'?{id:'o'+i,t}:{id:'o'+i,...t});add(sec,Object.assign({type:'multi',q:q+'<small>Tick all that are correct.</small>',opts:shuf(os,hashS(id)),ans:right.map((_,i)=>'o'+i),ex},o))};
+const TF2=['True','False'];
+const TF=(sec,q,st,ex,ch=TF2)=>add(sec,{type:'fill',q,blanks:st.map(([t,a])=>({pre:t,ch,a:[a]})),ex});
+const SEL=(sec,q,bl,ex,o={})=>add(sec,Object.assign({type:'fill',q,blanks:bl.map(([pre,ch,a,post])=>({pre,ch,a:[a],post})),ex},o));
+/* particle pictures */
+const circ=(x,y,r=6.5,f='#5b6fb8')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="#2a3570" stroke-width="1"/>`;
+const PS=()=>{let s='';for(let r=0;r<5;r++)for(let c=0;c<7;c++)s+=circ(18+c*14,22+r*14);return s};
+const PLQ=[[16,44],[29,40],[43,46],[57,41],[71,47],[85,42],[98,48],[22,57],[36,55],[50,59],[64,55],[78,60],[93,61],[15,71],[30,70],[44,73],[58,69],[72,74],[87,73],[101,75],[23,85],[37,86],[52,84],[66,87],[80,86],[95,88]];
+const PL=()=>PLQ.map(([x,y])=>circ(x,y)).join('');
+const PG=()=>[[20,20],[70,15],[100,40],[40,55],[85,80],[20,85],[55,90]].map(([x,y])=>circ(x,y)).join('');
+const fbox=s=>sv(`<rect x="4" y="4" width="112" height="92" rx="6" fill="none" stroke="currentColor" stroke-width="2"/>`+s);
+const solidPic=fbox(PS()),liquidPic=fbox(PL()),gasPic=fbox(PG());
+/* ===== 3.1 MATERIALS, SUBSTANCES AND PARTICLES ===== */
+const A='sf1';
+MC(A,'What is <b>matter</b>?',['Everything around us — anything made of particles','Only things that are solid','Only things we can see','Only things that are alive'],`<p><b>Matter is everything around us.</b> Solids, liquids and gases are all matter, even air we cannot see. All matter is made of particles.</p>`);
+MC(A,'A school desk is made of wood and metal. Wood and metal are…',['materials','particles','gases','chemical reactions'],`<p>Objects are made of <b>materials</b>. Wood, metal, plastic, rubber and glass are all materials.</p>`);
+MC(A,'Which of these is a <b>substance</b> (a pure type of matter, not a mixture)?',['Salt','Glass','Concrete','Wood'],`<p>A <b>substance</b> is one pure type of solid, liquid or gas. <b>Salt</b> is a substance. Glass and concrete are made by mixing several substances, and wood is a natural mixture — they are <b>materials</b>.</p>`);
+MU(A,'Which of these are <b>substances</b>?',['Pure water','Oxygen','Salt'],['Air','Sea water','Glass'],`<p><b>Pure water</b> (liquid), <b>oxygen</b> (gas) and <b>salt</b> (solid) are pure substances.</p><p>Air is a mixture of gases. Sea water is water mixed with salt. Glass is made from sand, soda ash and limestone — so these are mixtures.</p>`);
+MC(A,'Is glass a material or a substance?',['A material, because it is made by mixing different substances','A substance, because it is clear','A substance, because it is hard','A material, because it is a liquid'],`<p>Glass is a <b>material</b>. People make it by mixing <b>sand, soda ash and limestone</b> and heating them. Because it is made from a mixture of substances, it is not a pure substance.</p>`);
+MU(A,'People make glass by heating sand with other substances. Which two substances are mixed with sand?',['Soda ash','Limestone'],['Salt','Flour','Sugar'],`<p>Glass is made from <b>sand, soda ash and limestone</b>. When heated together they form clear liquid glass.</p>`);
+MC(A,'What happens when liquid glass cools down?',['It goes hard and becomes solid','It turns into a gas','It turns back into sand','It stays runny forever'],`<p>Liquid glass <b>goes hard when it cools</b>. While it is hot, people can shape it into window panes, bottles and light bulbs.</p>`);
+MC(A,'What is a <b>particle</b>?',['A very small part or bit of something','A type of liquid','A large rock','A kind of material made of wood'],`<p>A <b>particle</b> is a very small part or bit of something. All matter is made of particles.</p>`);
+MC(A,'Most particles are much too small to see. Which particles are big enough for us to see?',['Particles of dust','Particles of oxygen','Particles of water','Particles of salt inside a salt grain'],`<p>Some particles, like <b>particles of dust</b>, are big enough to see. Most particles — such as those that make up water or oxygen — are far too small.</p>`);
+TF(A,'Choose True or False.',[['(a) Particles are always moving.','True'],['(b) There are spaces between particles.','True'],['(c) Most particles are big enough to see.','False'],['(d) A material can be made of more than one substance.','True']],`<ol type="a"><li><b>True</b> — particles move all the time, even in solids.</li><li><b>True</b> — there are always spaces between particles (small in solids, bigger in liquids).</li><li><b>False</b> — most particles are much too small to see.</li><li><b>True</b> — most materials are mixtures of substances.</li></ol>`);
+MC(A,'A few drops of food colouring are added to cold water. Nobody stirs it, but the colour slowly spreads through the water. Why?',['The water particles are always moving, so they mix with the colouring','Someone shook the table','The colouring is a solid','Water particles are packed in a regular pattern'],`<p>The particles of a liquid are <b>always moving</b> and slide past each other. As they move they carry the colouring through the water, even without stirring.</p>`);
+MC(A,'In the food colouring activity, why should you <b>not</b> stir the water?',['So we know the colour spreads only because the particles move','To make the water warmer','Because stirring changes water into a gas','To stop the colour from spreading'],`<p>If we stirred, we would not know if the spreading was caused by us or by the particles. Not stirring shows that <b>particles move on their own</b>.</p>`);
+MC(A,'Which picture shows the particles in a <b>solid</b>?',[{t:'',svg:solidPic},{t:'',svg:liquidPic},{t:'',svg:gasPic}],`<p>In a <b>solid</b>, particles are <b>packed tightly together in a regular pattern</b> (rows and columns). The second type of picture (close but not in a pattern) is a liquid, and particles far apart is a gas.</p>`);
+MC(A,'Which picture shows the particles in a <b>liquid</b>?',[{t:'',svg:liquidPic},{t:'',svg:solidPic},{t:'',svg:gasPic}],`<p>In a <b>liquid</b>, particles are <b>close together but not in a regular pattern</b>. They have bigger spaces than in a solid, so they can slide past one another.</p>`);
+MU(A,'Which sentences describe the particles in a <b>solid</b>?',['They are packed tightly together','They are in a regular pattern','They stay in a fixed position'],['They slide past one another easily','They have big spaces between them'],`<p>Solid particles are <b>packed tightly</b> in a <b>regular pattern</b> with very small spaces. They cannot move around much and stay in a <b>fixed position</b> (they only vibrate).</p>`);
+MU(A,'Which sentences describe the particles in a <b>liquid</b>?',['They are close together','They are not in a regular pattern','They can slide past one another'],['They stay in a fixed position','They cannot move at all'],`<p>Liquid particles are <b>close together</b>, <b>not in a regular pattern</b>, with bigger spaces than a solid. This lets them <b>slide past one another</b> and change places.</p>`);
+MC(A,'In the particle game, each child is a particle. How should a group act to show a <b>liquid</b>?',['Stay close but move around and slide past each other','Hold arms tightly and stand still in rows','Run far apart all over the room','Sit down and not move at all'],`<p>A liquid group stays <b>close together</b> but keeps <b>moving and changing places</b>, so the group can change shape. A solid group holds on tightly and keeps its shape.</p>`);
+SEL(A,'Sand and pure water — fill in the blanks.',[['(a) They are similar because both are made of',['particles','plastic','gases'],'particles','.'],['(b) Sand is a',['solid','liquid','gas'],'solid',''],['and pure water is a',['solid','liquid','gas'],'liquid','.']],`<p>Both sand and water are matter, so both are made of <b>particles</b>. They are different because sand is a <b>solid</b> and pure water is a <b>liquid</b>.</p>`);
+MC(A,'What does the <b>particle model of matter</b> describe?',['The differences between solids, liquids and gases','How to make glass','How plants grow','The colours of materials'],`<p>Scientists use the particle model to explain the <b>differences between solids, liquids and gases</b> — how close the particles are and how much they move.</p>`);
+TF(A,'Choose True or False.',[['(a) Salt is a mixture.','False'],['(b) Oxygen is a substance that is a gas.','True'],['(c) Matter is only things we can touch.','False'],['(d) Particles in solids are held close together.','True']],`<ol type="a"><li><b>False</b> — salt is a pure substance.</li><li><b>True</b>.</li><li><b>False</b> — air is matter too, though we cannot touch it easily.</li><li><b>True</b> — small spaces mean the particles are held close together.</li></ol>`);
+
+/* ===== 3.2 HOW DO SOLIDS AND LIQUIDS BEHAVE? ===== */
+const B='sf2';
+MC(B,'What is a <b>property</b>?',['It describes what a substance or material is like, or how it behaves','A thing you own','A type of particle','A liquid that flows'],`<p>A <b>property</b> describes what a material is like or how it behaves — for example hard, soft, can be poured, keeps its shape.</p>`);
+MC(B,'Why does a solid keep its shape?',['Its particles are packed tightly, so there is no space for them to move into a new shape','Its particles are far apart','It has no particles','Its particles slide past each other easily'],`<p>Solid particles are <b>packed closely together</b>. There is no space for the particles to take on a different shape, so the solid keeps its shape unless a force is used.</p>`);
+MC(B,'Why can a liquid flow?',['Its particles are further apart and can move past each other','Its particles are in a fixed position','It has no spaces between particles','It is very heavy'],`<p>Liquid particles are <b>further apart</b> than solid particles. They can <b>move around and slide past each other</b>, so the liquid can flow.</p>`);
+MC(B,'Water in a tall glass is poured into a flat bowl. What shape is the water now?',['The shape of the bowl','The shape of the glass','A cube','It has no shape at all'],`<p>A liquid <b>takes the shape of its container</b>. In the bowl it takes the bowl’s shape.</p>`);
+MC(B,'Sofia says, “I can make water change its shape.” Zara says, “No, you can’t.” Who is correct?',['Sofia — pouring water into different containers changes its shape','Zara — water always has the same shape','Neither — water has no shape','Zara — only solids change shape'],`<p><b>Sofia</b> is correct. Pour water into a glass, a bowl or onto a flat surface and it takes a different shape each time, because liquid particles can move.</p>`);
+TF(B,'Choose True or False.',[['(a) Solids keep their shape unless a force acts on them.','True'],['(b) A liquid takes the shape of its container.','True'],['(c) You can pour a brick like a liquid.','False'],['(d) Some solids can change shape if we squeeze them hard enough.','True']],`<ol type="a"><li><b>True</b>.</li><li><b>True</b>.</li><li><b>False</b> — a brick is a hard solid with tightly packed particles.</li><li><b>True</b> — e.g. modelling clay or a sponge.</li></ol>`);
+MU(B,'Which solids can be <b>poured</b> like a liquid?',['Sand','Flour','Salt','Sugar'],['A stone','A wooden block'],`<p><b>Sand, flour, salt and sugar</b> are <b>powders</b> made of tiny grains, so they can be poured and take the shape of their container. A stone and a wooden block cannot.</p>`);
+MC(B,'Solids like flour and sugar are sometimes called…',['powders','liquids','gases','particles'],`<p>Solids that can be poured, made of lots of tiny grains, are called <b>powders</b>.</p>`);
+MC(B,'Why can a powder flow?',['There is air between the grains, so the grains can move past one another','The grains are liquids','The grains are melting','Powders have no particles'],`<p>Powders are made of many tiny grains with <b>air spaces between them</b>. The grains can move into these spaces and <b>flow past one another</b>, like particles in a liquid.</p>`);
+MC(B,'Mrs Pather pours flour into a bowl. Is flour a liquid or a solid?',['A solid — each grain is a solid, but the tiny grains can flow','A liquid — because it can be poured','A gas — because it is light','A liquid — because it fills the bowl'],`<p>Flour is a <b>solid</b>. Each grain keeps its own shape. We can pour flour only because it is made of many tiny grains with air between them.</p>`);
+MC(B,'Each grain of a powder is made of…',['millions of particles that are too small to see','one single particle','liquid','air only'],`<p>Even one tiny grain of flour or salt is made of <b>millions of particles</b>, far too small to see.</p>`);
+const flowFig=`<div class="scroll"><table class="tb" style="min-width:0"><tr><th>Solid (100 ml)</th><th>Time to flow through funnel</th></tr><tr><td>Salt</td><td>12 seconds</td></tr><tr><td>Sugar</td><td>15 seconds</td></tr><tr><td>Flour</td><td>40 seconds</td></tr><tr><td>Sand</td><td>10 seconds</td></tr></table></div>`;
+MC(B,'Pupils timed 100 ml of each solid flowing through a funnel. Which solid flowed <b>fastest</b>?',['Sand','Salt','Sugar','Flour'],`<p>Fastest means it took the <b>shortest time</b>. Sand took only 10 seconds, so <b>sand</b> flowed fastest.</p>`,{fig:flowFig});
+MC(B,'Look at the results again. Which solid flowed <b>slowest</b>?',['Flour','Sand','Salt','Sugar'],`<p>Slowest means the <b>longest time</b>: flour took 40 seconds.</p>`,{fig:flowFig});
+MC(B,'Sand and salt have bigger grains. Flour has very fine, tiny grains that stick together. What pattern do the results show?',['Solids with bigger grains flowed faster','Solids with smaller grains flowed faster','All the solids flowed at the same speed','Heavier solids always flowed slower'],`<p>The solids with <b>bigger grains</b> (sand, salt) flowed fastest. Flour, with very fine grains that clump together, flowed slowest.</p>`,{fig:flowFig});
+MC(B,'Use the pattern to predict: how fast would 100 ml of <b>rice grains</b> (big, smooth grains) flow?',['Quite fast, like sand or salt','Slower than flour','It would not flow at all','Exactly 40 seconds'],`<p>Rice has <b>big, smooth grains</b>, so using the pattern we predict it flows <b>fast</b>, like sand and salt. We can use patterns in results to make predictions.</p>`);
+MC(B,'How can the pupils check that their results are <b>reliable</b>?',['Repeat the test and see if they get the same or similar results','Test only once very carefully','Use a different amount each time','Guess the times'],`<p>Results are <b>reliable</b> if we get the same or similar answer each time we <b>repeat</b> the test.</p>`);
+MC(B,'Why should every group measure time in <b>seconds</b> (a standard unit)?',['So everyone can compare their results with other groups','Because seconds are the longest unit','So the solids flow faster','Because a clock is the only tool'],`<p><b>Standard units</b> mean everyone measures the same way, so groups can <b>compare</b> their results.</p>`);
+MC(B,'In the funnel test, what should change and what should stay the same to make it a fair test?',['Change only the type of solid; keep the amount (100 ml) and the funnel the same','Change the funnel each time','Use different amounts of each solid','Change the solid and the funnel together'],`<p>In a <b>fair test</b> we change only <b>one</b> thing (the type of solid) and keep everything else the same — the same amount (100 ml), the same funnel and the same timer.</p>`);
+MU(B,'Which equipment do you need for the funnel investigation?',['A timer','A measuring cup or cylinder','A funnel'],['A thermometer','A magnet'],`<p>You need a <b>funnel</b>, a <b>measuring cup</b> (to measure 100 ml) and a <b>timer</b>. A thermometer and a magnet are not needed.</p>`);
+
+TF(B,'Getting started: choose True or False.',[['(a) All substances are made from particles.','True'],['(b) Materials are not made from particles.','False'],['(c) Particles in solids cannot move at all.','False'],['(d) Particles in liquids can slide past one another.','True'],['(e) There are always spaces between particles.','True']],`<ol type="a"><li><b>True</b>.</li><li><b>False</b> — materials are made of substances, and substances are made of particles.</li><li><b>False</b> — solid particles are always moving a little (vibrating), but they stay in place.</li><li><b>True</b>.</li><li><b>True</b> — small in solids, bigger in liquids.</li></ol>`);
+
+/* ===== 3.3 MELTING AND SOLIDIFYING ===== */
+const C='sf3';
+MC(C,'What is a <b>change of state</b>?',['When a material changes from one form (solid, liquid or gas) to another because it is heated or cooled','When a material changes colour','When two substances make a new substance','When a solid is cut into pieces'],`<p>Solids, liquids and gases are <b>states of matter</b>. Changing from one to another when heated or cooled is a <b>change of state</b>.</p>`);
+MC(C,'What is <b>melting</b>?',['A change from solid to liquid','A change from liquid to solid','A change from liquid to gas','Making a new substance'],`<p><b>Melting</b>: solid → liquid. Heating causes melting.</p>`);
+MC(C,'What is <b>solidifying</b>?',['A change from liquid to solid','A change from solid to liquid','A change from gas to liquid','Mixing two liquids'],`<p><b>Solidifying</b>: liquid → solid. It is the opposite of melting. Liquids solidify when they <b>lose heat</b> (cool).</p>`);
+MC(C,'Why is solidifying sometimes called <b>freezing</b>?',['Some liquids, like water, must be very cold before they change into solids','Because all solids are cold','Because freezing makes a new substance','Because ice is a liquid'],`<p>Water has to be made <b>very cold</b> before it solidifies into ice, so for water we usually say <b>freezing</b>.</p>`);
+SEL(C,'Fill in the blanks.',[['(a) solid → liquid is caused by',['heating','cooling'],'heating','and is called'],['',['melting','solidifying','rusting'],'melting','.'],['(b) liquid → solid is caused by',['heating','cooling'],'cooling','and is called'],['',['melting','solidifying','rusting'],'solidifying','.']],`<ul><li>solid —<b>heating</b>→ liquid = <b>melting</b></li><li>liquid —<b>cooling</b>→ solid = <b>solidifying</b></li></ul>`);
+MC(C,'An ice cube melts in your hand. Is the water still the same substance as the ice?',['Yes — it only changed its form from solid to liquid','No — it became a new substance','No — it turned into a gas','Yes — because it got heavier'],`<p>Ice and liquid water are the <b>same substance</b> (water). Melting only changes its form. Change of state does not make a new substance.</p>`);
+MC(C,'Why is change of state called a <b>physical process</b>?',['The substance only changes its form; it does not change into a different substance','It needs a lot of physical strength','It always makes a new substance','It cannot be reversed'],`<p>In a <b>physical process</b>, the substance only <b>changes its form</b>. For example, melted chocolate is still chocolate.</p>`);
+MU(C,'Which are examples of <b>melting</b>?',['Ice-cream dripping in the sun','Butter in a hot pan','Chocolate going soft in a warm pocket','Candle wax dripping from a lit candle'],['Water turning to ice in a freezer','Wood burning in a fire'],`<p>Ice-cream, butter, chocolate and candle wax all change from <b>solid to liquid</b> when heated — melting. Water turning to ice is solidifying. Burning wood is a chemical reaction.</p>`);
+MU(C,'Which are examples of <b>solidifying</b>?',['Water turning to ice in a freezer','Melted chocolate setting in the fridge','Hot liquid gold cooling in a mould'],['An ice cube melting on a plate','Bread being toasted'],`<p>Solidifying is <b>liquid → solid</b> when it cools: water → ice, melted chocolate → solid chocolate, liquid gold → gold bar.</p>`);
+MC(C,'What happens to the particles in a solid when it is <b>heated</b>?',['They gain energy, move faster and move further apart','They lose energy and move closer together','They stop moving','They turn into new particles'],`<p>Heat energy becomes <b>movement energy</b>. The particles move <b>faster</b>, and with enough energy they move <b>away from each other</b> — the solid melts into a liquid.</p>`);
+MC(C,'What happens to the particles in a liquid when it <b>cools</b>?',['They slow down and move closer together','They speed up and move apart','They disappear','They change into a different substance'],`<p>When a liquid loses heat energy, its particles <b>slow down</b> and move <b>closer together</b>. With enough energy lost, it becomes a solid.</p>`);
+const arrowPair=(a,b)=>sv(`<g transform="scale(.48)">${a}</g><g transform="translate(70 0) scale(.48)">${b}</g><path d="M57 25 L68 25" stroke="currentColor" stroke-width="2"/><path d="M66 21 L70 25 L66 29" fill="none" stroke="currentColor" stroke-width="2"/>`,'0 0 128 50');
+const rawS=`<rect x="4" y="4" width="112" height="92" rx="6" fill="none" stroke="currentColor" stroke-width="2"/>`;
+MC(C,'Which picture shows what happens to the particles when <b>ice melts</b>?',[{t:'Regular pattern → no pattern, more spread out',svg:arrowPair(rawS+PS(),rawS+PL())},{t:'No pattern → regular pattern',svg:arrowPair(rawS+PL(),rawS+PS())},{t:'Regular pattern → same regular pattern',svg:arrowPair(rawS+PS(),rawS+PS())}],`<p>Ice is a solid: particles in a <b>regular pattern</b>, tightly packed. When it melts, the particles move faster and further apart, with <b>no regular pattern</b> — a liquid.</p>`);
+MC(C,'Can metals such as gold and silver melt?',['Yes, but they must be heated to very high temperatures','No, metals can never melt','Yes, they melt in a warm room','Only silver can melt'],`<p>Metals <b>melt</b> if heated enough — but they need <b>very high temperatures</b>. When the melted metal cools, it solidifies again.</p>`);
+MC(C,'Pupils put an ice cube, a square of chocolate and a cube of butter on a sunny windowsill. Why a warm place?',['To give the solids heat so they melt','To keep them cold','To make them heavier','So they become new substances'],`<p>Melting needs <b>heat</b>. A warm, sunny place gives the solids heat energy so they melt.</p>`);
+MC(C,'To make the melting test <b>fair</b>, what should they do?',['Use pieces of the same size, in the same place, checked at the same times','Use a big ice cube and a tiny piece of butter','Put the chocolate in the shade and the ice in the sun','Check the butter more often than the ice'],`<p>A fair test changes <b>only one thing</b> — the type of solid. Size, place and observation times must stay the <b>same</b>.</p>`);
+MU(C,'Arun and Marcus want to compare how long margarine and butter take to melt. Which actions make it a <b>fair test</b>?',['Put equal amounts in two identical pans','Heat each pan on an identical stove at the same time'],['Put both in one pan together','Put them in a pan and a pot','Heat one on a gas ring and one on an electric plate'],`<p>Keep everything the same except the type of fat: <b>equal amounts</b>, <b>identical pans</b>, <b>identical stoves</b>, <b>same starting time</b>.</p>`);
+MC(C,'An ice cube melted into water. What will happen if you <b>keep heating</b> the water?',['It will turn into a gas (water vapour)','It will turn back into ice','It will turn into a new solid substance','Nothing will ever happen'],`<p>If you keep heating liquid water, the particles move faster and faster until the water becomes a <b>gas</b> (water vapour / steam). That is another change of state.</p>`);
+TF(C,'Choose True or False.',[['(a) Solids, liquids and gases are different states of matter.','True'],['(b) Melting chocolate makes a new substance.','False'],['(c) Melted chocolate can be cooled to become solid again.','True'],['(d) A change of state can never be reversed.','False']],`<ol type="a"><li><b>True</b>.</li><li><b>False</b> — it is still chocolate (physical process).</li><li><b>True</b> — solidifying.</li><li><b>False</b> — melting and solidifying are opposites, so changes of state can be reversed.</li></ol>`);
+MC(C,'Which change is <b>NOT</b> a change of state?',['Wood burning to ash','Ice melting','Water freezing','Butter melting'],`<p><b>Burning wood</b> makes new substances (ash and gases) — it is a chemical reaction, not a change of state. The others only change form.</p>`);
+
+MC(C,'Which of these needs the <b>highest</b> temperature to melt?',['A gold bar','An ice cube','A piece of chocolate','A cube of butter'],`<p>Ice, chocolate and butter melt in a warm room or a sunny place. <b>Gold</b> is a metal and must be heated to a <b>very high temperature</b> before it melts.</p>`);
+
+/* ===== 3.4 CHEMICAL REACTIONS ===== */
+const D='sf4';
+MC(D,'What is a <b>chemical reaction</b>?',['When substances react together and form a new substance','When a solid melts into a liquid','When a liquid freezes','When you cut paper into pieces'],`<p>In a <b>chemical reaction</b>, substances <b>react</b> and form a <b>new substance or material</b>. A change of state does not make a new substance.</p>`);
+MC(D,'Which of these is a chemical reaction?',['Burning wood','Melting butter','Freezing juice','Pouring sand'],`<p><b>Burning wood</b> forms new substances — grey <b>ash</b> and gases. The others are physical changes.</p>`);
+MU(D,'Which are <b>chemical reactions</b>?',['Burning wood','A bicycle chain rusting','Making concrete'],['Melting chocolate','Water freezing into ice','Mixing nuts into chocolate'],`<p>Burning, rusting and making concrete all form <b>new substances</b>. Melting and freezing are changes of state. Nuts in chocolate is just a mixture — no new substance.</p>`);
+MC(D,'When wood burns, it reacts with the air. What new substances form?',['Ash and gases','Water and ice','More wood','Sand and salt'],`<p>Burning wood forms a grey substance called <b>ash</b> and two different <b>gases</b>. These are new substances.</p>`);
+MC(D,'What is <b>rust</b>?',['A reddish-brown substance that forms when some metals react with other substances','A type of paint','A gas from burning','A kind of melted metal'],`<p><b>Rust</b> is a new, reddish-brown substance. It forms when metals like iron react with <b>water and air</b>. Rusting is a chemical reaction.</p>`);
+MU(D,'Which <b>three</b> things are needed for rust to form?',['Iron (metal)','Water','Air'],['Sunlight','Sand','Salt only'],`<p>Rust needs <b>iron (metal)</b>, <b>water</b> and <b>air</b>. Take away water or air and rusting stops.</p>`);
+const jars=`<p style="margin:0 0 8px">Three jars each have a piece of wire wool:</p><ul class="clues"><li><b>Jar 1</b>: some water, lid off (water and air)</li><li><b>Jar 2</b>: wire wool covered with water, lid on (water, very little air)</li><li><b>Jar 3</b>: no water, lid off (air only)</li></ul>`;
+MC(D,'Which jar will have the <b>most</b> rust after two days?',['Jar 1','Jar 2','Jar 3','All the same'],`<p><b>Jar 1</b> has both <b>water and air</b> touching the wire wool, so it rusts the most.</p>`,{fig:jars});
+MC(D,'Why does the wire wool in <b>Jar 2</b> rust very little?',['The lid stops fresh air getting in','It has no water','It is too warm','Wire wool cannot rust'],`<p>Jar 2 has water but the <b>lid keeps air out</b>. Rusting needs both water and air.</p>`,{fig:jars});
+MC(D,'Why does the wire wool in <b>Jar 3</b> rust very little?',['There is no water','There is no air','The lid is on','It is too dark'],`<p>Jar 3 has air but <b>no water</b>, so it hardly rusts.</p>`,{fig:jars});
+MC(D,'Why did the pupils wait two days before observing the jars?',['Rusting takes time, so we observe over time','Rust forms in a few seconds','To let the water evaporate','Because the jars were hot'],`<p>Rusting is <b>slow</b>. We get results by <b>observing over time</b>. If they waited another two days, there would be even more rust.</p>`);
+MC(D,'Which type of scientific enquiry is the rusting investigation?',['Observing over time','Measuring how fast something falls','Sorting into groups','Counting particles'],`<p>The pupils set up the jars and <b>observed over time</b> (after two days, then later).</p>`);
+MC(D,'Builders mix cement powder, sand, water and limestone to make concrete. Can the concrete be turned back into these substances?',['No — it is a chemical reaction that cannot be reversed','Yes — by heating it','Yes — by adding water','Yes — by freezing it'],`<p>Concrete is a <b>new material</b> made by a chemical reaction. It is <b>not possible</b> to turn it back. This is true for most chemical reactions.</p>`);
+MC(D,'Nuts are mixed into melted chocolate. Does the chocolate change into a new substance?',['No — it is a mixture; you could pick the nuts out','Yes — the nuts react with the chocolate','Yes — it becomes concrete','No — because the nuts melt'],`<p>No new substance forms. It is a <b>mixture</b>. You can take the nuts out (for example by melting the chocolate again and picking them out).</p>`);
+MC(D,'Heating chocolate until it melts is…',['a physical process (change of state)','a chemical reaction','rusting','burning'],`<p>Melting is a <b>change of state</b> — a <b>physical process</b>. The chocolate can solidify again when it cools.</p>`);
+MU(D,'Which are good ways to <b>prevent rusting</b>?',['Painting the metal','Covering it with oil or grease','Keeping it dry'],['Leaving it out in the rain','Putting it in salty water'],`<p>Paint, oil and keeping metal <b>dry</b> stop water and air from reaching the metal. Rain and salty water make rusting faster.</p>`);
+MC(D,'Why is rust a problem?',['It makes metal weak and damages cars, bridges and buildings','It makes metal stronger','It makes metal shiny','It turns metal into gold'],`<p>Rust <b>damages</b> things made of metal and makes them <b>weak</b> — cars, buildings, bridges.</p>`);
+TF(D,'Choose True or False.',[['(a) In a chemical reaction, a new substance forms.','True'],['(b) Melting is a chemical reaction.','False'],['(c) Burning is a chemical reaction.','True'],['(d) Rusting happens in a few seconds.','False']],`<ol type="a"><li><b>True</b>.</li><li><b>False</b> — melting is a change of state (physical).</li><li><b>True</b> — ash and gases form.</li><li><b>False</b> — rusting is slow; it takes days.</li></ol>`);
+SEL(D,'Sofia put a metal nail in a saucer of water. After three days, the nail was covered in a reddish-brown substance.',[['(a) The reddish-brown substance is',['rust','ash','paint','chocolate'],'rust','.'],['(b) The process that forms it is called a',['chemical reaction','change of state','physical process'],'chemical reaction','.']],`<p>The nail reacted with <b>water and air</b> and formed <b>rust</b>. Making a new substance is a <b>chemical reaction</b>.</p>`);
+MC(D,'Which is a <b>physical process</b>, not a chemical reaction?',['Water freezing into ice','A nail rusting','Paper burning','Making concrete'],`<p><b>Freezing</b> is a change of state — the substance stays water. The other three make new substances.</p>`);
+MC(D,'Concrete is made by mixing cement powder with which substances?',['Sand, water and limestone','Sugar, salt and flour','Oil, paint and air','Ice, chocolate and butter'],`<p>Builders mix cement powder with <b>sand, water and limestone</b>. They react and form concrete.</p>`);
+
+/* ---------- grid logic ---------- */
+Q.filter(q=>q.type==='grid').forEach(q=>{const t=gridTarget(q.grid),n=t.size-new Set(q.grid.given.map(k)).size;
+ const how={v:'the same row, the same number of squares from the line, on the other side',h:'the same column, the same number of squares above or below the line',d:'the square you get by swapping its row and column number, across the slanted line',a:'the square directly across the slanted line, the same distance away'}[q.grid.line.t];
+ q.ex=`<p>Every shaded square needs a <b>partner</b> on the other side of the line: ${how}.</p><p>Squares on the line itself are their own partner.</p><p>Go through the shaded squares one at a time and shade each partner. You needed to shade <b>${n}</b> squares.</p><p>Green boxes show the squares that should be shaded. Red ✗ shows squares that should not be shaded.</p>`;});
+
+/* ---------- helpers ---------- */
+const norm=s=>String(s??'').toLowerCase().replace(/[\s,$]/g,'');
+const blanksOf=q=>q.type==='table'?q.table.rows.flat().filter(c=>typeof c==='object'):q.blanks;
+const st=id=>(S.ans[id]||{}).st;
+function grade(q,r){
+ if(q.type==='mc')return{ok:r===q.ans};
+ if(q.type==='multi'){const a=new Set(r||[]);return{ok:a.size===q.ans.length&&q.ans.every(x=>a.has(x))}}
+ if(q.type==='grid'){const t=gridTarget(q.grid),u=new Set((r||[]).concat(q.grid.given.map(k)));return{ok:u.size===t.size&&[...t].every(x=>u.has(x))}}
+ const per=blanksOf(q).map((b,i)=>b.a.map(norm).includes(norm((r||[])[i])));return{ok:per.every(Boolean),per};}
+
+/* ---------- views ---------- */
+const app=document.getElementById('app'),homeB=document.getElementById('home');
+const go=v=>{S.view=v;save();render();scrollTo(0,0)};
+homeB.onclick=()=>go({v:'home'});
+if(/github\.io$/.test(location.hostname))document.getElementById('menu').hidden=false;
+const qsOf=sec=>Q.filter(q=>q.sec===sec);
+function render(){const v=S.view;homeB.hidden=v.v==='home';
+ if(v.v==='quiz')return quiz(v);if(v.v==='sum')return summary(v.sec);if(v.v==='rev')return review(v);home();}
+
+function counts(list){const c={ok:0,wrong:0,fixed:0,done:0};list.forEach(q=>{const s=st(q.id);if(s&&s!=='draft'){c.done++;c[s]++}});return c;}
+function home(){
+ const all=counts(Q),mist=Q.filter(q=>st(q.id)==='wrong');
+ app.innerHTML=`<div class="hero"><h2>Practise, check, fix.</h2><p>${Q.length} questions · Materials (Ch 3) · ${all.done} answered · ${all.ok+all.fixed} correct</p><p>ทำแบบฝึกหัด ดูเฉลยทีละข้อ แล้วกลับมาทบทวนข้อที่ผิด · บันทึกอัตโนมัติ</p></div>
+ <div class="secs">${SECS.map(s=>{const qs=qsOf(s.id),c=counts(qs),w=qs.filter(q=>st(q.id)==='wrong').length,n=qs.length;
+  return `<div class="sc"><div><h2>${s.name}</h2><div class="sub">${s.sub}</div></div>
+  <div class="bar"><i style="width:${c.ok/n*100}%;background:var(--good)"></i><i style="width:${c.fixed/n*100}%;background:#7fd3a6"></i><i style="width:${c.wrong/n*100}%;background:var(--bad)"></i></div>
+  <div class="stat">${c.done}/${n} done · ✓ ${c.ok} first try${c.fixed?` · ${c.fixed} fixed`:''}${c.wrong?` · ✗ ${c.wrong} to fix`:''}</div>
+  <div class="row"><button class="btn" data-s="${s.id}">${c.done===0?'Start':c.done===n?'See results':'Continue'}</button>${w?`<button class="btn sec" data-r="${s.id}">Review mistakes (${w})</button>`:''}</div></div>`}).join('')}</div>
+ <div class="row" style="margin-top:18px">${mist.length?`<button class="btn sun" id="ra">Review all mistakes (${mist.length})</button>`:''}<button class="btn sec" id="rs">Reset progress…</button></div>
+ <p class="note">Progress is saved on this device and browser. Questions are new practice items written to match the topics in the book.</p>`;
+ app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const qs=qsOf(b.dataset.s),c=counts(qs);
+  if(c.done===qs.length)return go({v:'sum',sec:b.dataset.s});
+  const i=qs.findIndex(q=>!st(q.id)||st(q.id)==='draft');go({v:'quiz',sec:b.dataset.s,i:Math.max(0,i)})});
+ app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>go({v:'rev',ids:qsOf(b.dataset.r).filter(q=>st(q.id)==='wrong').map(q=>q.id),i:0}));
+ const ra=document.getElementById('ra');if(ra)ra.onclick=()=>go({v:'rev',ids:mist.map(q=>q.id),i:0});
+ document.getElementById('rs').onclick=resetDlg;}
+
+function resetDlg(){const m=document.createElement('div');m.className='modal';
+ m.innerHTML=`<div class="card"><h3 style="margin-top:0">Reset progress?</h3><p>This clears answers and scratchpad drawings. It cannot be undone.</p><div class="row" style="margin-bottom:12px">${SECS.map(s=>`<button class="btn sec" data-x="${s.id}">${s.name}</button>`).join('')}</div><div class="row"><button class="btn" style="background:var(--bad)" data-x="all">Reset everything</button><button class="btn sec" data-x="">Cancel</button></div></div>`;
+ document.body.appendChild(m);m.onclick=e=>{const x=e.target.dataset?.x;if(x===undefined&&e.target!==m)return;
+  if(x){Q.filter(q=>x==='all'||q.sec===x).forEach(q=>{delete S.ans[q.id];delete S.pad[q.id]});save();render()}m.remove()};}
+
+function summary(sec){const qs=qsOf(sec),c=counts(qs),s=SECS.find(x=>x.id===sec),w=qs.filter(q=>st(q.id)==='wrong');
+ app.innerHTML=`<div class="card"><div class="qn">${s.name} · results</div><p class="big">${c.ok+c.fixed}/${qs.length}</p><p>✓ ${c.ok} correct first time${c.fixed?` · ${c.fixed} fixed after review`:''} · ✗ ${w.length} still to fix</p>
+ <div class="mlist">${qs.map((q,i)=>{const t=st(q.id);return `<button class="mi" data-i="${i}">${t==='ok'?'✅':t==='fixed'?'🟢':t==='wrong'?'❌':'⬜'} <span style="flex:1">Q${i+1}. ${strip(q.q)}</span></button>`}).join('')}</div>
+ <div class="actions">${w.length?`<button class="btn sun" id="rv">Review my mistakes (${w.length})</button>`:'<span>All correct! 🎉</span>'}<button class="btn sec" id="bh">Back to topics</button></div></div>`;
+ app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>go({v:'quiz',sec,i:+b.dataset.i}));
+ const rv=document.getElementById('rv');if(rv)rv.onclick=()=>go({v:'rev',ids:w.map(q=>q.id),i:0});
+ document.getElementById('bh').onclick=()=>go({v:'home'});}
+const strip=h=>{const d=document.createElement('div');d.innerHTML=h;d.querySelectorAll('small').forEach(x=>x.remove());const t=d.textContent.trim();return t.length>70?t.slice(0,68)+'…':t};
+
+function quiz(v){const qs=qsOf(v.sec),i=Math.min(v.i,qs.length-1),q=qs[i],s=SECS.find(x=>x.id===v.sec);
+ app.innerHTML=`<div class="qtop"><b>${s.name}</b><b>Question ${i+1} of ${qs.length}</b></div>
+ <div class="dots">${qs.map((x,j)=>`<button class="${st(x.id)||''} ${j===i?'cur':''}" data-j="${j}" aria-label="Question ${j+1}">${j+1}</button>`).join('')}</div>
+ <div id="qc"></div>
+ <div class="actions"><button class="btn sec" id="pv" ${i===0?'disabled':''}>← Back</button><button class="btn" id="nx">${i===qs.length-1?'Finish → results':'Next →'}</button></div>`;
+ app.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>go({v:'quiz',sec:v.sec,i:+b.dataset.j}));
+ document.getElementById('pv').onclick=()=>go({v:'quiz',sec:v.sec,i:i-1});
+ document.getElementById('nx').onclick=()=>go(i===qs.length-1?{v:'sum',sec:v.sec}:{v:'quiz',sec:v.sec,i:i+1});
+ qCard(document.getElementById('qc'),q,i+1,()=>quiz(v));}
+
+function review(v){const ids=v.ids.filter(id=>Q.some(q=>q.id===id));if(!ids.length)return go({v:'home'});
+ const i=Math.min(v.i,ids.length-1),q=Q.find(x=>x.id===ids[i]),s=SECS.find(x=>x.id===q.sec),n=qsOf(q.sec).indexOf(q)+1;
+ app.innerHTML=`<div class="qtop"><b>Reviewing mistakes · ${s.name} Q${n}</b><b>${i+1} of ${ids.length}</b></div><div id="qc"></div>
+ <div class="actions"><button class="btn sec" id="pv" ${i===0?'disabled':''}>← Back</button><button class="btn" id="nx">${i===ids.length-1?'Done':'Next mistake →'}</button></div>`;
+ document.getElementById('pv').onclick=()=>go({...v,i:i-1});
+ document.getElementById('nx').onclick=()=>go(i===ids.length-1?{v:'home'}:{...v,i:i+1});
+ qCard(document.getElementById('qc'),q,n,()=>review(v),true);}
+
+/* ---------- question card ---------- */
+function qCard(el,q,num,rerender,inReview){
+ const a=S.ans[q.id]||(S.ans[q.id]={st:'draft',resp:null});const done=a.st!=='draft';
+ const g=done?grade(q,a.resp):null;
+ let body='';
+ if(q.grid&&q.type==='mc')body+=`<div class="gwrap">${gridHTML(q.grid,[],true)}</div>`;
+ if(q.type==='mc'||q.type==='multi'){const figs=q.opts.some(o=>o.svg||o.big);
+  body+=`<div class="opts ${figs?'figs':''}">${q.opts.map(o=>{const sel=q.type==='mc'?a.resp===o.id:(a.resp||[]).includes(o.id);let c=sel?'sel':'';
+   if(done){const right=q.type==='mc'?q.ans===o.id:q.ans.includes(o.id);c=sel&&right?'good':sel&&!right?'bad':right?'miss':''}
+   return `<button class="opt ${c} ${o.big?'big':''}" data-o="${o.id}" ${done?'disabled':''}>${o.svg||''}<span>${o.t}</span></button>`}).join('')}</div>`;
+  if(done&&!g.ok)body+=`<p class="fix">Dashed green = correct answer${q.type==='multi'?'s you missed':''}.</p>`;}
+ if(q.type==='fill'){body+=`<div class="blanks ${q.figs?'figs':''}">${q.blanks.map((b,j)=>{const r=(a.resp||[])[j]??'',cls=done?(g.per[j]?'g':'b'):'';
+   const ctl=b.ch?`<select class="in ${cls}" data-b="${j}" ${done?'disabled':''}><option value="">choose…</option>${b.ch.map(c=>`<option ${c===r?'selected':''}>${c}</option>`).join('')}</select>`
+    :`<input class="in ${cls}" data-b="${j}" value="${String(r).replace(/"/g,'&quot;')}" ${/^\d+$/.test(b.a[0])?'inputmode="numeric"':''} autocomplete="off" ${done?'disabled':''}>`;
+   return `<div class="bk">${b.fig||''}<div class="bl">${b.pre?`<span>${b.pre}</span>`:''}${ctl}${b.post?`<span>${b.post}</span>`:''}${done&&!g.per[j]?`<span class="fix">→ ${b.a[0]}</span>`:''}</div></div>`}).join('')}</div>`;}
+ if(q.type==='table'){let j=0;body+=`<div class="scroll"><table class="tb"><tr>${q.table.head.map(h=>`<th>${h}</th>`).join('')}</tr>${q.table.rows.map(row=>'<tr>'+row.map(c=>{if(typeof c!=='object')return `<td>${c}</td>`;
+   const r=(a.resp||[])[j]??'',cls=done?(g.per[j]?'g':'b'):'';const h=`<td><input class="in ${cls}" data-b="${j}" inputmode="numeric" autocomplete="off" value="${String(r).replace(/"/g,'&quot;')}" ${done?'disabled':''}>${done&&!g.per[j]?`<span class="fix">${c.a[0]}</span>`:''}</td>`;j++;return h}).join('')+'</tr>').join('')}</table></div>`;}
+ if(q.type==='grid'){body+=`<div class="gwrap" id="gw">${gridHTML(q.grid,a.resp||[],false,done)}</div><div class="legend"><i style="background:var(--ink)"></i>given<i style="background:var(--blue2)"></i>you shaded${done?'<i style="box-shadow:inset 0 0 0 3px var(--good)"></i>should be shaded':''}</div>`;}
+ el.innerHTML=`<div class="card"><div class="qn">Q${num}</div><div class="qt">${q.q}</div>${q.clues?`<ul class="clues">${q.clues.map(c=>`<li>${c}</li>`).join('')}</ul>`:''}${q.fig?`<div class="figbox">${q.fig}</div>`:''}${body}
+ ${done?`<div class="fb ${g.ok?'ok':'no'}"><h3>${g.ok?(a.st==='fixed'?'Correct now! 🌟':'Correct! 🎉'):'Not quite. Here is how to do it:'}</h3><div class="ex">${q.ex}</div></div>`:''}
+ <div class="row" style="margin-top:14px">${done?(a.st==='wrong'?`<button class="btn sun" id="again">↻ Try this question again</button>`:''):`<button class="btn sun" id="chk">Check answer ✓</button>`}</div>
+ ${q.calc?padHTML(q.id):''}</div>`;
+ const setR=r=>{a.resp=r;save()};
+ if(!done){
+  el.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const id=b.dataset.o;if(q.type==='mc')setR(id);else{const s=new Set(a.resp||[]);s.has(id)?s.delete(id):s.add(id);setR([...s])}rerender()});
+  el.querySelectorAll('[data-b]').forEach(inp=>{const f=()=>{const r=(a.resp||[]).slice();r[+inp.dataset.b]=inp.value;setR(r)};inp.oninput=f;inp.onchange=f;
+   inp.onkeydown=e=>{if(e.key==='Enter'){const all=[...el.querySelectorAll('[data-b]')],n=all[all.indexOf(inp)+1];n?n.focus():inp.blur()}}});
+  if(q.type==='grid')el.querySelectorAll('.c[data-k]').forEach(c=>c.onclick=()=>{const s=new Set(a.resp||[]),kk=c.dataset.k;s.has(kk)?s.delete(kk):s.add(kk);setR([...s]);c.classList.toggle('u')});
+  el.querySelector('#chk').onclick=()=>{const r=a.resp;
+   const empty=q.type==='grid'?false:q.type==='mc'?!r:q.type==='multi'?!(r&&r.length):!(r&&blanksOf(q).every((_,j)=>String(r[j]??'').trim()));
+   if(empty&&!el.querySelector('.warn')){const p=document.createElement('p');p.className='warn fix';p.style.color='var(--bad)';p.textContent='Some answers are empty. Tap “Check answer” again to check anyway.';el.querySelector('#chk').after(p);return}
+   const ok=grade(q,r).ok;a.st=ok?(a.retry?'fixed':'ok'):'wrong';save();rerender();
+   setTimeout(()=>{const f=el.querySelector('.fb');if(f)f.scrollIntoView({behavior:'smooth',block:'nearest'})},50)};
+ }else{const ag=el.querySelector('#again');if(ag)ag.onclick=()=>{S.ans[q.id]={st:'draft',resp:null,retry:true};save();
+  if(inReview)go({v:'quiz',sec:q.sec,i:qsOf(q.sec).indexOf(q)});else rerender()}}
+ if(q.calc)padInit(el.querySelector('.pad'),q.id);}
+
+function gridHTML(G,resp,ro,done){const given=new Set(G.given.map(k)),u=new Set(resp),t=done?gridTarget(G):null,mx=Math.max(G.cols,G.rows),cs=Math.min(46,Math.floor(560/mx));
+ let cells='';for(let r=0;r<G.rows;r++)for(let c=0;c<G.cols;c++){const kk=r+','+c;let cl='c';
+  if(given.has(kk))cl+=' g0';else if(done){if(u.has(kk)&&t.has(kk))cl+=' u';else if(u.has(kk))cl+=' extra';else if(t.has(kk))cl+=' miss'}else if(u.has(kk))cl+=' u';
+  if(G.labels&&G.labels[kk]&&!given.has(kk))cl+=' lab';cells+=`<button class="${cl}" ${!given.has(kk)&&!ro&&!done?`data-k="${kk}"`:'tabindex="-1"'} aria-label="row ${r+1} column ${c+1}">${G.labels&&G.labels[kk]||''}</button>`;}
+ const l=G.line,R=G.rows,C=G.cols;let ln='';const e=.6;
+ if(l.t==='v')ln=`<line x1="${l.at}" y1="${-e}" x2="${l.at}" y2="${R+e}"/>`;else if(l.t==='h')ln=`<line x1="${-e}" y1="${l.at}" x2="${C+e}" y2="${l.at}"/>`;
+ else if(l.t==='d')ln=`<line x1="${-e}" y1="${-e}" x2="${C+e}" y2="${R+e}"/>`;else ln=`<line x1="${-e}" y1="${R+e}" x2="${C+e}" y2="${-e}"/>`;
+ return `<div class="grid" style="grid-template-columns:repeat(${C},1fr);width:min(100%,${C*cs}px)">${cells}<svg class="ln" viewBox="0 0 ${C} ${R}" preserveAspectRatio="none">${ln.replace('/>',' stroke="#e0452b" stroke-width="3" stroke-dasharray="7 5" vector-effect="non-scaling-stroke"/>')}</svg></div>`;}
+
+/* ---------- scratchpad ---------- */
+const PW=1000,PH=1400;
+function padHTML(id){const t=S.tool;return `<div class="pad"><div class="ptools"><b>✏️ Scratchpad · ทดเลข</b>
+ ${['#15171c','#1f5fd1','#d02b1f'].map(c=>`<button data-c="${c}" class="${!t.er&&t.c===c?'on':''}" aria-label="pen colour"><span class="sw" style="background:${c}"></span></button>`).join('')}
+ <button data-t="er" class="${t.er?'on':''}">Eraser</button><button data-t="un">Undo</button><button data-t="cl">Clear</button><button data-t="sz">Bigger</button><button data-t="po" class="${t.po?'on':''}" title="Ignore finger touches">Pencil only</button></div>
+ <div class="pbox"><canvas width="${PW*2}" height="${PH*2}"></canvas></div></div>`;}
+function padInit(el,id){const cv=el.querySelector('canvas'),bx=el.querySelector('.pbox'),ctx=cv.getContext('2d');ctx.scale(2,2);
+ let strokes=S.pad[id]||[],cur=null,big=false;
+ const size=()=>{const w=bx.clientWidth;bx.style.height=(w*(big?1.4:0.7))+'px';cv.style.height=(w*1.4)+'px'};size();
+ const ro=new ResizeObserver(size);ro.observe(bx);
+ const drawS=s=>{ctx.globalCompositeOperation=s.e?'destination-out':'source-over';ctx.strokeStyle=s.c;ctx.lineWidth=s.w;ctx.lineCap=ctx.lineJoin='round';ctx.beginPath();const p=s.p;ctx.moveTo(p[0],p[1]);if(p.length===2)ctx.lineTo(p[0]+.1,p[1]);for(let i=2;i<p.length;i+=2)ctx.lineTo(p[i],p[i+1]);ctx.stroke()};
+ const redraw=()=>{ctx.clearRect(0,0,PW,PH);strokes.forEach(drawS);ctx.globalCompositeOperation='source-over'};redraw();
+ const persist=()=>{if(strokes.length)S.pad[id]=strokes;else delete S.pad[id];save()};
+ const pos=e=>{const r=cv.getBoundingClientRect();return[Math.round((e.clientX-r.left)/r.width*PW),Math.round((e.clientY-r.top)/r.height*PH)]};
+ const setTA=()=>{cv.style.touchAction=S.tool.po?'pan-y':'none'};setTA();
+ cv.onpointerdown=e=>{if(S.tool.po&&e.pointerType==='touch')return;if(e.button>0)return;e.preventDefault();cv.setPointerCapture(e.pointerId);
+  cur={c:S.tool.c,w:S.tool.er?30:(e.pointerType==='pen'?3.5:4),e:S.tool.er?1:0,p:pos(e)};drawS(cur)};
+ cv.onpointermove=e=>{if(!cur)return;const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+  evs.forEach(ev=>{const[x,y]=pos(ev),p=cur.p;ctx.globalCompositeOperation=cur.e?'destination-out':'source-over';ctx.strokeStyle=cur.c;ctx.lineWidth=cur.w;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(p[p.length-2],p[p.length-1]);ctx.lineTo(x,y);ctx.stroke();p.push(x,y)});ctx.globalCompositeOperation='source-over'};
+ const end=()=>{if(!cur)return;strokes.push(cur);cur=null;persist()};cv.onpointerup=end;cv.onpointercancel=end;cv.onpointerleave=end;
+ el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{S.tool.c=b.dataset.c;S.tool.er=false;save();el.querySelectorAll('[data-c],[data-t=er]').forEach(x=>x.classList.toggle('on',x===b))});
+ el.querySelector('[data-t=er]').onclick=e=>{S.tool.er=true;save();el.querySelectorAll('[data-c]').forEach(x=>x.classList.remove('on'));e.currentTarget.classList.add('on')};
+ el.querySelector('[data-t=un]').onclick=()=>{strokes.pop();redraw();persist()};
+ el.querySelector('[data-t=cl]').onclick=()=>{strokes=[];redraw();persist()};
+ el.querySelector('[data-t=sz]').onclick=e=>{big=!big;e.currentTarget.textContent=big?'Smaller':'Bigger';size()};
+ el.querySelector('[data-t=po]').onclick=e=>{S.tool.po=!S.tool.po;save();e.currentTarget.classList.toggle('on',S.tool.po);setTA()};}
+
+window.__Q=Q;window.__grade=grade;window.__target=gridTarget;
+render();
+}
+</script>
+</body>
+</html>

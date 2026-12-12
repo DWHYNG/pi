@@ -32,7 +32,7 @@ main{max-width:900px;margin:auto;padding:16px}
 .btn:disabled{opacity:.45;cursor:default}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 </style>
-<header><div class="in"><h1 id="ttl">Math Fun · P4<small>Part 1 · Decimals · แบบฝึกหัดทศนิยม</small></h1><button class="hbtn" id="home" hidden>⌂ Home</button></div></header>
+<header><div class="in"><h1 id="ttl">Math Fun · P4<small>Part 1 · Decimals · แบบฝึกหัดทศนิยม</small></h1><a class="hbtn" id="menu" href="./" hidden style="text-decoration:none;align-items:center">☰ All subjects</a><button class="hbtn" id="home" hidden>⌂ Home</button></div></header>
 <style>
 .secs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
 .sc{border:1.5px solid var(--line);border-radius:20px;padding:16px;background:var(--card);display:grid;gap:10px}
@@ -500,6 +500,7 @@ function grade(q,r){
 const app=document.getElementById('app'),homeB=document.getElementById('home');
 const go=v=>{S.view=v;save();render();scrollTo(0,0)};
 homeB.onclick=()=>go({v:'home'});
+if(/github\.io$/.test(location.hostname))document.getElementById('menu').hidden=false;
 const qsOf=sec=>Q.filter(q=>q.sec===sec);
 function render(){const v=S.view;homeB.hidden=v.v==='home';
  if(v.v==='quiz')return quiz(v);if(v.v==='sum')return summary(v.sec);if(v.v==='rev')return review(v);home();}

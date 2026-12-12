@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P4 Practice</title>
+<meta name="apple-mobile-web-app-title" content="P4 Practice">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#12141a);--ink:light-dark(#15171c,#eef0f5);--soft:light-dark(#5b6170,#a7adbb);--line:light-dark(#d9dce4,#323745);--card:light-dark(#fff,#1b1e26);--blue:#1d3fbf;--sun:#ffc83d;--good:light-dark(#11804a,#4fd18b)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif}
+header{background:var(--blue);color:#fff;padding:28px 18px 34px}
+header div{max-width:900px;margin:auto}
+h1{margin:0;font-size:40px;line-height:1.05;font-weight:900}
+header p{margin:6px 0 0;opacity:.9}
+main{max-width:900px;margin:-18px auto 0;padding:0 16px 32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+a.c,div.c{display:grid;gap:8px;border:1.5px solid var(--line);border-radius:20px;padding:18px;background:var(--card);color:inherit;text-decoration:none;min-height:150px}
+a.c:hover,a.c:focus-visible{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px var(--sun)}
+.c h2{margin:0;font-size:24px;line-height:1.1}
+.c .s{color:var(--soft);font-size:15px;font-weight:600}
+.bar{height:10px;border-radius:8px;background:light-dark(#eef1f7,#262a34);overflow:hidden;margin-top:auto}
+.bar i{display:block;height:100%;background:var(--good)}
+.st{font-size:14px;color:var(--soft)}
+.go{justify-self:start;background:var(--blue);color:#fff;border-radius:12px;padding:8px 16px;font-weight:800}
+div.c{opacity:.55}
+.note{color:var(--soft);font-size:14px;margin-top:20px}
+</style>
+</head>
+<body>
+<header><div><h1>P4 Practice</h1><p>เลือกวิชาที่จะทำแบบฝึกหัด · Choose a subject</p></div></header>
+<main><div class="grid" id="g"></div><p class="note">ความคืบหน้าบันทึกไว้ในเครื่องนี้ · Progress is saved on this device.</p></main>
+<script>
+{
+const apps=[
+ {t:'Math Sup',s:'Symmetry · Tables & line graphs',href:'math-sup.html',key:'p4-mathsup-v1',n:80},
+ {t:'Math Fun · Part 1',s:'Decimals · Four operations of decimals',href:'math-fun-1.html',key:'p4-mathfun1-v1',n:100},
+ {t:'Science Fun',s:'Materials · particles, melting, chemical reactions',href:'sci-fun.html',key:'p4-scifun-v1',n:80},
+ {t:'Science Sup',s:'Light · solar system, day and night, shadows',href:'sci-sup.html',key:'p4-scisup-v1',n:60},
+];
+const done=k=>{try{const d=JSON.parse(localStorage.getItem(k)||'{}').ans||{};const v=Object.values(d).filter(a=>a.st&&a.st!=='draft');return{d:v.length,ok:v.filter(a=>a.st==='ok'||a.st==='fixed').length}}catch(e){return{d:0,ok:0}}};
+document.getElementById('g').innerHTML=apps.map(a=>{if(!a.href)return `<div class="c"><h2>${a.t}</h2><span class="s">${a.s}</span></div>`;
+ const p=done(a.key);return `<a class="c" href="${a.href}"><h2>${a.t}</h2><span class="s">${a.s}</span><div class="bar"><i style="width:${p.d/a.n*100}%"></i></div><span class="st">${p.d}/${a.n} done · ${p.ok} correct</span><span class="go">${p.d?'Continue':'Start'} →</span></a>`}).join('');
+}
+</script>
+</body>
+</html>

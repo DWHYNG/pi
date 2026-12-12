@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Science Sup P4 light</title>
+<meta name="claude:search" content="An interactive Primary 4 science quiz app on light and space: the solar system, day and night, and shadow lengths during the day. Pupils choose answers, order the planets and pick true or false, then read a short explanation. Progress is saved and wrong answers can be reviewed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12141a);--ink:light-dark(#15171c,#eef0f5);--soft:light-dark(#5b6170,#a7adbb);--line:light-dark(#d9dce4,#323745);--card:light-dark(#ffffff,#1b1e26);--tint:light-dark(#f3f5fb,#1f232c);--blue:#1d3fbf;--blue2:light-dark(#2f5fe0,#7d9dff);--sun:#ffc83d;--good:light-dark(#11804a,#4fd18b);--goodbg:light-dark(#e4f6ec,#15301f);--bad:light-dark(#c62d1f,#ff7a6b);--badbg:light-dark(#fdeceb,#3a1a17);--dash:#e0452b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--blue);color:#fff;padding:14px 16px}
+header .in{max-width:900px;margin:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:24px;line-height:1.1;margin:0;font-weight:900;flex:1}
+header h1 small{display:block;font-size:14px;font-weight:600;opacity:.85}
+.hbtn{background:rgba(255,255,255,.15);border:0;border-radius:12px;padding:10px 14px;min-height:44px;color:#fff;font-weight:800}
+main{max-width:900px;margin:auto;padding:16px}
+.btn{border:0;border-radius:14px;padding:12px 18px;min-height:48px;font-weight:800;background:var(--blue2);color:#fff}
+.btn.sec{background:var(--tint);color:var(--ink);border:1.5px solid var(--line)}
+.btn.sun{background:var(--sun);color:#1a1500}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+</style>
+<header><div class="in"><h1 id="ttl">Science Sup · P4<small>Light (Ch 5) · วิทยาศาสตร์</small></h1><a class="hbtn" id="menu" href="./" hidden style="text-decoration:none;align-items:center">☰ All subjects</a><button class="hbtn" id="home" hidden>⌂ Home</button></div></header>
+<style>
+.secs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.sc{border:1.5px solid var(--line);border-radius:20px;padding:16px;background:var(--card);display:grid;gap:10px}
+.sc h2{margin:0;font-size:22px;line-height:1.15}
+.sc .sub{color:var(--soft);font-size:14px;font-weight:700}
+.bar{height:12px;border-radius:9px;background:var(--tint);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.stat{font-size:14px;color:var(--soft)}
+.hero{display:grid;gap:8px;margin:4px 0 18px}
+.hero h2{font-size:32px;line-height:1.05;margin:0;font-weight:900}
+.hero p{margin:0;color:var(--soft)}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.qtop b{font-size:15px;color:var(--soft)}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.dots button{width:36px;height:36px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-size:14px;font-weight:800}
+.dots .ok{background:var(--good);border-color:var(--good);color:#fff}
+.dots .wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.dots .fixed{background:var(--goodbg);border-color:var(--good);color:var(--good)}
+.dots .draft{border-color:var(--blue2)}
+.dots .cur{outline:3px solid var(--sun);outline-offset:1px}
+.card{border:1.5px solid var(--line);border-radius:20px;padding:18px;background:var(--card)}
+.qn{font-weight:900;color:var(--blue2);font-size:15px}
+.qt{font-size:20px;font-weight:700;line-height:1.4;margin:4px 0 14px}
+.qt small{display:block;font-size:16px;font-weight:600;color:var(--soft);margin-top:6px}
+.figbox{display:flex;justify-content:center;margin:6px 0 16px}
+.figbox svg{width:100%;max-width:460px;height:auto}
+svg text{fill:var(--ink);font-family:Nunito,system-ui,sans-serif}
+.fig{color:var(--ink)}
+.clues{margin:0 0 14px;padding-left:22px}
+.clues li{margin:4px 0}
+</style>
+<style>
+.opts{display:grid;gap:10px}
+.opts.figs{grid-template-columns:repeat(auto-fill,minmax(min(46%,150px),1fr))}
+.opt{display:flex;align-items:center;gap:10px;text-align:left;border:2px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--card);min-height:52px;font-weight:700;position:relative}
+.figs .opt{flex-direction:column;justify-content:center;text-align:center;padding:10px}
+.opt svg{width:100%;max-width:150px;height:auto}
+.opt.big{font-size:40px;font-weight:900;justify-content:center}
+.opt.sel{border-color:var(--blue2);background:light-dark(#e9efff,#1c2647)}
+.opt.sel::after{content:"✓";position:absolute;top:6px;right:9px;color:var(--blue2);font-weight:900;font-size:18px}
+.opt.good{border-color:var(--good);background:var(--goodbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt.good::after{content:"✓";color:var(--good);position:absolute;top:6px;right:9px;font-weight:900;font-size:18px}
+.opt.bad::after{content:"✗";color:var(--bad);position:absolute;top:6px;right:9px;font-weight:900;font-size:18px}
+.opt.miss{border-color:var(--good);border-style:dashed}
+.blanks{display:grid;gap:12px}
+.blanks.figs{grid-template-columns:repeat(auto-fill,minmax(min(46%,170px),1fr))}
+.bk{border-radius:14px}
+.figs .bk{border:1.5px solid var(--line);padding:10px;text-align:center}
+.bk svg{width:100%;max-width:150px;height:auto}
+.bl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:18px;font-weight:600}
+.figs .bl{justify-content:center}
+input.in,select.in{font-size:18px;font-weight:800;min-height:46px;border:2px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--bg);width:7.5em;text-align:center}
+select.in{width:auto;min-width:6em;text-align:left}
+.in.g{border-color:var(--good);background:var(--goodbg)}
+.in.b{border-color:var(--bad);background:var(--badbg)}
+.fix{font-size:15px;font-weight:800;color:var(--good)}
+table.tb{border-collapse:collapse;width:100%;font-size:16px;min-width:500px}
+.tb th,.tb td{border:1.5px solid var(--line);padding:6px;text-align:center}
+.tb th{background:var(--tint);font-weight:800}
+.tb td:first-child{text-align:left;font-weight:700;background:var(--tint)}
+.tb input.in{width:100%;max-width:5.5em;padding:4px;min-height:40px}
+.tb .fix{display:block;font-size:13px}
+.scroll{overflow-x:auto}
+</style>
+<style>
+.gwrap{display:flex;justify-content:center;margin:4px 0 8px}
+.grid{position:relative;display:grid;border:2px solid var(--ink);touch-action:manipulation;user-select:none}
+.grid .c{border:1px solid light-dark(#b9bfcc,#4a5060);background:var(--bg);aspect-ratio:1;position:relative;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:15px;padding:0}
+.grid .c.g0{background:var(--ink);cursor:default}
+.grid .c.lab{background:#fff2c2;color:#15171c}
+.grid .c.u{background:var(--blue2)}
+.grid .c.miss{box-shadow:inset 0 0 0 4px var(--good);background:var(--goodbg)}
+.grid .c.extra{background:var(--bad)}
+.grid .c.extra::after{content:"✗";color:#fff}
+.grid .c.okc{background:var(--good)}
+.grid svg.ln{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.legend{font-size:14px;color:var(--soft);text-align:center}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin:0 4px 0 10px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;justify-content:space-between}
+.fb{margin-top:16px;border-radius:16px;padding:14px 16px;border:2px solid}
+.fb.ok{border-color:var(--good);background:var(--goodbg)}
+.fb.no{border-color:var(--bad);background:var(--badbg)}
+.fb h3{margin:0 0 6px;font-size:20px}
+.fb.ok h3{color:var(--good)}.fb.no h3{color:var(--bad)}
+.ex{line-height:1.6}
+.ex p{margin:6px 0}
+.ex ul,.ex ol{margin:6px 0;padding-left:22px}
+.ex b{color:var(--ink)}
+table.mul{font-family:ui-monospace,Menlo,monospace;font-size:22px;border-collapse:collapse;margin:8px 0}
+.mul td{width:1.3em;text-align:center;padding:0 2px}
+.mul .cr td{font-size:14px;color:var(--bad);font-weight:800;height:18px}
+.mul .rs td{border-top:2px solid var(--ink);font-weight:900;color:var(--blue2)}
+</style>
+<style>
+.pad{margin-top:18px;border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
+.ptools{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:8px;background:var(--tint);border-bottom:1.5px solid var(--line)}
+.ptools b{font-size:15px;margin-right:auto;padding-left:4px}
+.ptools button{min-width:44px;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:800;font-size:15px;padding:0 10px}
+.ptools button.on{border-color:var(--blue2);box-shadow:inset 0 0 0 2px var(--blue2)}
+.ptools .sw{width:22px;height:22px;border-radius:50%;display:inline-block;vertical-align:middle}
+.pbox{position:relative;overflow:hidden;background-color:#fff;background-image:linear-gradient(#dfe5f2 1px,transparent 1px),linear-gradient(90deg,#dfe5f2 1px,transparent 1px);background-size:28px 28px}
+.pbox canvas{position:absolute;left:0;top:0;width:100%;touch-action:none;display:block}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
+.modal .card{max-width:420px;width:100%}
+.mlist{display:grid;gap:8px}
+.mi{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--card);text-align:left;min-height:52px;width:100%}
+.mi .tag{font-size:12px;font-weight:800;border-radius:8px;padding:2px 8px;color:#fff;background:var(--bad);white-space:nowrap}
+.mi .tag.f{background:var(--good)}
+.big{font-size:44px;font-weight:900;line-height:1}
+.note{font-size:14px;color:var(--soft);margin-top:18px}
+</style>
+<main id="app"></main>
+<script>
+{
+/* ---------- storage ---------- */
+const KEY='p4-scisup-v1';
+let S={ans:{},pad:{},view:{v:'home'},tool:{c:'#15171c',er:false,po:false}};
+try{const t=localStorage.getItem(KEY);if(t)Object.assign(S,JSON.parse(t))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- drawing helpers ---------- */
+const sv=(inner,vb='0 0 120 100')=>`<svg class="fig" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+const P=(pts,f='none')=>`<polygon points="${pts}" fill="${f}" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>`;
+const L=(x1,y1,x2,y2,d)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" stroke-width="2.2" ${d?'stroke-dasharray="4 4"':''}/>`;
+const DL=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#e0452b" stroke-width="2.4" stroke-dasharray="5 4"/>`;
+const T=(x,y,t,s=12,a='middle')=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="800" text-anchor="${a}">${t}</text>`;
+const F={
+ trap:P('20,80 100,80 80,25 40,25'),
+ rtri:P('30,85 30,15 78,85'),
+ arrowUp:P('60,10 95,45 75,45 75,90 45,90 45,45 25,45'),
+ letF:P('35,10 90,10 90,25 52,25 52,42 80,42 80,57 52,57 52,90 35,90'),
+ para:P('12,80 42,20 108,20 78,80'),
+ heart:`<path d="M60 88 C22 62 10 38 28 22 C42 11 56 18 60 30 C64 18 78 11 92 22 C110 38 98 62 60 88Z" fill="none" stroke="currentColor" stroke-width="2.5"/>`,
+ square:P('25,15 95,15 95,85 25,85'),
+ rect:P('12,28 108,28 108,72 12,72'),
+ iso:P('60,10 95,88 25,88'),
+ equi:P('60,12 104,88 16,88'),
+ letE:P('30,10 90,10 90,26 48,26 48,42 80,42 80,58 48,58 48,74 90,74 90,90 30,90'),
+ arrowR:P('10,40 66,40 66,18 110,50 66,82 66,60 10,60'),
+};
+/* cuboid helper */
+function box(x,y,w,h,dx,dy){const A=[x,y],B=[x+w,y],C=[x+w,y+h],D=[x,y+h],a=[x+dx,y-dy],b=[x+w+dx,y-dy],c=[x+w+dx,y+h-dy],d=[x+dx,y+h-dy];
+ const l=(p,q,dd)=>L(p[0],p[1],q[0],q[1],dd);
+ return l(A,B)+l(B,C)+l(C,D)+l(D,A)+l(A,a)+l(B,b)+l(C,c)+l(a,b)+l(b,c)+l(D,d,1)+l(d,a,1)+l(d,c,1);}
+const SOL={
+ cube:sv(box(22,38,52,52,26,24)),
+ cuboid:sv(box(10,45,72,38,26,20)),
+ cyl:sv(`<ellipse cx="60" cy="20" rx="34" ry="10" fill="none" stroke="currentColor" stroke-width="2.2"/>`+L(26,20,26,80)+L(94,20,94,80)+`<path d="M26 80 A34 10 0 0 0 94 80" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M26 80 A34 10 0 0 1 94 80" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 4"/>`),
+ cone:sv(L(60,8,25,82)+L(60,8,95,82)+`<path d="M25 82 A35 10 0 0 0 95 82" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M25 82 A35 10 0 0 1 95 82" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 4"/>`),
+ pyr:sv(L(15,82,80,82)+L(80,82,106,62)+L(60,10,15,82)+L(60,10,80,82)+L(60,10,106,62)+L(60,10,41,62,1)+L(15,82,41,62,1)+L(41,62,106,62,1)),
+ prism:sv(P('14,88 56,88 35,52')+L(35,52,85,24)+L(56,88,106,60)+L(85,24,106,60)+L(14,88,64,60,1)+L(64,60,106,60,1)+L(64,60,85,24,1)),
+};
+function net(cells){const s=18,xs=cells.map(c=>c[0]),ys=cells.map(c=>c[1]),w=(Math.max(...xs)+1)*s,h=(Math.max(...ys)+1)*s;
+ return sv(cells.map(([x,y])=>`<rect x="${x*s+2}" y="${y*s+2}" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2"/>`).join(''),`0 0 ${w+4} ${h+4}`);}
+
+/* charts */
+function chart(c){
+ const W=c.w||400,H=c.h||260,Lx=c.yl?58:44,R=W-14,Tp=34,B=H-(c.xl?48:30);
+ const sy=v=>B-(v/c.max)*(B-Tp),n=c.x.length,bw=(R-Lx)/n,cx=i=>Lx+bw*(i+.5);
+ let s=`<text x="${(Lx+R)/2}" y="18" font-size="15" font-weight="900" text-anchor="middle">${c.t}</text>`;
+ const mi=c.minor||c.step;
+ for(let v=0;v<=c.max+1e-9;v+=mi){const y=sy(v),mj=Math.abs(v/c.step-Math.round(v/c.step))<1e-9;
+  s+=`<line x1="${Lx-(mj?6:3)}" x2="${Lx}" y1="${y}" y2="${y}" stroke="currentColor" stroke-width="1.5"/>`;
+  if(mj){s+=`<line x1="${Lx}" x2="${R}" y1="${y}" y2="${y}" stroke="currentColor" stroke-opacity=".13"/>`+T(Lx-9,y+4,v,12,'end')}}
+ if(c.guide!==false)c.y.forEach((v,i)=>{if(v>0)s+=`<line x1="${Lx}" x2="${cx(i)}" y1="${sy(v)}" y2="${sy(v)}" stroke="currentColor" stroke-opacity=".55" stroke-dasharray="3 3"/>`});
+ if(c.type==='bar')c.y.forEach((v,i)=>{s+=`<rect x="${cx(i)-bw*.28}" y="${sy(v)}" width="${bw*.56}" height="${B-sy(v)}" fill="#5b6fb8"/>`});
+ else{s+=`<polyline points="${c.y.map((v,i)=>cx(i)+','+sy(v)).join(' ')}" fill="none" stroke="currentColor" stroke-width="2.4"/>`;
+  c.y.forEach((v,i)=>{s+=`<circle cx="${cx(i)}" cy="${sy(v)}" r="4" fill="currentColor"/><line x1="${cx(i)}" x2="${cx(i)}" y1="${B}" y2="${B+5}" stroke="currentColor" stroke-width="1.5"/>`})}
+ c.x.forEach((t,i)=>{s+=T(cx(i),B+19,t,12)});
+ s+=`<line x1="${Lx}" y1="${Tp-6}" x2="${Lx}" y2="${B}" stroke="currentColor" stroke-width="2"/><line x1="${Lx}" y1="${B}" x2="${R}" y2="${B}" stroke="currentColor" stroke-width="2"/>`;
+ if(c.yl)s+=`<text transform="translate(14 ${(Tp+B)/2}) rotate(-90)" font-size="12" font-weight="800" text-anchor="middle">${c.yl}</text>`;
+ if(c.xl)s+=T((Lx+R)/2,H-8,c.xl,12);
+ return `<svg class="fig" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+}
+
+/* ---------- multiplication working ---------- */
+function mulTable(a,b){const ds=String(a).split('').map(Number),n=ds.length;let carry=0,carries=[],res=[],steps=[];
+ for(let i=n-1;i>=0;i--){const v=ds[i]*b+carry,pl=['ones','tens','hundreds','thousands','ten thousands'][n-1-i];
+  steps.push(`<li><b>${pl}:</b> ${ds[i]} × ${b}${carry?` + ${carry} (carried)`:''} = ${v}. Write <b>${v%10}</b>${Math.floor(v/10)?`, carry <b>${Math.floor(v/10)}</b>`:''}.</li>`);
+  carries[i]=carry;res.unshift(v%10);carry=Math.floor(v/10);}
+ if(carry){res.unshift(carry);steps.push(`<li>Nothing left to multiply, so write the carried <b>${carry}</b> in front.</li>`)}
+ const W=Math.max(res.length,n+1),pad=(arr,len)=>Array(len-arr.length).fill('').concat(arr);
+ const cr=pad(ds.map((_,i)=>i<n-1&&carries[i+1]?carries[i+1]:'').concat(['']).slice(1),W);
+ /* carry shown above the digit it is added to */
+ const crow=pad(ds.map((_,i)=>carries[i]||''),W);
+ const row=a=>'<tr>'+a.map(x=>`<td>${x}</td>`).join('')+'</tr>';
+ const t=`<table class="mul"><tr class="cr">${crow.map(x=>`<td>${x}</td>`).join('')}</tr>${row(pad(ds,W))}${row(pad(['×',b],W))}<tr class="rs">${pad(res,W).map(x=>`<td>${x}</td>`).join('')}</tr></table>`;
+ return {t,steps:`<ol>${steps.join('')}</ol>`,v:a*b};}
+function mulEx(a,b){const m=mulTable(a,b);return `<p>Line up the numbers and multiply each digit by <b>${b}</b>, starting from the ones. Small red numbers are the carries.</p>${m.t}${m.steps}<p>So ${a} × ${b} = <b>${m.v}</b>.</p><p>Check: ${a} is about ${Math.round(a/1000)*1000}, and ${Math.round(a/1000)*1000} × ${b} = ${Math.round(a/1000)*1000*b}, which is close to ${m.v}. ✓</p>`;}
+function tensEx(x,y){/* y is a multiple of 10 */const t=y/10,m=mulTable(x,t);
+ return `<p>${y} = ${t} × 10, so ${x} × ${y} = ${x} × ${t} × 10.</p><p><b>Step 1:</b> work out ${x} × ${t}.</p>${m.t}${m.steps}<p><b>Step 2:</b> multiply by 10 by adding a zero: ${m.v} × 10 = <b>${m.v*10}</b>.</p>`;}
+
+const mir=(l,R,C)=>([r,c])=>l.t==='v'?[r,2*l.at-1-c]:l.t==='h'?[2*l.at-1-r,c]:l.t==='d'?[c,r]:[R-1-c,C-1-r];
+const k=([r,c])=>r+','+c;
+function gridTarget(G){const m=mir(G.line,G.rows,G.cols),s=new Set(G.given.map(k));G.given.forEach(p=>s.add(k(m(p))));return s;}
+/* ---------- questions ---------- */
+const SECS=[{id:'ls4',name:'5.4 Solar system',sub:'Sun, planets, moons, asteroids, comets'},{id:'ls5',name:'5.5 Day and night',sub:'Earth spinning on its axis'},{id:'ls6',name:'5.6 Shadow lengths',sub:'Shadows during the day'},];
+const Q=[],cnt={};
+const add=(sec,o)=>{cnt[sec]=(cnt[sec]||0)+1;Q.push(Object.assign({sec,id:sec+cnt[sec]},o))};
+const YN=['Yes','No'];
+/* ---------- science helpers ---------- */
+const hashS=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+const shuf=(arr,seed)=>{let a=arr.slice(),t=seed>>>0;const rnd=()=>{t=t+0x6D2B79F5>>>0;let r=Math.imul(t^t>>>15,1|t);r^=r+Math.imul(r^r>>>7,61|r);return((r^r>>>14)>>>0)/4294967296};for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const nextId=sec=>sec+((cnt[sec]||0)+1);
+/* MC: first option is correct; options are shuffled per question */
+const MC=(sec,q,opts,ex,o={})=>{const id=nextId(sec);const os=opts.map((t,i)=>typeof t==='string'?{id:'o'+i,t}:{id:'o'+i,...t});add(sec,Object.assign({type:'mc',q,opts:o.keep?os:shuf(os,hashS(id)),ans:'o0',ex},o))};
+/* MU: tick all — right[] then wrong[] */
+const MU=(sec,q,right,wrong,ex,o={})=>{const id=nextId(sec);const os=right.concat(wrong).map((t,i)=>typeof t==='string'?{id:'o'+i,t}:{id:'o'+i,...t});add(sec,Object.assign({type:'multi',q:q+'<small>Tick all that are correct.</small>',opts:shuf(os,hashS(id)),ans:right.map((_,i)=>'o'+i),ex},o))};
+const TF2=['True','False'];
+const TF=(sec,q,st,ex,ch=TF2)=>add(sec,{type:'fill',q,blanks:st.map(([t,a])=>({pre:t,ch,a:[a]})),ex});
+const SEL=(sec,q,bl,ex,o={})=>add(sec,Object.assign({type:'fill',q,blanks:bl.map(([pre,ch,a,post])=>({pre,ch,a:[a],post})),ex},o));
+/* particle pictures */
+const circ=(x,y,r=6.5,f='#5b6fb8')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="#2a3570" stroke-width="1"/>`;
+const PS=()=>{let s='';for(let r=0;r<5;r++)for(let c=0;c<7;c++)s+=circ(18+c*14,22+r*14);return s};
+const PLQ=[[16,44],[29,40],[43,46],[57,41],[71,47],[85,42],[98,48],[22,57],[36,55],[50,59],[64,55],[78,60],[93,61],[15,71],[30,70],[44,73],[58,69],[72,74],[87,73],[101,75],[23,85],[37,86],[52,84],[66,87],[80,86],[95,88]];
+const PL=()=>PLQ.map(([x,y])=>circ(x,y)).join('');
+const PG=()=>[[20,20],[70,15],[100,40],[40,55],[85,80],[20,85],[55,90]].map(([x,y])=>circ(x,y)).join('');
+const fbox=s=>sv(`<rect x="4" y="4" width="112" height="92" rx="6" fill="none" stroke="currentColor" stroke-width="2"/>`+s);
+const solidPic=fbox(PS()),liquidPic=fbox(PL()),gasPic=fbox(PG());
+/* ===== 5.4 LIGHT IN THE SOLAR SYSTEM ===== */
+const A='ls4';
+const PLAN=['Mercury','Venus','Earth','Mars','Jupiter','Saturn','Uranus','Neptune'];
+MC(A,'What is at the <b>centre</b> of our solar system?',['The Sun','The Earth','The Moon','Jupiter'],`<p>The <b>Sun</b> is at the centre. The planets, moons, asteroids and comets move around it. It is important because it gives us <b>light and heat</b>.</p>`);
+MC(A,'The Sun shines because it is a…',['star','planet','moon','comet'],`<p>The Sun is a <b>star</b>. Stars give out their own light.</p>`);
+MC(A,'Why can we see the Moon at night?',['It reflects light from the Sun','It makes its own light','It is a star','It is on fire'],`<p>The Moon does <b>not</b> make its own light. It <b>reflects</b> the light of the Sun, just like planets do.</p>`);
+SEL(A,'Is it a star or a planet?',[['(a) The Sun is a',['star','planet','moon'],'star','.'],['(b) The Earth is a',['star','planet','moon'],'planet','.'],['(c) Jupiter is a',['star','planet','moon'],'planet','.']],`<p>A <b>star</b> gives out its own light (the Sun). A <b>planet</b> orbits a star and reflects its light (Earth, Jupiter).</p>`);
+MC(A,'How many planets orbit the Sun?',['8','7','9','10'],`<p>There are <b>eight</b> planets: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune.</p>`);
+SEL(A,'Put the planets in order from <b>closest</b> to the Sun to <b>furthest</b>.',PLAN.map((p,i)=>[`${i+1}.`,PLAN.slice().sort(),p,'']),`<p>Closest to furthest: <b>Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune</b>.</p><p>Memory trick: “<b>M</b>y <b>V</b>ery <b>E</b>asy <b>M</b>ethod <b>J</b>ust <b>S</b>peeds <b>U</b>p <b>N</b>aming.”</p>`);
+SEL(A,'Fill in the blanks.',[['(a) The planet closest to the Sun is',PLAN.slice().sort(),'Mercury','.'],['(b) The planet furthest from the Sun is',PLAN.slice().sort(),'Neptune','.'],['(c) The biggest planet is',PLAN.slice().sort(),'Jupiter','.'],['(d) The planet with large rings is',PLAN.slice().sort(),'Saturn','.']],`<ol type="a"><li><b>Mercury</b> is closest.</li><li><b>Neptune</b> is furthest.</li><li><b>Jupiter</b> is the biggest planet.</li><li><b>Saturn</b> is famous for its large rings.</li></ol>`);
+MC(A,'How long does the Moon take to orbit the Earth?',['About 29 days (about one month)','24 hours','365 ¼ days','One week'],`<p>The Moon takes about <b>29 days</b>, or one month, to go around the Earth once.</p>`);
+MC(A,'How long does the Earth take to orbit the Sun?',['365 ¼ days (one year)','24 hours','29 days','10 years'],`<p>The Earth takes <b>365 ¼ days</b> — one year — to orbit the Sun.</p>`);
+MC(A,'Planet A takes 88 Earth days to orbit the Sun. Planet B takes 29.5 Earth years. Which one is <b>Saturn</b>?',['Planet B — planets further from the Sun take longer to orbit','Planet A — Saturn is close to the Sun','Planet A — big planets orbit faster','We cannot tell'],`<p>Planets <b>further</b> from the Sun have <b>bigger orbits</b> and take longer. Saturn is far away, so it takes 29.5 years: <b>Planet B</b>. Planet A (88 days) is Mercury, the closest planet.</p>`);
+MC(A,'What is an <b>asteroid</b>?',['A rocky mass that orbits the Sun, smaller than a planet','A lump of ice with a long tail','A star','A moon of the Earth'],`<p><b>Asteroids</b> are rocky masses that orbit the Sun. They are like planets but much smaller.</p>`);
+MC(A,'Where are most of the asteroids in our solar system?',['In the asteroid belt between Mars and Jupiter','Between Earth and the Moon','Inside the Sun','Beyond Neptune only'],`<p>Nearly all asteroids are in the <b>asteroid belt between Mars and Jupiter</b>.</p>`);
+MC(A,'What is a <b>comet</b>?',['A lump of ice and dirt that moves in a large orbit around the Sun, with a long tail','A rocky planet','A moon of Mars','A star that gives light'],`<p><b>Comets</b> are lumps of <b>ice and dirt</b> in large orbits around the Sun. They have long tails behind them.</p>`);
+MC(A,'What is a <b>moon</b>?',['A body that orbits a planet or an asteroid','A body that gives out its own light','A lump of ice with a tail','The centre of the solar system'],`<p><b>Moons</b> orbit planets and asteroids. Earth has 1 moon; Mars has 2.</p>`);
+SEL(A,'Fill in the blanks.',[['(a) Earth has',['1','2','8'],'1','moon.'],['(b) Mars has',['1','2','8'],'2','moons.'],['(c) Titania is a moon of',['Uranus','Earth','Mars'],'Uranus','.']],`<ol type="a"><li>Earth has <b>1</b> moon.</li><li>Mars has <b>2</b> moons.</li><li>Titania is the largest moon of <b>Uranus</b>.</li></ol>`);
+MC(A,'In a photo of Titania, half of the moon is in darkness. Why?',['Only the half facing the Sun is lit up','The other half is burnt','Half of the moon is made of ice','A planet is blocking all of it'],`<p>Moons do not make light. Only the half <b>facing the Sun</b> reflects sunlight; the other half is dark.</p>`);
+TF(A,'Choose True or False.',[['(a) Stars give out their own light.','True'],['(b) Planets give out their own light.','False'],['(c) Planets closer to the Sun than Earth take less than one year to orbit the Sun.','True'],['(d) The Sun orbits the Earth.','False']],`<ol type="a"><li><b>True</b>.</li><li><b>False</b> — planets reflect the Sun’s light.</li><li><b>True</b> — their orbits are smaller (Mercury and Venus).</li><li><b>False</b> — the Earth orbits the Sun.</li></ol>`);
+MC(A,'What does <b>orbit</b> mean?',['To go around another body in space','To spin on the spot','To give out light','To stop moving'],`<p><b>Orbit</b> means to <b>go around</b>. The Moon orbits the Earth and the Earth orbits the Sun.</p>`);
+MC(A,'Which sentence is correct?',['The Moon orbits the Earth, and the Earth orbits the Sun','The Sun orbits the Moon','The Earth orbits the Moon','The Sun and the Moon orbit Mars'],`<p>The <b>Moon orbits the Earth</b>, and the <b>Earth orbits the Sun</b>.</p>`);
+MC(A,'Which astronomer, 500 years ago, said that the Earth and other planets move around the Sun?',['Copernicus','Ptolemy','Aryabhata','Varahamihira'],`<p>The Polish astronomer <b>Copernicus</b> said the Earth and planets move around the Sun. Galileo later used a telescope and agreed with him. Long ago, Ptolemy thought everything moved around the Earth.</p>`);
+
+/* ===== 5.5 DAY AND NIGHT ===== */
+const B='ls5';
+MC(B,'What causes day and night?',['The Earth spinning on its axis','The Sun moving around the Earth','The Moon blocking the Sun','Clouds covering the Sun'],`<p>The <b>Earth spins on its axis</b>. The side facing the Sun has <b>day</b>; the side facing away has <b>night</b>.</p>`);
+MC(B,'How long does the Earth take to spin around once on its axis?',['24 hours','12 hours','29 days','365 days'],`<p>One complete turn takes <b>24 hours</b> — one day and one night.</p>`);
+MC(B,'Looking down on the North Pole, which way does the Earth spin?',['Anticlockwise','Clockwise','It does not spin','Up and down'],`<p>Seen from the North Pole, the Earth spins <b>anticlockwise</b> — the opposite way to the hands of a clock.</p>`);
+MC(B,'What is the Earth’s <b>axis</b>?',['An imaginary line through the Earth from the North Pole to the South Pole','The path of the Earth around the Sun','The line where day meets night','A real metal pole'],`<p>The <b>axis</b> is an imaginary line through the Earth from the <b>North Pole to the South Pole</b>. On a globe it is the stick.</p>`);
+MC(B,'In space, is the Earth upright?',['No, the Earth is tilted (it leans over)','Yes, it stands perfectly straight','It lies flat on its side','It changes every day'],`<p>The Earth is <b>tilted</b> — it leans over on its axis, like a globe on its stand.</p>`);
+MC(B,'What is a <b>globe</b>?',['A model of the Earth','A model of the Sun','A type of star','A map of the Moon'],`<p>A <b>globe</b> is a ball-shaped <b>model of the Earth</b>.</p>`);
+SEL(B,'Fill in the blanks.',[['(a) The Sun rises in the',['east','west','north','south'],'east','.'],['(b) The Sun sets in the',['east','west','north','south'],'west','.']],`<p>The Sun <b>rises in the east</b> and <b>sets in the west</b>. This happens because the Earth spins towards the east.</p>`);
+MC(B,'The Sun seems to move across the sky during the day. Does it really move across our sky?',['No — the Earth is spinning, so the Sun only appears to move','Yes — the Sun goes around the Earth every day','Yes — the wind pushes the Sun','No — the Sun is not in the sky in the day'],`<p>The Sun’s movement across the sky is only <b>apparent movement</b>. Really, the <b>Earth is spinning</b> and we are moving with it.</p>`);
+SEL(B,'In the model of day and night:',[['(a) the flashlight represents the',['Sun','Earth','Moon'],'Sun','.'],['(b) the globe represents the',['Sun','Earth','Moon'],'Earth','.']],`<p>The <b>flashlight</b> is the <b>Sun</b> (it gives light). The <b>globe</b> is the <b>Earth</b>.</p>`);
+MC(B,'Can the whole Earth be lit by the Sun at the same time?',['No — only the half facing the Sun is lit','Yes — the Sun lights the whole Earth','Yes — but only at midday','No — only the North Pole is lit'],`<p>The Sun can light only the <b>half of the Earth facing it</b>. The other half has night.</p>`);
+const dn=sv(`<circle cx="45" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="2.5"/><line x1="40" y1="14" x2="50" y2="86" stroke="currentColor" stroke-width="2"/>${T(30,54,'A',14)}${T(60,54,'B',14)}${[25,40,55,70].map(y=>`<line x1="85" y1="${y}" x2="115" y2="${y}" stroke="#e0a000" stroke-width="2"/><path d="M89 ${y-3} L85 ${y} L89 ${y+3}" fill="none" stroke="#e0a000" stroke-width="2"/>`).join('')}${T(104,92,'Sun’s rays',9)}`);
+MC(B,'The Sun’s rays come from the right. Which half of the Earth is having <b>day</b>?',['Half B (facing the Sun)','Half A (facing away)','Both halves','Neither half'],`<p>The half <b>facing the Sun’s rays</b> (B, on the right) is lit and has <b>day</b>. Half A faces away and has <b>night</b>.</p>`,{fig:dn});
+MC(B,'A sticker is put on a globe. A flashlight shines on the globe as it spins. What happens to the sticker?',['It moves into the light (day) and then out of the light (night)','It is always in the light','It is always in the dark','It moves to the other pole'],`<p>As the globe spins, the sticker moves <b>into the light (day)</b> and then <b>out of the light (night)</b> — just like a place on Earth.</p>`);
+MC(B,'Ali lives in Malaysia. Farouk lives in Spain. Why shouldn’t Ali phone Farouk at <b>lunchtime</b> in Malaysia?',['It is very early morning in Spain, so Farouk may be asleep','It is lunchtime in Spain too','Spain has no daytime','Phones do not work at lunchtime'],`<p>Different countries face the Sun at different times. When it is lunchtime in Malaysia, Spain has <b>not yet turned to face the Sun</b> — it is very early morning there. In Malaysia’s evening, it is daytime in Spain.</p>`);
+MC(B,'What would happen if the Earth spun around once every <b>10 hours</b> instead of 24?',['Days and nights would be shorter','Days and nights would be longer','There would be no night','The Sun would stop shining'],`<p>A faster spin means each place goes in and out of the sunlight more quickly, so <b>days and nights would be shorter</b>.</p>`);
+TF(B,'Choose True or False.',[['(a) The Sun goes around the Earth every 24 hours.','False'],['(b) When it is day in one country, it can be night in another.','True'],['(c) Seen from the North Pole, the Earth spins clockwise.','False'],['(d) The Earth spins all the time, even though we do not notice it.','True']],`<ol type="a"><li><b>False</b> — the Earth spins; the Sun does not go around us.</li><li><b>True</b>.</li><li><b>False</b> — it spins anticlockwise.</li><li><b>True</b>.</li></ol>`);
+SEL(B,'Complete the sentence.',[['The Earth',['spins','orbits','stops'],'spins','on its axis once every 24 hours.'],['This movement causes',['day and night','the seasons','rust'],'day and night','.']],`<p>The Earth <b>spins</b> on its axis once every 24 hours. This causes <b>day and night</b>.</p>`);
+MC(B,'Which direction is the opposite of clockwise?',['Anticlockwise','Upwards','North','Sideways'],`<p><b>Anticlockwise</b> is the opposite direction to the hands on a clock.</p>`);
+MC(B,'The Earth spins very fast, but we do not feel it. Why?',['We and everything around us move together with the Earth','The Earth only spins at night','The Earth does not really spin','We are too heavy'],`<p>We move <b>together with the Earth</b> — the ground, air and buildings all spin with us — so we do not notice the movement.</p>`);
+MC(B,'How fast does the Earth spin on its axis compared with a car going at 120 mph?',['At least ten times faster','About the same speed','Slower than the car','Twice as slow'],`<p>The Earth spins <b>at least ten times faster</b> than a car going at 120 mph!</p>`);
+
+MC(B,'When it is daytime in Thailand, which side of the Earth is Thailand on?',['The side facing the Sun','The side facing away from the Sun','The North Pole','Inside the Earth’s shadow from the Moon'],`<p>Daytime means your part of the Earth is on the side <b>facing the Sun</b>. About 12 hours later the Earth has spun and Thailand faces away — night.</p>`);
+
+/* ===== 5.6 SHADOW LENGTHS ===== */
+const C='ls6';
+MC(C,'How is a shadow formed?',['An object blocks the light','Light bounces off a mirror','An object gives out light','The Sun goes behind the Moon every day'],`<p>A <b>shadow</b> forms when an object <b>blocks light</b>. Light travels in straight lines, so it cannot bend around the object.</p>`);
+MC(C,'When you play outside on a sunny day, what is the source of light that makes your shadow?',['The Sun','The Moon','Your shoes','The ground'],`<p>The <b>Sun</b> is the light source. Your body is the object that blocks the light.</p>`);
+MC(C,'At what time of day is a shadow <b>shortest</b>?',['Around midday','Early morning','Late afternoon','Just before sunset'],`<p>At <b>midday</b> the Sun is <b>high</b> in the sky, so shadows are <b>shortest</b>.</p>`);
+MC(C,'When are shadows <b>longest</b>?',['Early in the morning and late in the afternoon','At midday','At 12:00 only','Shadows are always the same length'],`<p>When the Sun is <b>low</b> in the sky — at sunrise and sunset, early morning and late afternoon — shadows are <b>longest</b>.</p>`);
+SEL(C,'Choose the correct words.',[['(a) Between 08:00 and midday the shadow becomes',['shorter','longer'],'shorter','.'],['(b) Between midday and 16:00 the shadow becomes',['shorter','longer'],'longer','.'],['(c) The shadow is',['longest','shortest'],'longest','at sunrise and sunset.'],['(d) The shadow is',['longest','shortest'],'shortest','in the middle of the day.']],`<p>The Sun rises higher until midday (shadows get <b>shorter</b>), then sinks lower (shadows get <b>longer</b>). Longest at sunrise and sunset; shortest at midday.</p>`);
+MC(C,'How does the height of the Sun in the sky affect a shadow?',['Sun high → short shadow; Sun low → long shadow','Sun high → long shadow; Sun low → short shadow','The Sun’s height does not matter','Sun low → no shadow at all'],`<p>A <b>high</b> Sun shines almost straight down → <b>short</b> shadow. A <b>low</b> Sun shines from the side → <b>long</b> shadow.</p>`);
+MC(C,'Why do shadows change during the day?',['The Earth spins on its axis, so the Sun appears to move across the sky','The Sun moves around the Earth','The object grows during the day','Clouds change the shape of the object'],`<p>The <b>Earth spins on its axis</b>. This makes the Sun <b>appear</b> to move across the sky, so the shadow’s length and direction change.</p>`);
+const flag=(dx,dy)=>`<line x1="0" y1="0" x2="0" y2="60" stroke="currentColor" stroke-width="2"/><rect x="0" y="0" width="14" height="10" fill="currentColor"/><line x1="0" y1="60" x2="${dx}" y2="${60+dy}" stroke="currentColor" stroke-width="5" stroke-linecap="round" opacity=".7"/>`;
+const flags=sv(`<g transform="translate(20 15)">${flag(45,18)}</g>${T(40,108,'Flag A',11)}<g transform="translate(90 15)">${flag(5,6)}</g>${T(98,108,'Flag B',11)}`,'0 0 130 115');
+MC(C,'Two pictures of the same golf flag were taken at different times. Which shadow was formed at <b>midday</b>?',['Flag B (short shadow)','Flag A (long shadow)','Both at midday','Neither'],`<p>Shadows are <b>shortest at midday</b>, when the Sun is highest. So <b>Flag B</b> (short shadow) is at midday, and Flag A (long shadow) is late afternoon.</p>`,{fig:flags});
+MC(C,'In the morning the Sun is in the <b>east</b>. Which way does a stick’s shadow point?',['West','East','North','Straight up'],`<p>A shadow forms on the side <b>away from the Sun</b>. Morning Sun in the east → shadow points <b>west</b>.</p>`);
+MC(C,'In the late afternoon the Sun is in the <b>west</b>. Which way does the shadow point?',['East','West','South','It has no direction'],`<p>The shadow is always on the <b>opposite side</b> from the Sun: Sun in the west → shadow points <b>east</b>.</p>`);
+const shFig=`<div class="scroll"><table class="tb" style="min-width:0"><tr><th>Time</th><th>09:00</th><th>10:00</th><th>11:00</th><th>12:00</th><th>13:00</th><th>14:00</th><th>15:00</th></tr><tr><td>Shadow (cm)</td><td>40</td><td>30</td><td>22</td><td>18</td><td>21</td><td>29</td><td>38</td></tr></table></div>`;
+MC(C,'The table shows the shadow of a 20 cm stick. At what time was the shadow <b>shortest</b>?',['12:00','09:00','15:00','10:00'],`<p>The smallest number is <b>18 cm at 12:00</b> (midday).</p>`,{fig:shFig});
+MC(C,'What pattern do the results show?',['The shadow got shorter until about midday, then got longer','The shadow got longer all day','The shadow stayed the same','The shadow got shorter all day'],`<p>40 → 30 → 22 → <b>18</b> (shorter), then 21 → 29 → 38 (longer). Shorter until midday, then longer.</p>`,{fig:shFig});
+MC(C,'Predict the length of the shadow at <b>16:00</b>.',['About 48 cm','About 18 cm','About 10 cm','About 30 cm'],`<p>After midday the shadow keeps getting <b>longer</b>. At 15:00 it was 38 cm, so at 16:00 it will be <b>longer than 38 cm</b> — about 48 cm.</p>`,{fig:shFig});
+MC(C,'Why did the pupils repeat the shadow measurements over several days?',['To get more reliable data','To make the stick grow','Because shadows only form on Mondays','To make the Sun move faster'],`<p>Repeating measurements on different days gives <b>more reliable data</b>, especially if some days were cloudy.</p>`);
+MC(C,'On a cloudy day, the pupils could not see any shadows. Why?',['The clouds blocked the Sun’s light','The stick was too short','The Earth stopped spinning','It was midday'],`<p>Shadows need a <b>bright light source</b>. Thick <b>clouds block the Sun’s light</b>, so no clear shadow forms.</p>`);
+MC(C,'What is the most important safety rule in the shadow investigation?',['Never look directly at the Sun','Always wear a hat indoors','Never touch the paper','Only work at night'],`<p><b>Do not look directly at the Sun</b> — it can damage your eyes.</p>`);
+MC(C,'What is meant by the Sun’s <b>apparent movement</b>?',['The Sun seems to move across the sky, but it is really the Earth spinning','The Sun really travels around the Earth','The Sun disappears at night','The Sun gets bigger at midday'],`<p><b>Apparent</b> means it <b>seems</b> to happen. The Sun seems to move, but the real reason is the <b>Earth spinning</b> on its axis.</p>`);
+MC(C,'In the shadow-stick investigation, what is changed on purpose?',['The time of day','The stick','The place','The ruler'],`<p>The pupils keep the <b>same stick in the same place</b> and change only the <b>time of day</b> to see how the shadow changes.</p>`);
+SEL(C,'Rachel shines a torch into a cupboard and sees her cat.',[['(a) The light source is the',['torch','cat','cupboard'],'torch','.'],['(b) The object she sees is the',['torch','cat','Sun'],'cat','.'],['(c) Rachel sees the cat because light',['reflects off the cat into her eyes','comes out of the cat','goes around the cat'],'reflects off the cat into her eyes','.']],`<p>The <b>torch</b> gives out light. Light travels to the <b>cat</b>, <b>reflects</b> off it and goes into Rachel’s eyes.</p>`);
+TF(C,'Choose True or False.',[['(a) A shadow is on the opposite side of an object from the light source.','True'],['(b) Shadows change because the Sun really moves across the sky.','False'],['(c) Shadows are longest at sunrise and sunset.','True'],['(d) At midday the Sun is low in the sky.','False']],`<ol type="a"><li><b>True</b>.</li><li><b>False</b> — the Earth spins; the Sun only appears to move.</li><li><b>True</b>.</li><li><b>False</b> — at midday the Sun is at its highest.</li></ol>`);
+
+/* ---------- grid logic ---------- */
+Q.filter(q=>q.type==='grid').forEach(q=>{const t=gridTarget(q.grid),n=t.size-new Set(q.grid.given.map(k)).size;
+ const how={v:'the same row, the same number of squares from the line, on the other side',h:'the same column, the same number of squares above or below the line',d:'the square you get by swapping its row and column number, across the slanted line',a:'the square directly across the slanted line, the same distance away'}[q.grid.line.t];
+ q.ex=`<p>Every shaded square needs a <b>partner</b> on the other side of the line: ${how}.</p><p>Squares on the line itself are their own partner.</p><p>Go through the shaded squares one at a time and shade each partner. You needed to shade <b>${n}</b> squares.</p><p>Green boxes show the squares that should be shaded. Red ✗ shows squares that should not be shaded.</p>`;});
+
+/* ---------- helpers ---------- */
+const norm=s=>String(s??'').toLowerCase().replace(/[\s,$]/g,'');
+const blanksOf=q=>q.type==='table'?q.table.rows.flat().filter(c=>typeof c==='object'):q.blanks;
+const st=id=>(S.ans[id]||{}).st;
+function grade(q,r){
+ if(q.type==='mc')return{ok:r===q.ans};
+ if(q.type==='multi'){const a=new Set(r||[]);return{ok:a.size===q.ans.length&&q.ans.every(x=>a.has(x))}}
+ if(q.type==='grid'){const t=gridTarget(q.grid),u=new Set((r||[]).concat(q.grid.given.map(k)));return{ok:u.size===t.size&&[...t].every(x=>u.has(x))}}
+ const per=blanksOf(q).map((b,i)=>b.a.map(norm).includes(norm((r||[])[i])));return{ok:per.every(Boolean),per};}
+
+/* ---------- views ---------- */
+const app=document.getElementById('app'),homeB=document.getElementById('home');
+const go=v=>{S.view=v;save();render();scrollTo(0,0)};
+homeB.onclick=()=>go({v:'home'});
+if(/github\.io$/.test(location.hostname))document.getElementById('menu').hidden=false;
+const qsOf=sec=>Q.filter(q=>q.sec===sec);
+function render(){const v=S.view;homeB.hidden=v.v==='home';
+ if(v.v==='quiz')return quiz(v);if(v.v==='sum')return summary(v.sec);if(v.v==='rev')return review(v);home();}
+
+function counts(list){const c={ok:0,wrong:0,fixed:0,done:0};list.forEach(q=>{const s=st(q.id);if(s&&s!=='draft'){c.done++;c[s]++}});return c;}
+function home(){
+ const all=counts(Q),mist=Q.filter(q=>st(q.id)==='wrong');
+ app.innerHTML=`<div class="hero"><h2>Practise, check, fix.</h2><p>${Q.length} questions · Light (Ch 5) · ${all.done} answered · ${all.ok+all.fixed} correct</p><p>ทำแบบฝึกหัด ดูเฉลยทีละข้อ แล้วกลับมาทบทวนข้อที่ผิด · บันทึกอัตโนมัติ</p></div>
+ <div class="secs">${SECS.map(s=>{const qs=qsOf(s.id),c=counts(qs),w=qs.filter(q=>st(q.id)==='wrong').length,n=qs.length;
+  return `<div class="sc"><div><h2>${s.name}</h2><div class="sub">${s.sub}</div></div>
+  <div class="bar"><i style="width:${c.ok/n*100}%;background:var(--good)"></i><i style="width:${c.fixed/n*100}%;background:#7fd3a6"></i><i style="width:${c.wrong/n*100}%;background:var(--bad)"></i></div>
+  <div class="stat">${c.done}/${n} done · ✓ ${c.ok} first try${c.fixed?` · ${c.fixed} fixed`:''}${c.wrong?` · ✗ ${c.wrong} to fix`:''}</div>
+  <div class="row"><button class="btn" data-s="${s.id}">${c.done===0?'Start':c.done===n?'See results':'Continue'}</button>${w?`<button class="btn sec" data-r="${s.id}">Review mistakes (${w})</button>`:''}</div></div>`}).join('')}</div>
+ <div class="row" style="margin-top:18px">${mist.length?`<button class="btn sun" id="ra">Review all mistakes (${mist.length})</button>`:''}<button class="btn sec" id="rs">Reset progress…</button></div>
+ <p class="note">Progress is saved on this device and browser. Questions are new practice items written to match the topics in the book.</p>`;
+ app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const qs=qsOf(b.dataset.s),c=counts(qs);
+  if(c.done===qs.length)return go({v:'sum',sec:b.dataset.s});
+  const i=qs.findIndex(q=>!st(q.id)||st(q.id)==='draft');go({v:'quiz',sec:b.dataset.s,i:Math.max(0,i)})});
+ app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>go({v:'rev',ids:qsOf(b.dataset.r).filter(q=>st(q.id)==='wrong').map(q=>q.id),i:0}));
+ const ra=document.getElementById('ra');if(ra)ra.onclick=()=>go({v:'rev',ids:mist.map(q=>q.id),i:0});
+ document.getElementById('rs').onclick=resetDlg;}
+
+function resetDlg(){const m=document.createElement('div');m.className='modal';
+ m.innerHTML=`<div class="card"><h3 style="margin-top:0">Reset progress?</h3><p>This clears answers and scratchpad drawings. It cannot be undone.</p><div class="row" style="margin-bottom:12px">${SECS.map(s=>`<button class="btn sec" data-x="${s.id}">${s.name}</button>`).join('')}</div><div class="row"><button class="btn" style="background:var(--bad)" data-x="all">Reset everything</button><button class="btn sec" data-x="">Cancel</button></div></div>`;
+ document.body.appendChild(m);m.onclick=e=>{const x=e.target.dataset?.x;if(x===undefined&&e.target!==m)return;
+  if(x){Q.filter(q=>x==='all'||q.sec===x).forEach(q=>{delete S.ans[q.id];delete S.pad[q.id]});save();render()}m.remove()};}
+
+function summary(sec){const qs=qsOf(sec),c=counts(qs),s=SECS.find(x=>x.id===sec),w=qs.filter(q=>st(q.id)==='wrong');
+ app.innerHTML=`<div class="card"><div class="qn">${s.name} · results</div><p class="big">${c.ok+c.fixed}/${qs.length}</p><p>✓ ${c.ok} correct first time${c.fixed?` · ${c.fixed} fixed after review`:''} · ✗ ${w.length} still to fix</p>
+ <div class="mlist">${qs.map((q,i)=>{const t=st(q.id);return `<button class="mi" data-i="${i}">${t==='ok'?'✅':t==='fixed'?'🟢':t==='wrong'?'❌':'⬜'} <span style="flex:1">Q${i+1}. ${strip(q.q)}</span></button>`}).join('')}</div>
+ <div class="actions">${w.length?`<button class="btn sun" id="rv">Review my mistakes (${w.length})</button>`:'<span>All correct! 🎉</span>'}<button class="btn sec" id="bh">Back to topics</button></div></div>`;
+ app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>go({v:'quiz',sec,i:+b.dataset.i}));
+ const rv=document.getElementById('rv');if(rv)rv.onclick=()=>go({v:'rev',ids:w.map(q=>q.id),i:0});
+ document.getElementById('bh').onclick=()=>go({v:'home'});}
+const strip=h=>{const d=document.createElement('div');d.innerHTML=h;d.querySelectorAll('small').forEach(x=>x.remove());const t=d.textContent.trim();return t.length>70?t.slice(0,68)+'…':t};
+
+function quiz(v){const qs=qsOf(v.sec),i=Math.min(v.i,qs.length-1),q=qs[i],s=SECS.find(x=>x.id===v.sec);
+ app.innerHTML=`<div class="qtop"><b>${s.name}</b><b>Question ${i+1} of ${qs.length}</b></div>
+ <div class="dots">${qs.map((x,j)=>`<button class="${st(x.id)||''} ${j===i?'cur':''}" data-j="${j}" aria-label="Question ${j+1}">${j+1}</button>`).join('')}</div>
+ <div id="qc"></div>
+ <div class="actions"><button class="btn sec" id="pv" ${i===0?'disabled':''}>← Back</button><button class="btn" id="nx">${i===qs.length-1?'Finish → results':'Next →'}</button></div>`;
+ app.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>go({v:'quiz',sec:v.sec,i:+b.dataset.j}));
+ document.getElementById('pv').onclick=()=>go({v:'quiz',sec:v.sec,i:i-1});
+ document.getElementById('nx').onclick=()=>go(i===qs.length-1?{v:'sum',sec:v.sec}:{v:'quiz',sec:v.sec,i:i+1});
+ qCard(document.getElementById('qc'),q,i+1,()=>quiz(v));}
+
+function review(v){const ids=v.ids.filter(id=>Q.some(q=>q.id===id));if(!ids.length)return go({v:'home'});
+ const i=Math.min(v.i,ids.length-1),q=Q.find(x=>x.id===ids[i]),s=SECS.find(x=>x.id===q.sec),n=qsOf(q.sec).indexOf(q)+1;
+ app.innerHTML=`<div class="qtop"><b>Reviewing mistakes · ${s.name} Q${n}</b><b>${i+1} of ${ids.length}</b></div><div id="qc"></div>
+ <div class="actions"><button class="btn sec" id="pv" ${i===0?'disabled':''}>← Back</button><button class="btn" id="nx">${i===ids.length-1?'Done':'Next mistake →'}</button></div>`;
+ document.getElementById('pv').onclick=()=>go({...v,i:i-1});
+ document.getElementById('nx').onclick=()=>go(i===ids.length-1?{v:'home'}:{...v,i:i+1});
+ qCard(document.getElementById('qc'),q,n,()=>review(v),true);}
+
+/* ---------- question card ---------- */
+function qCard(el,q,num,rerender,inReview){
+ const a=S.ans[q.id]||(S.ans[q.id]={st:'draft',resp:null});const done=a.st!=='draft';
+ const g=done?grade(q,a.resp):null;
+ let body='';
+ if(q.grid&&q.type==='mc')body+=`<div class="gwrap">${gridHTML(q.grid,[],true)}</div>`;
+ if(q.type==='mc'||q.type==='multi'){const figs=q.opts.some(o=>o.svg||o.big);
+  body+=`<div class="opts ${figs?'figs':''}">${q.opts.map(o=>{const sel=q.type==='mc'?a.resp===o.id:(a.resp||[]).includes(o.id);let c=sel?'sel':'';
+   if(done){const right=q.type==='mc'?q.ans===o.id:q.ans.includes(o.id);c=sel&&right?'good':sel&&!right?'bad':right?'miss':''}
+   return `<button class="opt ${c} ${o.big?'big':''}" data-o="${o.id}" ${done?'disabled':''}>${o.svg||''}<span>${o.t}</span></button>`}).join('')}</div>`;
+  if(done&&!g.ok)body+=`<p class="fix">Dashed green = correct answer${q.type==='multi'?'s you missed':''}.</p>`;}
+ if(q.type==='fill'){body+=`<div class="blanks ${q.figs?'figs':''}">${q.blanks.map((b,j)=>{const r=(a.resp||[])[j]??'',cls=done?(g.per[j]?'g':'b'):'';
+   const ctl=b.ch?`<select class="in ${cls}" data-b="${j}" ${done?'disabled':''}><option value="">choose…</option>${b.ch.map(c=>`<option ${c===r?'selected':''}>${c}</option>`).join('')}</select>`
+    :`<input class="in ${cls}" data-b="${j}" value="${String(r).replace(/"/g,'&quot;')}" ${/^\d+$/.test(b.a[0])?'inputmode="numeric"':''} autocomplete="off" ${done?'disabled':''}>`;
+   return `<div class="bk">${b.fig||''}<div class="bl">${b.pre?`<span>${b.pre}</span>`:''}${ctl}${b.post?`<span>${b.post}</span>`:''}${done&&!g.per[j]?`<span class="fix">→ ${b.a[0]}</span>`:''}</div></div>`}).join('')}</div>`;}
+ if(q.type==='table'){let j=0;body+=`<div class="scroll"><table class="tb"><tr>${q.table.head.map(h=>`<th>${h}</th>`).join('')}</tr>${q.table.rows.map(row=>'<tr>'+row.map(c=>{if(typeof c!=='object')return `<td>${c}</td>`;
+   const r=(a.resp||[])[j]??'',cls=done?(g.per[j]?'g':'b'):'';const h=`<td><input class="in ${cls}" data-b="${j}" inputmode="numeric" autocomplete="off" value="${String(r).replace(/"/g,'&quot;')}" ${done?'disabled':''}>${done&&!g.per[j]?`<span class="fix">${c.a[0]}</span>`:''}</td>`;j++;return h}).join('')+'</tr>').join('')}</table></div>`;}
+ if(q.type==='grid'){body+=`<div class="gwrap" id="gw">${gridHTML(q.grid,a.resp||[],false,done)}</div><div class="legend"><i style="background:var(--ink)"></i>given<i style="background:var(--blue2)"></i>you shaded${done?'<i style="box-shadow:inset 0 0 0 3px var(--good)"></i>should be shaded':''}</div>`;}
+ el.innerHTML=`<div class="card"><div class="qn">Q${num}</div><div class="qt">${q.q}</div>${q.clues?`<ul class="clues">${q.clues.map(c=>`<li>${c}</li>`).join('')}</ul>`:''}${q.fig?`<div class="figbox">${q.fig}</div>`:''}${body}
+ ${done?`<div class="fb ${g.ok?'ok':'no'}"><h3>${g.ok?(a.st==='fixed'?'Correct now! 🌟':'Correct! 🎉'):'Not quite. Here is how to do it:'}</h3><div class="ex">${q.ex}</div></div>`:''}
+ <div class="row" style="margin-top:14px">${done?(a.st==='wrong'?`<button class="btn sun" id="again">↻ Try this question again</button>`:''):`<button class="btn sun" id="chk">Check answer ✓</button>`}</div>
+ ${q.calc?padHTML(q.id):''}</div>`;
+ const setR=r=>{a.resp=r;save()};
+ if(!done){
+  el.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const id=b.dataset.o;if(q.type==='mc')setR(id);else{const s=new Set(a.resp||[]);s.has(id)?s.delete(id):s.add(id);setR([...s])}rerender()});
+  el.querySelectorAll('[data-b]').forEach(inp=>{const f=()=>{const r=(a.resp||[]).slice();r[+inp.dataset.b]=inp.value;setR(r)};inp.oninput=f;inp.onchange=f;
+   inp.onkeydown=e=>{if(e.key==='Enter'){const all=[...el.querySelectorAll('[data-b]')],n=all[all.indexOf(inp)+1];n?n.focus():inp.blur()}}});
+  if(q.type==='grid')el.querySelectorAll('.c[data-k]').forEach(c=>c.onclick=()=>{const s=new Set(a.resp||[]),kk=c.dataset.k;s.has(kk)?s.delete(kk):s.add(kk);setR([...s]);c.classList.toggle('u')});
+  el.querySelector('#chk').onclick=()=>{const r=a.resp;
+   const empty=q.type==='grid'?false:q.type==='mc'?!r:q.type==='multi'?!(r&&r.length):!(r&&blanksOf(q).every((_,j)=>String(r[j]??'').trim()));
+   if(empty&&!el.querySelector('.warn')){const p=document.createElement('p');p.className='warn fix';p.style.color='var(--bad)';p.textContent='Some answers are empty. Tap “Check answer” again to check anyway.';el.querySelector('#chk').after(p);return}
+   const ok=grade(q,r).ok;a.st=ok?(a.retry?'fixed':'ok'):'wrong';save();rerender();
+   setTimeout(()=>{const f=el.querySelector('.fb');if(f)f.scrollIntoView({behavior:'smooth',block:'nearest'})},50)};
+ }else{const ag=el.querySelector('#again');if(ag)ag.onclick=()=>{S.ans[q.id]={st:'draft',resp:null,retry:true};save();
+  if(inReview)go({v:'quiz',sec:q.sec,i:qsOf(q.sec).indexOf(q)});else rerender()}}
+ if(q.calc)padInit(el.querySelector('.pad'),q.id);}
+
+function gridHTML(G,resp,ro,done){const given=new Set(G.given.map(k)),u=new Set(resp),t=done?gridTarget(G):null,mx=Math.max(G.cols,G.rows),cs=Math.min(46,Math.floor(560/mx));
+ let cells='';for(let r=0;r<G.rows;r++)for(let c=0;c<G.cols;c++){const kk=r+','+c;let cl='c';
+  if(given.has(kk))cl+=' g0';else if(done){if(u.has(kk)&&t.has(kk))cl+=' u';else if(u.has(kk))cl+=' extra';else if(t.has(kk))cl+=' miss'}else if(u.has(kk))cl+=' u';
+  if(G.labels&&G.labels[kk]&&!given.has(kk))cl+=' lab';cells+=`<button class="${cl}" ${!given.has(kk)&&!ro&&!done?`data-k="${kk}"`:'tabindex="-1"'} aria-label="row ${r+1} column ${c+1}">${G.labels&&G.labels[kk]||''}</button>`;}
+ const l=G.line,R=G.rows,C=G.cols;let ln='';const e=.6;
+ if(l.t==='v')ln=`<line x1="${l.at}" y1="${-e}" x2="${l.at}" y2="${R+e}"/>`;else if(l.t==='h')ln=`<line x1="${-e}" y1="${l.at}" x2="${C+e}" y2="${l.at}"/>`;
+ else if(l.t==='d')ln=`<line x1="${-e}" y1="${-e}" x2="${C+e}" y2="${R+e}"/>`;else ln=`<line x1="${-e}" y1="${R+e}" x2="${C+e}" y2="${-e}"/>`;
+ return `<div class="grid" style="grid-template-columns:repeat(${C},1fr);width:min(100%,${C*cs}px)">${cells}<svg class="ln" viewBox="0 0 ${C} ${R}" preserveAspectRatio="none">${ln.replace('/>',' stroke="#e0452b" stroke-width="3" stroke-dasharray="7 5" vector-effect="non-scaling-stroke"/>')}</svg></div>`;}
+
+/* ---------- scratchpad ---------- */
+const PW=1000,PH=1400;
+function padHTML(id){const t=S.tool;return `<div class="pad"><div class="ptools"><b>✏️ Scratchpad · ทดเลข</b>
+ ${['#15171c','#1f5fd1','#d02b1f'].map(c=>`<button data-c="${c}" class="${!t.er&&t.c===c?'on':''}" aria-label="pen colour"><span class="sw" style="background:${c}"></span></button>`).join('')}
+ <button data-t="er" class="${t.er?'on':''}">Eraser</button><button data-t="un">Undo</button><button data-t="cl">Clear</button><button data-t="sz">Bigger</button><button data-t="po" class="${t.po?'on':''}" title="Ignore finger touches">Pencil only</button></div>
+ <div class="pbox"><canvas width="${PW*2}" height="${PH*2}"></canvas></div></div>`;}
+function padInit(el,id){const cv=el.querySelector('canvas'),bx=el.querySelector('.pbox'),ctx=cv.getContext('2d');ctx.scale(2,2);
+ let strokes=S.pad[id]||[],cur=null,big=false;
+ const size=()=>{const w=bx.clientWidth;bx.style.height=(w*(big?1.4:0.7))+'px';cv.style.height=(w*1.4)+'px'};size();
+ const ro=new ResizeObserver(size);ro.observe(bx);
+ const drawS=s=>{ctx.globalCompositeOperation=s.e?'destination-out':'source-over';ctx.strokeStyle=s.c;ctx.lineWidth=s.w;ctx.lineCap=ctx.lineJoin='round';ctx.beginPath();const p=s.p;ctx.moveTo(p[0],p[1]);if(p.length===2)ctx.lineTo(p[0]+.1,p[1]);for(let i=2;i<p.length;i+=2)ctx.lineTo(p[i],p[i+1]);ctx.stroke()};
+ const redraw=()=>{ctx.clearRect(0,0,PW,PH);strokes.forEach(drawS);ctx.globalCompositeOperation='source-over'};redraw();
+ const persist=()=>{if(strokes.length)S.pad[id]=strokes;else delete S.pad[id];save()};
+ const pos=e=>{const r=cv.getBoundingClientRect();return[Math.round((e.clientX-r.left)/r.width*PW),Math.round((e.clientY-r.top)/r.height*PH)]};
+ const setTA=()=>{cv.style.touchAction=S.tool.po?'pan-y':'none'};setTA();
+ cv.onpointerdown=e=>{if(S.tool.po&&e.pointerType==='touch')return;if(e.button>0)return;e.preventDefault();cv.setPointerCapture(e.pointerId);
+  cur={c:S.tool.c,w:S.tool.er?30:(e.pointerType==='pen'?3.5:4),e:S.tool.er?1:0,p:pos(e)};drawS(cur)};
+ cv.onpointermove=e=>{if(!cur)return;const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+  evs.forEach(ev=>{const[x,y]=pos(ev),p=cur.p;ctx.globalCompositeOperation=cur.e?'destination-out':'source-over';ctx.strokeStyle=cur.c;ctx.lineWidth=cur.w;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(p[p.length-2],p[p.length-1]);ctx.lineTo(x,y);ctx.stroke();p.push(x,y)});ctx.globalCompositeOperation='source-over'};
+ const end=()=>{if(!cur)return;strokes.push(cur);cur=null;persist()};cv.onpointerup=end;cv.onpointercancel=end;cv.onpointerleave=end;
+ el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{S.tool.c=b.dataset.c;S.tool.er=false;save();el.querySelectorAll('[data-c],[data-t=er]').forEach(x=>x.classList.toggle('on',x===b))});
+ el.querySelector('[data-t=er]').onclick=e=>{S.tool.er=true;save();el.querySelectorAll('[data-c]').forEach(x=>x.classList.remove('on'));e.currentTarget.classList.add('on')};
+ el.querySelector('[data-t=un]').onclick=()=>{strokes.pop();redraw();persist()};
+ el.querySelector('[data-t=cl]').onclick=()=>{strokes=[];redraw();persist()};
+ el.querySelector('[data-t=sz]').onclick=e=>{big=!big;e.currentTarget.textContent=big?'Smaller':'Bigger';size()};
+ el.querySelector('[data-t=po]').onclick=e=>{S.tool.po=!S.tool.po;save();e.currentTarget.classList.toggle('on',S.tool.po);setTA()};}
+
+window.__Q=Q;window.__grade=grade;window.__target=gridTarget;
+render();
+}
+</script>
+</body>
+</html>
