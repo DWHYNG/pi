@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Math Sup P4 practice</title>
+<meta name="claude:search" content="An interactive Primary 4 maths practice app with questions on symmetry and tables and line graphs. Pupils tick, choose, type answers and shade grid squares, then see the answer with a step-by-step explanation. Calculation questions have a pen scratchpad for working on a tablet, progress is saved in the browser, and wrong answers can be reviewed and retried.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12141a);--ink:light-dark(#15171c,#eef0f5);--soft:light-dark(#5b6170,#a7adbb);--line:light-dark(#d9dce4,#323745);--card:light-dark(#ffffff,#1b1e26);--tint:light-dark(#f3f5fb,#1f232c);--blue:#1d3fbf;--blue2:light-dark(#2f5fe0,#7d9dff);--sun:#ffc83d;--good:light-dark(#11804a,#4fd18b);--goodbg:light-dark(#e4f6ec,#15301f);--bad:light-dark(#c62d1f,#ff7a6b);--badbg:light-dark(#fdeceb,#3a1a17);--dash:#e0452b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--blue);color:#fff;padding:14px 16px}
+header .in{max-width:900px;margin:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:24px;line-height:1.1;margin:0;font-weight:900;flex:1}
+header h1 small{display:block;font-size:14px;font-weight:600;opacity:.85}
+.hbtn{background:rgba(255,255,255,.15);border:0;border-radius:12px;padding:10px 14px;min-height:44px;color:#fff;font-weight:800}
+main{max-width:900px;margin:auto;padding:16px}
+.btn{border:0;border-radius:14px;padding:12px 18px;min-height:48px;font-weight:800;background:var(--blue2);color:#fff}
+.btn.sec{background:var(--tint);color:var(--ink);border:1.5px solid var(--line)}
+.btn.sun{background:var(--sun);color:#1a1500}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+</style>
+<header><div class="in"><h1 id="ttl">Math Sup · P4<small>แบบฝึกหัดคณิตศาสตร์ ป.4</small></h1><button class="hbtn" id="home" hidden>⌂ Home</button></div></header>
+<style>
+.secs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.sc{border:1.5px solid var(--line);border-radius:20px;padding:16px;background:var(--card);display:grid;gap:10px}
+.sc h2{margin:0;font-size:22px;line-height:1.15}
+.sc .sub{color:var(--soft);font-size:14px;font-weight:700}
+.bar{height:12px;border-radius:9px;background:var(--tint);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.stat{font-size:14px;color:var(--soft)}
+.hero{display:grid;gap:8px;margin:4px 0 18px}
+.hero h2{font-size:32px;line-height:1.05;margin:0;font-weight:900}
+.hero p{margin:0;color:var(--soft)}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.qtop b{font-size:15px;color:var(--soft)}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.dots button{width:36px;height:36px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-size:14px;font-weight:800}
+.dots .ok{background:var(--good);border-color:var(--good);color:#fff}
+.dots .wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.dots .fixed{background:var(--goodbg);border-color:var(--good);color:var(--good)}
+.dots .draft{border-color:var(--blue2)}
+.dots .cur{outline:3px solid var(--sun);outline-offset:1px}
+.card{border:1.5px solid var(--line);border-radius:20px;padding:18px;background:var(--card)}
+.qn{font-weight:900;color:var(--blue2);font-size:15px}
+.qt{font-size:20px;font-weight:700;line-height:1.4;margin:4px 0 14px}
+.qt small{display:block;font-size:16px;font-weight:600;color:var(--soft);margin-top:6px}
+.figbox{display:flex;justify-content:center;margin:6px 0 16px}
+.figbox svg{width:100%;max-width:460px;height:auto}
+svg text{fill:var(--ink);font-family:Nunito,system-ui,sans-serif}
+.fig{color:var(--ink)}
+.clues{margin:0 0 14px;padding-left:22px}
+.clues li{margin:4px 0}
+</style>
+<style>
+.opts{display:grid;gap:10px}
+.opts.figs{grid-template-columns:repeat(auto-fill,minmax(min(46%,150px),1fr))}
+.opt{display:flex;align-items:center;gap:10px;text-align:left;border:2px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--card);min-height:52px;font-weight:700;position:relative}
+.figs .opt{flex-direction:column;justify-content:center;text-align:center;padding:10px}
+.opt svg{width:100%;max-width:150px;height:auto}
+.opt.big{font-size:40px;font-weight:900;justify-content:center}
+.opt.sel{border-color:var(--blue2);background:light-dark(#e9efff,#1c2647)}
+.opt.sel::after{content:"✓";position:absolute;top:6px;right:9px;color:var(--blue2);font-weight:900;font-size:18px}
+.opt.good{border-color:var(--good);background:var(--goodbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt.good::after{content:"✓";color:var(--good);position:absolute;top:6px;right:9px;font-weight:900;font-size:18px}
+.opt.bad::after{content:"✗";color:var(--bad);position:absolute;top:6px;right:9px;font-weight:900;font-size:18px}
+.opt.miss{border-color:var(--good);border-style:dashed}
+.blanks{display:grid;gap:12px}
+.blanks.figs{grid-template-columns:repeat(auto-fill,minmax(min(46%,170px),1fr))}
+.bk{border-radius:14px}
+.figs .bk{border:1.5px solid var(--line);padding:10px;text-align:center}
+.bk svg{width:100%;max-width:150px;height:auto}
+.bl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:18px;font-weight:600}
+.figs .bl{justify-content:center}
+input.in,select.in{font-size:18px;font-weight:800;min-height:46px;border:2px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--bg);width:7.5em;text-align:center}
+select.in{width:auto;min-width:6em;text-align:left}
+.in.g{border-color:var(--good);background:var(--goodbg)}
+.in.b{border-color:var(--bad);background:var(--badbg)}
+.fix{font-size:15px;font-weight:800;color:var(--good)}
+table.tb{border-collapse:collapse;width:100%;font-size:16px;min-width:500px}
+.tb th,.tb td{border:1.5px solid var(--line);padding:6px;text-align:center}
+.tb th{background:var(--tint);font-weight:800}
+.tb td:first-child{text-align:left;font-weight:700;background:var(--tint)}
+.tb input.in{width:100%;max-width:5.5em;padding:4px;min-height:40px}
+.tb .fix{display:block;font-size:13px}
+.scroll{overflow-x:auto}
+</style>
+<style>
+.gwrap{display:flex;justify-content:center;margin:4px 0 8px}
+.grid{position:relative;display:grid;border:2px solid var(--ink);touch-action:manipulation;user-select:none}
+.grid .c{border:1px solid light-dark(#b9bfcc,#4a5060);background:var(--bg);aspect-ratio:1;position:relative;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:15px;padding:0}
+.grid .c.g0{background:var(--ink);cursor:default}
+.grid .c.lab{background:#fff2c2;color:#15171c}
+.grid .c.u{background:var(--blue2)}
+.grid .c.miss{box-shadow:inset 0 0 0 4px var(--good);background:var(--goodbg)}
+.grid .c.extra{background:var(--bad)}
+.grid .c.extra::after{content:"✗";color:#fff}
+.grid .c.okc{background:var(--good)}
+.grid svg.ln{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.legend{font-size:14px;color:var(--soft);text-align:center}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin:0 4px 0 10px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;justify-content:space-between}
+.fb{margin-top:16px;border-radius:16px;padding:14px 16px;border:2px solid}
+.fb.ok{border-color:var(--good);background:var(--goodbg)}
+.fb.no{border-color:var(--bad);background:var(--badbg)}
+.fb h3{margin:0 0 6px;font-size:20px}
+.fb.ok h3{color:var(--good)}.fb.no h3{color:var(--bad)}
+.ex{line-height:1.6}
+.ex p{margin:6px 0}
+.ex ul,.ex ol{margin:6px 0;padding-left:22px}
+.ex b{color:var(--ink)}
+table.mul{font-family:ui-monospace,Menlo,monospace;font-size:22px;border-collapse:collapse;margin:8px 0}
+.mul td{width:1.3em;text-align:center;padding:0 2px}
+.mul .cr td{font-size:14px;color:var(--bad);font-weight:800;height:18px}
+.mul .rs td{border-top:2px solid var(--ink);font-weight:900;color:var(--blue2)}
+</style>
+<style>
+.pad{margin-top:18px;border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
+.ptools{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:8px;background:var(--tint);border-bottom:1.5px solid var(--line)}
+.ptools b{font-size:15px;margin-right:auto;padding-left:4px}
+.ptools button{min-width:44px;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:800;font-size:15px;padding:0 10px}
+.ptools button.on{border-color:var(--blue2);box-shadow:inset 0 0 0 2px var(--blue2)}
+.ptools .sw{width:22px;height:22px;border-radius:50%;display:inline-block;vertical-align:middle}
+.pbox{position:relative;overflow:hidden;background-color:#fff;background-image:linear-gradient(#dfe5f2 1px,transparent 1px),linear-gradient(90deg,#dfe5f2 1px,transparent 1px);background-size:28px 28px}
+.pbox canvas{position:absolute;left:0;top:0;width:100%;touch-action:none;display:block}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
+.modal .card{max-width:420px;width:100%}
+.mlist{display:grid;gap:8px}
+.mi{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--card);text-align:left;min-height:52px;width:100%}
+.mi .tag{font-size:12px;font-weight:800;border-radius:8px;padding:2px 8px;color:#fff;background:var(--bad);white-space:nowrap}
+.mi .tag.f{background:var(--good)}
+.big{font-size:44px;font-weight:900;line-height:1}
+.note{font-size:14px;color:var(--soft);margin-top:18px}
+</style>
+<main id="app"></main>
+<script>
+{
+/* ---------- storage ---------- */
+const KEY='p4-mathsup-v1';
+let S={ans:{},pad:{},view:{v:'home'},tool:{c:'#15171c',er:false,po:false}};
+try{const t=localStorage.getItem(KEY);if(t)Object.assign(S,JSON.parse(t))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- drawing helpers ---------- */
+const sv=(inner,vb='0 0 120 100')=>`<svg class="fig" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+const P=(pts,f='none')=>`<polygon points="${pts}" fill="${f}" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>`;
+const L=(x1,y1,x2,y2,d)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" stroke-width="2.2" ${d?'stroke-dasharray="4 4"':''}/>`;
+const DL=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#e0452b" stroke-width="2.4" stroke-dasharray="5 4"/>`;
+const T=(x,y,t,s=12,a='middle')=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="800" text-anchor="${a}">${t}</text>`;
+const F={
+ trap:P('20,80 100,80 80,25 40,25'),
+ rtri:P('30,85 30,15 78,85'),
+ arrowUp:P('60,10 95,45 75,45 75,90 45,90 45,45 25,45'),
+ letF:P('35,10 90,10 90,25 52,25 52,42 80,42 80,57 52,57 52,90 35,90'),
+ para:P('12,80 42,20 108,20 78,80'),
+ heart:`<path d="M60 88 C22 62 10 38 28 22 C42 11 56 18 60 30 C64 18 78 11 92 22 C110 38 98 62 60 88Z" fill="none" stroke="currentColor" stroke-width="2.5"/>`,
+ square:P('25,15 95,15 95,85 25,85'),
+ rect:P('12,28 108,28 108,72 12,72'),
+ iso:P('60,10 95,88 25,88'),
+ equi:P('60,12 104,88 16,88'),
+ letE:P('30,10 90,10 90,26 48,26 48,42 80,42 80,58 48,58 48,74 90,74 90,90 30,90'),
+ arrowR:P('10,40 66,40 66,18 110,50 66,82 66,60 10,60'),
+};
+/* cuboid helper */
+function box(x,y,w,h,dx,dy){const A=[x,y],B=[x+w,y],C=[x+w,y+h],D=[x,y+h],a=[x+dx,y-dy],b=[x+w+dx,y-dy],c=[x+w+dx,y+h-dy],d=[x+dx,y+h-dy];
+ const l=(p,q,dd)=>L(p[0],p[1],q[0],q[1],dd);
+ return l(A,B)+l(B,C)+l(C,D)+l(D,A)+l(A,a)+l(B,b)+l(C,c)+l(a,b)+l(b,c)+l(D,d,1)+l(d,a,1)+l(d,c,1);}
+const SOL={
+ cube:sv(box(22,38,52,52,26,24)),
+ cuboid:sv(box(10,45,72,38,26,20)),
+ cyl:sv(`<ellipse cx="60" cy="20" rx="34" ry="10" fill="none" stroke="currentColor" stroke-width="2.2"/>`+L(26,20,26,80)+L(94,20,94,80)+`<path d="M26 80 A34 10 0 0 0 94 80" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M26 80 A34 10 0 0 1 94 80" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 4"/>`),
+ cone:sv(L(60,8,25,82)+L(60,8,95,82)+`<path d="M25 82 A35 10 0 0 0 95 82" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M25 82 A35 10 0 0 1 95 82" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 4"/>`),
+ pyr:sv(L(15,82,80,82)+L(80,82,106,62)+L(60,10,15,82)+L(60,10,80,82)+L(60,10,106,62)+L(60,10,41,62,1)+L(15,82,41,62,1)+L(41,62,106,62,1)),
+ prism:sv(P('14,88 56,88 35,52')+L(35,52,85,24)+L(56,88,106,60)+L(85,24,106,60)+L(14,88,64,60,1)+L(64,60,106,60,1)+L(64,60,85,24,1)),
+};
+function net(cells){const s=18,xs=cells.map(c=>c[0]),ys=cells.map(c=>c[1]),w=(Math.max(...xs)+1)*s,h=(Math.max(...ys)+1)*s;
+ return sv(cells.map(([x,y])=>`<rect x="${x*s+2}" y="${y*s+2}" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2"/>`).join(''),`0 0 ${w+4} ${h+4}`);}
+
+/* charts */
+function chart(c){
+ const W=c.w||400,H=c.h||260,Lx=c.yl?58:44,R=W-14,Tp=34,B=H-(c.xl?48:30);
+ const sy=v=>B-(v/c.max)*(B-Tp),n=c.x.length,bw=(R-Lx)/n,cx=i=>Lx+bw*(i+.5);
+ let s=`<text x="${(Lx+R)/2}" y="18" font-size="15" font-weight="900" text-anchor="middle">${c.t}</text>`;
+ const mi=c.minor||c.step;
+ for(let v=0;v<=c.max+1e-9;v+=mi){const y=sy(v),mj=Math.abs(v/c.step-Math.round(v/c.step))<1e-9;
+  s+=`<line x1="${Lx-(mj?6:3)}" x2="${Lx}" y1="${y}" y2="${y}" stroke="currentColor" stroke-width="1.5"/>`;
+  if(mj){s+=`<line x1="${Lx}" x2="${R}" y1="${y}" y2="${y}" stroke="currentColor" stroke-opacity=".13"/>`+T(Lx-9,y+4,v,12,'end')}}
+ if(c.guide!==false)c.y.forEach((v,i)=>{if(v>0)s+=`<line x1="${Lx}" x2="${cx(i)}" y1="${sy(v)}" y2="${sy(v)}" stroke="currentColor" stroke-opacity=".55" stroke-dasharray="3 3"/>`});
+ if(c.type==='bar')c.y.forEach((v,i)=>{s+=`<rect x="${cx(i)-bw*.28}" y="${sy(v)}" width="${bw*.56}" height="${B-sy(v)}" fill="#5b6fb8"/>`});
+ else{s+=`<polyline points="${c.y.map((v,i)=>cx(i)+','+sy(v)).join(' ')}" fill="none" stroke="currentColor" stroke-width="2.4"/>`;
+  c.y.forEach((v,i)=>{s+=`<circle cx="${cx(i)}" cy="${sy(v)}" r="4" fill="currentColor"/><line x1="${cx(i)}" x2="${cx(i)}" y1="${B}" y2="${B+5}" stroke="currentColor" stroke-width="1.5"/>`})}
+ c.x.forEach((t,i)=>{s+=T(cx(i),B+19,t,12)});
+ s+=`<line x1="${Lx}" y1="${Tp-6}" x2="${Lx}" y2="${B}" stroke="currentColor" stroke-width="2"/><line x1="${Lx}" y1="${B}" x2="${R}" y2="${B}" stroke="currentColor" stroke-width="2"/>`;
+ if(c.yl)s+=`<text transform="translate(14 ${(Tp+B)/2}) rotate(-90)" font-size="12" font-weight="800" text-anchor="middle">${c.yl}</text>`;
+ if(c.xl)s+=T((Lx+R)/2,H-8,c.xl,12);
+ return `<svg class="fig" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+}
+
+/* ---------- multiplication working ---------- */
+function mulTable(a,b){const ds=String(a).split('').map(Number),n=ds.length;let carry=0,carries=[],res=[],steps=[];
+ for(let i=n-1;i>=0;i--){const v=ds[i]*b+carry,pl=['ones','tens','hundreds','thousands','ten thousands'][n-1-i];
+  steps.push(`<li><b>${pl}:</b> ${ds[i]} × ${b}${carry?` + ${carry} (carried)`:''} = ${v}. Write <b>${v%10}</b>${Math.floor(v/10)?`, carry <b>${Math.floor(v/10)}</b>`:''}.</li>`);
+  carries[i]=carry;res.unshift(v%10);carry=Math.floor(v/10);}
+ if(carry){res.unshift(carry);steps.push(`<li>Nothing left to multiply, so write the carried <b>${carry}</b> in front.</li>`)}
+ const W=Math.max(res.length,n+1),pad=(arr,len)=>Array(len-arr.length).fill('').concat(arr);
+ const cr=pad(ds.map((_,i)=>i<n-1&&carries[i+1]?carries[i+1]:'').concat(['']).slice(1),W);
+ /* carry shown above the digit it is added to */
+ const crow=pad(ds.map((_,i)=>carries[i]||''),W);
+ const row=a=>'<tr>'+a.map(x=>`<td>${x}</td>`).join('')+'</tr>';
+ const t=`<table class="mul"><tr class="cr">${crow.map(x=>`<td>${x}</td>`).join('')}</tr>${row(pad(ds,W))}${row(pad(['×',b],W))}<tr class="rs">${pad(res,W).map(x=>`<td>${x}</td>`).join('')}</tr></table>`;
+ return {t,steps:`<ol>${steps.join('')}</ol>`,v:a*b};}
+function mulEx(a,b){const m=mulTable(a,b);return `<p>Line up the numbers and multiply each digit by <b>${b}</b>, starting from the ones. Small red numbers are the carries.</p>${m.t}${m.steps}<p>So ${a} × ${b} = <b>${m.v}</b>.</p><p>Check: ${a} is about ${Math.round(a/1000)*1000}, and ${Math.round(a/1000)*1000} × ${b} = ${Math.round(a/1000)*1000*b}, which is close to ${m.v}. ✓</p>`;}
+function tensEx(x,y){/* y is a multiple of 10 */const t=y/10,m=mulTable(x,t);
+ return `<p>${y} = ${t} × 10, so ${x} × ${y} = ${x} × ${t} × 10.</p><p><b>Step 1:</b> work out ${x} × ${t}.</p>${m.t}${m.steps}<p><b>Step 2:</b> multiply by 10 by adding a zero: ${m.v} × 10 = <b>${m.v*10}</b>.</p>`;}
+
+const mir=(l,R,C)=>([r,c])=>l.t==='v'?[r,2*l.at-1-c]:l.t==='h'?[2*l.at-1-r,c]:l.t==='d'?[c,r]:[R-1-c,C-1-r];
+const k=([r,c])=>r+','+c;
+function gridTarget(G){const m=mir(G.line,G.rows,G.cols),s=new Set(G.given.map(k));G.given.forEach(p=>s.add(k(m(p))));return s;}
+/* ---------- questions ---------- */
+const SECS=[
+ {id:'symA',name:'Symmetry A',sub:'Ch 14 · identifying symmetric figures and lines of symmetry'},
+ {id:'symB',name:'Symmetry B',sub:'Ch 14 · completing symmetric figures on square grids'},
+ {id:'tabA',name:'Tables A',sub:'Ch 4 · reading tables and bar graphs'},
+ {id:'lineB',name:'Line graphs B',sub:'Ch 4 · reading line graphs'},
+];
+const Q=[],cnt={};
+const add=(sec,o)=>{cnt[sec]=(cnt[sec]||0)+1;Q.push(Object.assign({sec,id:sec+cnt[sec]},o))};
+const YN=['Yes','No'];
+
+/* ===== SYMMETRY ===== */
+add('sym',{type:'multi',q:'Tick (✓) the symmetric figures.<small>Tick all that are symmetric.</small>',
+ opts:[['A','trap'],['B','rtri'],['C','arrowUp'],['D','letF'],['E','para'],['F','heart']].map(([t,k])=>({id:t,t,svg:sv(F[k])})),ans:['A','C','F'],
+ ex:`<p>A figure is <b>symmetric</b> if you can fold it along a line so that the two halves <b>fit exactly</b> on top of each other.</p><ul><li><b>A</b> (trapezium), <b>C</b> (arrow) and <b>F</b> (heart) can each be folded down the middle, so they are symmetric ✓</li><li><b>B</b> (triangle with different sides) and <b>D</b> (letter F) cannot be folded so both halves match.</li><li><b>E</b> (parallelogram) is a trap! You can cut it into two equal parts, but when you fold it the halves lean the opposite way and do <b>not</b> fit exactly.</li></ul>`});
+add('sym',{type:'multi',q:'Tick (✓) the figures where the dotted line <b>is</b> a line of symmetry.',
+ opts:[
+  {id:'A',t:'A',svg:sv(F.square+DL(18,92,102,8))},
+  {id:'B',t:'B',svg:sv(F.rect+DL(6,78,114,22))},
+  {id:'C',t:'C',svg:sv(F.iso+DL(60,4,60,96))},
+  {id:'D',t:'D',svg:sv(F.para+DL(4,50,116,50))},
+  {id:'E',t:'E',svg:sv(F.letE+DL(18,50,102,50))},
+  {id:'F',t:'F',svg:sv(F.arrowR+DL(60,6,60,94))}],ans:['A','C','E'],
+ ex:`<p>Imagine folding along the dotted line. Do the two sides land exactly on top of each other?</p><ul><li><b>A</b> Square, fold corner to corner: the halves match ✓</li><li><b>B</b> Rectangle, fold corner to corner: the corners stick out, so they do <b>not</b> match ✗ (try it with a sheet of paper!)</li><li><b>C</b> Triangle with two equal sides, fold down the middle ✓</li><li><b>D</b> Parallelogram: two equal parts, but they do not fit when folded ✗</li><li><b>E</b> Letter E, fold across the middle: top arm lands on bottom arm ✓</li><li><b>F</b> Arrow: the left side is the tail and the right side is the head, so they are different ✗</li></ul>`});
+add('sym',{type:'fill',figs:true,q:'How many lines of symmetry does each figure have?',
+ blanks:[[F.square,'4'],[F.rect,'2'],[F.equi,'3'],[F.iso,'1'],[F.para,'0']].map(([f,a])=>({fig:sv(f),ch:['0','1','2','3','4'],a:[a],post:'line(s)'})),
+ ex:`<ul><li><b>Square: 4</b> lines (up-down, across, and both diagonals).</li><li><b>Rectangle: 2</b> lines (up-down and across). The diagonals are <b>not</b> lines of symmetry.</li><li><b>Equilateral triangle</b> (3 equal sides): <b>3</b> lines, from each corner to the middle of the opposite side.</li><li><b>Triangle with 2 equal sides: 1</b> line, from the top corner straight down.</li><li><b>Parallelogram: 0</b> lines. It is non-symmetric.</li></ul>`});
+add('sym',{type:'fill',q:'Figure PQRS has four equal sides.',
+ fig:sv(P('10,50 60,10 110,50 60,90')+L(10,50,110,50)+L(60,10,60,90)+T(4,54,'P',11,'end')+T(60,7,'Q',11)+T(116,54,'R',11,'start')+T(60,99,'S',11),'-8 -6 136 112'),
+ blanks:[{pre:'(a) Is PR a line of symmetry?',ch:YN,a:['Yes']},{pre:'(b) Is QS a line of symmetry?',ch:YN,a:['Yes']}],
+ ex:`<p>A figure with 4 equal sides like this one is a <b>rhombus</b>.</p><ul><li>Fold along <b>PR</b>: Q lands exactly on S, because PQ = PS and RQ = RS. So PR <b>is</b> a line of symmetry.</li><li>Fold along <b>QS</b>: P lands exactly on R. So QS <b>is</b> a line of symmetry too.</li></ul><p>Both answers are <b>Yes</b>.</p>`});
+add('sym',{type:'mc',q:'ABCD is a rectangle that is <b>not</b> a square. Is the diagonal AC a line of symmetry?',
+ fig:sv(F.rect+DL(12,28,108,72)+T(8,26,'A',11,'end')+T(112,26,'B',11,'start')+T(112,82,'C',11,'start')+T(8,82,'D',11,'end'),'-6 10 132 82'),
+ opts:[{id:'y',t:'Yes'},{id:'n',t:'No'}],ans:'n',
+ ex:`<p><b>No.</b> If you fold the rectangle along AC, corner B does <b>not</b> land on corner D. The long side would land on the short side, so parts stick out.</p><p>Only a <b>square</b> has its diagonals as lines of symmetry. A rectangle has just 2 lines: straight up-down and straight across the middle.</p>`});
+add('sym',{type:'mc',q:'Which triangle has a line of symmetry?',
+ fig:sv(P('10,90 60,90 35,30')+T(35,104,'8 cm',10)+T(14,58,'5 cm',10,'end')+T(56,58,'5 cm',10,'start')+T(35,120,'A',13)
+  +P('100,90 150,90 100,50')+T(125,104,'4 cm',10)+T(96,72,'3 cm',10,'end')+T(130,64,'5 cm',10,'start')+T(125,120,'B',13)
+  +P('180,90 245,90 200,38')+T(212,104,'9 cm',10)+T(184,62,'6 cm',10,'end')+T(230,60,'7 cm',10,'start')+T(212,120,'C',13),'-20 20 290 108'),
+ opts:[{id:'A',t:'Triangle A'},{id:'B',t:'Triangle B'},{id:'C',t:'Triangle C'}],ans:'A',
+ ex:`<p>A triangle has a line of symmetry only if <b>two of its sides are equal</b>.</p><ul><li><b>Triangle A</b> has sides 5 cm, 5 cm and 8 cm. Two sides are equal, so a line from the top corner to the middle of the 8 cm side is a line of symmetry ✓</li><li>Triangle B (3, 4, 5 cm) and Triangle C (6, 7, 9 cm) have all sides different, so they have no line of symmetry.</li></ul>`});
+add('sym',{type:'mc',q:'Ben says: “The dotted line is a line of symmetry because it divides the figure into two equal parts.” Do you agree with Ben?',
+ fig:sv(F.para+DL(4,50,116,50)),
+ opts:[{id:'a',t:'Yes, two equal parts means it is a line of symmetry.'},{id:'b',t:'No, the two halves must fit exactly when folded along the line.'},{id:'c',t:'Yes, because the figure has four sides.'}],ans:'b',
+ ex:`<p><b>I do not agree with Ben.</b></p><p>If the figure is <b>cut</b> along the dotted line, there are two equal parts. But when the figure is <b>folded</b> along the dotted line, the two halves do <b>not fit exactly</b>. They lean in opposite directions.</p><p>So the dotted line is <b>not</b> a line of symmetry. Remember: “equal parts” is not enough. The halves must <b>fit exactly when folded</b>.</p>`});
+add('sym',{type:'fill',q:'Fill in the blanks.',
+ blanks:[{pre:'(a) When a symmetric figure is folded along its line of symmetry, the two halves',ch:['fit exactly','do not match','become bigger'],a:['fit exactly'],post:'.'},
+  {pre:'(b) A',ch:['symmetric','non-symmetric'],a:['non-symmetric'],post:'figure does not have a line of symmetry.'},
+  {pre:'(c) Some figures have',ch:['more','fewer'],a:['more'],post:'than one line of symmetry.'},
+  {pre:'(d) A square has',ch:['1','2','4'],a:['4'],post:'lines of symmetry.'}],
+ ex:`<ol type="a"><li>Folded along the line of symmetry, the two halves <b>fit exactly</b>.</li><li>A <b>non-symmetric</b> figure has <b>no</b> line of symmetry. (A <i>symmetric</i> figure has at least one.)</li><li>Some figures have <b>more</b> than one line of symmetry, for example a square or a rectangle.</li><li>A square has <b>4</b> lines of symmetry.</li></ol>`});
+add('sym',{type:'multi',q:'Which letters have a <b>vertical</b> (up–down) line of symmetry? Tick all.',
+ opts:'AFHJMRTS'.split('').map(l=>({id:l,t:l,big:1})),ans:['A','H','M','T'],
+ ex:`<p>Draw an imaginary line straight down the middle of each letter.</p><ul><li><b>A, H, M, T</b>: the left half is a mirror image of the right half ✓</li><li><b>F, J, R</b>: the two sides are different.</li><li><b>S</b>: it looks balanced, but folding it never makes the halves match. It only looks the same when you <i>turn</i> it upside down, which is not line symmetry.</li></ul>`});
+/* grids: given cells, line, size */
+const g=(rows,cols,line,given)=>({rows,cols,line,given});
+add('sym',{type:'grid',q:'The dotted line is a line of symmetry. Shade squares to complete the symmetric figure.<small>Tap a square to shade it. Tap again to remove.</small>',
+ grid:g(8,8,{t:'v',at:4},[[0,3],[1,2],[1,3],[2,1],[2,2],[2,3],[3,1],[3,3],[4,1],[4,2],[4,3],[5,0],[5,1],[5,3],[6,0],[6,3]])});
+add('sym',{type:'grid',q:'The dotted line is a line of symmetry. Shade squares to complete the symmetric figure.',
+ grid:g(8,7,{t:'h',at:4},[[0,0],[0,1],[0,5],[0,6],[1,1],[1,2],[1,4],[1,5],[2,2],[2,3],[2,4],[3,3]])});
+add('sym',{type:'grid',q:'The slanted dotted line is a line of symmetry. Shade squares to complete the figure.',
+ grid:g(6,6,{t:'d'},[[0,0],[0,2],[0,3],[1,1],[1,4],[2,5],[3,4]])});
+add('sym',{type:'grid',q:'Shade exactly <b>4</b> squares to make the figure symmetric about the dotted line.',
+ grid:(()=>{const half=[[0,1],[1,0],[1,2],[2,3],[3,1],[3,2],[4,0],[5,2],[5,3]],full=half.concat(half.map(([r,c])=>[r,7-c])),rm=['0,6','2,4','3,6','5,5'];return g(6,8,{t:'v',at:4},full.filter(([r,c])=>!rm.includes(r+','+c)))})()});
+add('sym',{type:'grid',q:'The slanted dotted line is a line of symmetry. Shade squares to complete the figure.',
+ grid:g(6,6,{t:'a'},[[0,0],[0,1],[1,0],[2,2],[1,3],[0,4],[0,5],[3,2]])});
+add('sym',{type:'grid',q:'Shade the <b>smallest number</b> of squares needed to make the square symmetric about the vertical dotted line.',
+ grid:g(4,4,{t:'v',at:2},[[0,0],[1,0],[2,1],[2,2]])});
+add('sym',{type:'mc',q:'Which square must be shaded so that the figure is symmetric about the dotted line?',
+ grid:{rows:5,cols:6,line:{t:'v',at:3},given:[[0,1],[1,0],[1,1],[1,2],[2,2],[3,0],[3,1],[4,2],[0,4],[1,5],[1,3],[2,3],[3,5],[3,4],[4,3]],labels:{'1,4':'K','0,5':'L','2,4':'M','4,5':'N'}},
+ opts:['K','L','M','N'].map(x=>({id:x,t:x})),ans:'K',
+ ex:`<p>Check each shaded square on the left and look for its partner on the right: <b>same row, same distance from the line</b>.</p><p>In the 2nd row, the left side has a shaded square that is the 2nd square from the line, but its partner (the 2nd square from the line on the right) on the right is empty. That empty square is <b>K</b>.</p><p>L, M and N have <b>unshaded</b> partners on the left, so shading any of them would make the figure non-symmetric.</p>`});
+
+/* ===== TABLES & GRAPHS ===== */
+const g1=chart({type:'bar',t:'Favourite Sports',x:['Football','Swimming','Badminton','Basketball'],y:[30,15,20,10],max:40,step:10,minor:5,yl:'Number of Pupils',xl:'Sport'});
+const sports=['Football','Swimming','Badminton','Basketball'];
+add('graph',{type:'table',calc:1,q:'The bar graph shows the favourite sports of some pupils. Complete the table.',fig:g1,
+ table:{head:['','Football','Swimming','Badminton','Basketball','Total'],rows:[['Girls','12',{a:['8']},'11',{a:['4']},{a:['35']}],['Boys',{a:['18']},'7',{a:['9']},'6',{a:['40']}],['Total',{a:['30']},'15',{a:['20']},'10',{a:['75']}]]},
+ ex:`<p><b>Step 1: read the bars.</b> Football = 30, Badminton = 20 (Swimming 15 and Basketball 10 are given).</p><p><b>Step 2: find the missing numbers.</b> Girls + Boys = Total.</p><ul><li>Boys, Football: 30 − 12 = <b>18</b></li><li>Girls, Swimming: 15 − 7 = <b>8</b></li><li>Boys, Badminton: 20 − 11 = <b>9</b></li><li>Girls, Basketball: 10 − 6 = <b>4</b></li></ul><p><b>Step 3: totals.</b></p><ul><li>Girls: 12 + 8 + 11 + 4 = <b>35</b></li><li>Boys: 18 + 7 + 9 + 6 = <b>40</b></li><li>All pupils: 35 + 40 = <b>75</b>. Check: 30 + 15 + 20 + 10 = 75 ✓</li></ul>`});
+add('graph',{type:'fill',calc:1,q:'Use the bar graph and the table from the last question.',fig:g1,
+ blanks:[{pre:'(a) The most popular sport is',ch:sports,a:['Football'],post:'.'},{pre:'(b)',a:['10'],post:'more pupils like badminton than basketball.'},{pre:'(c) The number of boys who like football (18) is',a:['3'],post:'times the number of boys who like basketball (6).'}],
+ ex:`<ol type="a"><li>The tallest bar is <b>Football</b> (30 pupils).</li><li>Badminton 20 − Basketball 10 = <b>10</b>.</li><li>18 ÷ 6 = <b>3</b>, so it is 3 times. (Check: 6 × 3 = 18 ✓)</li></ol>`});
+const farm={head:['','Red Farm','Blue Farm','Green Farm','Pine Farm','Total'],rows:[['Chickens','6','14','9',{a:['4']},{a:['33']}],['Goats','10','8','16',{a:['12']},{a:['46']}],['Total','16','22','25','16',{a:['79']}]]};
+add('graph',{type:'table',calc:1,q:'The table shows the number of animals on four farms. On Pine Farm, there are <b>3 times as many goats as chickens</b>. Complete the table.',
+ table:farm,
+ ex:`<p><b>Pine Farm:</b> total = 16 animals. Goats are 3 times the chickens.</p><p>Chickens = 1 unit, Goats = 3 units → 4 units = 16, so 1 unit = 16 ÷ 4 = 4.</p><ul><li>Chickens = <b>4</b>, Goats = 3 × 4 = <b>12</b> (check 4 + 12 = 16 ✓)</li><li>Total chickens: 6 + 14 + 9 + 4 = <b>33</b></li><li>Total goats: 10 + 8 + 16 + 12 = <b>46</b></li><li>All animals: 33 + 46 = <b>79</b>. Check: 16 + 22 + 25 + 16 = 79 ✓</li></ul>`});
+const farmFig=`<div class="scroll"><table class="tb"><tr>${farm.head.map(h=>`<th>${h}</th>`).join('')}</tr>${[['Chickens',6,14,9,4,33],['Goats',10,8,16,12,46],['Total',16,22,25,16,79]].map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('')}</table></div>`;
+add('graph',{type:'fill',calc:1,q:'Use the completed farm table. A chicken has 2 legs. A goat has 4 legs.',fig:farmFig,
+ blanks:[{pre:'(a) The chickens on Blue Farm have',a:['28'],post:'legs altogether.'},{pre:'(b) All the animals on Red Farm have',a:['52'],post:'legs altogether.'},{pre:'(c) All the goats on the four farms have',a:['184'],post:'legs.'}],
+ ex:`<ol type="a"><li>Blue Farm has 14 chickens: 14 × 2 = <b>28</b> legs.</li><li>Red Farm: 6 chickens × 2 = 12 legs, and 10 goats × 4 = 40 legs. 12 + 40 = <b>52</b> legs. (Be careful: chickens and goats have different numbers of legs!)</li><li>There are 46 goats: 46 × 4 = <b>184</b> legs. (40 × 4 = 160, 6 × 4 = 24, 160 + 24 = 184)</li></ol>`});
+const TFC=['True','False','Cannot tell'];
+add('graph',{type:'fill',q:'Use the completed farm table. Choose <b>True</b>, <b>False</b> or <b>Cannot tell</b>.',fig:farmFig,
+ blanks:[{pre:'(a) There are more goats than chickens on the four farms altogether.',ch:TFC,a:['True']},{pre:'(b) Green Farm has twice as many goats as Blue Farm.',ch:TFC,a:['True']},{pre:'(c) Blue Farm has twice as many chickens as goats.',ch:TFC,a:['False']},{pre:'(d) The goats on Red Farm are heavier than the goats on Blue Farm.',ch:TFC,a:['Cannot tell']}],
+ ex:`<ol type="a"><li>Goats 46, chickens 33. 46 is more, so <b>True</b>.</li><li>Green 16 goats, Blue 8 goats. 8 × 2 = 16, so <b>True</b>.</li><li>Blue Farm: 14 chickens, 8 goats. Twice 8 is 16, not 14, so <b>False</b>.</li><li>The table shows <i>how many</i> animals, not how heavy they are, so we <b>cannot tell</b>.</li></ol><p>Tip: choose “Cannot tell” when the table or graph does not give that information.</p>`});
+const tm=['8 am','9 am','10 am','11 am','12 pm'];
+const gCars=chart({type:'line',t:'Cars in a Car Park',x:tm,y:[50,200,350,350,600],max:700,step:100,minor:50,yl:'Number of Cars',xl:'Time'});
+add('graph',{type:'fill',calc:1,q:'The line graph shows the number of cars in a car park from 8 am to 12 pm.',fig:gCars,
+ blanks:[{pre:'(a) There were',a:['200'],post:'cars at 9 am.'},{pre:'(b) The number of cars stayed the same from',ch:tm},{pre:'to',ch:tm,post:'.'},{pre:'(c) There were the most cars at',ch:tm,a:['12 pm'],post:'.'},{pre:'(d) There were',a:['400'],post:'more cars at 12 pm than at 9 am.'}].map((b,i)=>i===1?{...b,a:['10 am']}:i===2?{...b,a:['11 am']}:b),
+ ex:`<ol type="a"><li>Go up from 9 am to the dot, then across to the axis: <b>200</b>.</li><li>The line is <b>flat</b> from <b>10 am to 11 am</b> (350 both times), so the number stayed the same.</li><li>The highest dot is at <b>12 pm</b> (600 cars).</li><li>600 − 200 = <b>400</b> more cars.</li></ol>`});
+add('graph',{type:'fill',q:'Look at the car park graph again. During which 1-hour period was the <b>increase</b> in the number of cars the greatest?',fig:gCars,
+ blanks:[{pre:'From',ch:tm,a:['11 am']},{pre:'to',ch:tm,a:['12 pm']}],
+ ex:`<p>Work out the change for each hour:</p><ul><li>8 am → 9 am: 200 − 50 = 150</li><li>9 am → 10 am: 350 − 200 = 150</li><li>10 am → 11 am: 0 (flat)</li><li>11 am → 12 pm: 600 − 350 = <b>250</b> ← greatest</li></ul><p>Shortcut: the <b>steepest</b> part of the line going up shows the greatest increase.</p>`});
+const mo=['Jan','Feb','Mar','Apr','May','Jun'];
+const gSav=chart({type:'line',t:'Mia’s Savings',x:mo,y:[150,250,400,300,350,550],max:600,step:100,minor:50,yl:'Amount ($)',xl:'Month'});
+add('graph',{type:'fill',calc:1,q:'The line graph shows Mia’s savings over six months.',fig:gSav,
+ blanks:[{pre:'(a) Mia had $',a:['250'],post:'in February.'},{pre:'(b) Mia had the most savings in',ch:mo,a:['Jun'],post:'.'},{pre:'(c) Her savings increased the least from',ch:mo,a:['Apr']},{pre:'to',ch:mo,a:['May'],post:'.'},{pre:'(d) Her savings increased by $',a:['150'],post:'from January to April.'}],
+ ex:`<ol type="a"><li>February dot is at <b>$250</b>.</li><li>The <b>highest</b> dot is <b>June ($550)</b>. March ($400) is a peak, but June is higher. Always look for the highest point on the whole graph!</li><li>Increases: Jan→Feb +100, Feb→Mar +150, Apr→May +50, May→Jun +200. (Mar→Apr goes <i>down</i>, so it is not an increase.) The smallest increase is <b>Apr to May</b> (+50).</li><li>April $300 − January $150 = <b>$150</b>.</li></ol>`});
+const ID=['increase','decrease'];
+add('graph',{type:'fill',q:'Look at Mia’s savings graph. Did her savings increase or decrease?',fig:gSav,
+ blanks:[{pre:'From Feb to Mar:',ch:ID,a:['increase']},{pre:'From Mar to Apr:',ch:ID,a:['decrease']},{pre:'From Apr to May:',ch:ID,a:['increase']}],
+ ex:`<ul><li>Feb $250 → Mar $400: line goes <b>up</b> = increase.</li><li>Mar $400 → Apr $300: line goes <b>down</b> = decrease.</li><li>Apr $300 → May $350: line goes <b>up</b> = increase.</li></ul>`});
+const tt=['13 00','13 10','13 20','13 30','13 40','13 50','14 00'];
+const gTemp=chart({type:'line',t:'Temperature of Water',x:tt,y:[90,80,65,55,45,40,30],max:100,step:10,minor:5,yl:'Temperature (°C)',xl:'Time'});
+add('graph',{type:'fill',calc:1,q:'The line graph shows the temperature of a cup of hot water left to cool from 13 00 to 14 00.',fig:gTemp,
+ blanks:[{pre:'(a) The temperature at 13 30 was',a:['55'],post:'°C.'},{pre:'(b) The temperature dropped by',a:['25'],post:'°C in the first 20 minutes.'},{pre:'(c) The greatest drop in a 10-minute period was from',ch:tt,a:['13 10']},{pre:'to',ch:tt,a:['13 20'],post:'.'},{pre:'(d) The temperature was half of its 13 00 temperature at',ch:tt,a:['13 40'],post:'.'}],
+ ex:`<ol type="a"><li>At 13 30 the dot is at <b>55°C</b>.</li><li>First 20 minutes: 13 00 → 13 20. 90 − 65 = <b>25°C</b>.</li><li>Drops: 10, <b>15</b>, 10, 10, 5, 10. The biggest is <b>13 10 to 13 20</b> (80 → 65). It is the steepest part of the line.</li><li>At 13 00 it was 90°C. Half of 90 = 45. The graph shows 45°C at <b>13 40</b>.</li></ol>`});
+add('graph',{type:'fill',q:'Look at the temperature graph. Choose <b>True</b>, <b>False</b> or <b>Cannot tell</b>.',fig:gTemp,
+ blanks:[{pre:'(a) The temperature dropped by 60°C over the 1-hour period.',ch:TFC,a:['True']},{pre:'(b) The water will be 20°C at 14 10.',ch:TFC,a:['Cannot tell']},{pre:'(c) The temperature went up between 13 40 and 13 50.',ch:TFC,a:['False']}],
+ ex:`<ol type="a"><li>90 − 30 = 60°C, so <b>True</b>.</li><li>The graph stops at 14 00. We do not know what happens after that, so we <b>cannot tell</b>.</li><li>It went from 45°C to 40°C. That is <b>down</b>, so <b>False</b>.</li></ol>`});
+const dy=['Mon','Tue','Wed','Thu','Fri'],pv=[30,45,40,25,50];
+const mini=(y)=>chart({type:'line',t:'Buns Sold',x:dy,y,max:60,step:10,minor:5,w:260,h:190});
+add('graph',{type:'mc',q:'The bar graph shows the number of buns sold from Monday to Friday. Which line graph shows the same data?',
+ fig:chart({type:'bar',t:'Buns Sold',x:dy,y:pv,max:60,step:10,minor:5,yl:'Number of Buns',xl:'Day'}),
+ opts:[{id:'A',t:'Graph A',svg:mini([30,40,45,25,50])},{id:'B',t:'Graph B',svg:mini([45,30,40,25,50])},{id:'C',t:'Graph C',svg:mini(pv)},{id:'D',t:'Graph D',svg:mini([30,45,40,35,50])}],ans:'C',
+ ex:`<p>Read the bar graph first: Mon 30, Tue 45, Wed 40, Thu 25, Fri 50.</p><ul><li>Graph A swaps Tue and Wed (40, 45) ✗</li><li>Graph B swaps Mon and Tue (45, 30) ✗</li><li><b>Graph C</b>: 30, 45, 40, 25, 50 ✓</li><li>Graph D has Thu = 35 instead of 25 ✗</li></ul><p>Tip: check every day, not just the first and last.</p>`});
+const th=['8 am','9 am','10 am','11 am','12 pm','1 pm','2 pm'];
+add('graph',{type:'fill',calc:1,q:'A tank was completely filled with water at 8 am. Later, the tank cracked and water leaked out. The graph shows the volume of water in the tank.',
+ fig:chart({type:'line',t:'Water in a Tank',x:th,y:[24,24,24,18,12,6,0],max:30,step:5,minor:1,yl:'Volume (ℓ)',xl:'Time'}),
+ blanks:[{pre:'(a) The tank holds',a:['24'],post:'ℓ when full.'},{pre:'(b) The tank cracked at',ch:th,a:['10 am'],post:'.'},{pre:'(c) The tank was empty at',ch:th,a:['2 pm'],post:'.'},{pre:'(d) It took',a:['4'],post:'hours to drain the tank.'}],
+ ex:`<ol type="a"><li>At 8 am the tank was full: <b>24 ℓ</b>.</li><li>The line is flat until <b>10 am</b>, then starts going down. So the crack happened at 10 am.</li><li>The volume reaches 0 at <b>2 pm</b>.</li><li>From 10 am to 2 pm: 10→11, 11→12, 12→1, 1→2 = <b>4 hours</b>.</li></ol>`});
+add('graph',{type:'table',calc:1,q:'The table shows the number of people who visited a zoo over four days. Use the clues to complete the table.',
+ clues:['The zoo is closed on Mondays.','On Friday, there are twice as many adults as children.','The number of children on Saturday is 80 more than on Friday.','The number of adults on Saturday is 45 more than on Sunday.'],
+ table:{head:['','Fri','Sat','Sun','Mon','Total'],rows:[['Children',{a:['100']},{a:['180']},'150',{a:['0']},{a:['430']}],['Adults',{a:['200']},{a:['275']},'230',{a:['0']},{a:['705']}],['Total','300',{a:['455']},{a:['380']},{a:['0']},{a:['1135']}]]},
+ ex:`<ol><li><b>Monday</b>: closed, so 0 children, 0 adults, total 0.</li><li><b>Friday</b>: total 300. Adults are twice the children → children 1 unit, adults 2 units, 3 units = 300, 1 unit = 100. Children <b>100</b>, adults <b>200</b>.</li><li><b>Saturday children</b>: 100 + 80 = <b>180</b>.</li><li><b>Saturday adults</b>: Sunday adults 230 + 45 = <b>275</b>.</li><li><b>Day totals</b>: Saturday 180 + 275 = <b>455</b>; Sunday 150 + 230 = <b>380</b>.</li><li><b>Row totals</b>: children 100 + 180 + 150 + 0 = <b>430</b>; adults 200 + 275 + 230 + 0 = <b>705</b>.</li><li><b>Grand total</b>: 430 + 705 = <b>1135</b>. Check: 300 + 455 + 380 + 0 = 1135 ✓</li></ol>`});
+
+/* ===== EXTRA SYMMETRY (17-20) ===== */
+add('sym',{type:'grid',q:'The dotted line is a line of symmetry. Shade squares to complete the symmetric figure.',
+ grid:g(7,6,{t:'v',at:3},[[0,2],[1,1],[1,2],[2,0],[2,2],[3,1],[3,2],[4,2],[5,0],[5,1],[5,2],[6,2]])});
+add('sym',{type:'grid',q:'Shade exactly <b>3</b> squares to make the figure symmetric about the slanted dotted line.',
+ grid:(()=>{const half=[[0,2],[0,5],[1,3],[2,4],[2,6],[3,5],[1,1],[4,4]],full=half.concat(half.map(([r,c])=>[c,r])),rm=['5,0','4,2','5,3'];return g(7,7,{t:'d'},full.filter(([r,c])=>!rm.includes(r+','+c)))})()});
+add('sym',{type:'mc',q:'Which figure has <b>exactly 2</b> lines of symmetry?',
+ opts:[{id:'A',t:'A',svg:sv(F.square)},{id:'B',t:'B',svg:sv(F.rect)},{id:'C',t:'C',svg:sv(F.equi)},{id:'D',t:'D',svg:sv(F.iso)}],ans:'B',
+ ex:`<ul><li>A Square: 4 lines.</li><li><b>B Rectangle: 2 lines</b> (up–down and across the middle) ✓</li><li>C Triangle with 3 equal sides: 3 lines.</li><li>D Triangle with 2 equal sides: 1 line.</li></ul><p>Remember: a rectangle's diagonals are <b>not</b> lines of symmetry.</p>`});
+add('sym',{type:'multi',q:'Tick (✓) the symmetric figures.',
+ opts:[
+  {id:'A',t:'A',svg:sv(P('102,50 81,86 39,86 18,50 39,14 81,14'))},
+  {id:'B',t:'B',svg:sv(`<ellipse cx="60" cy="50" rx="45" ry="28" fill="none" stroke="currentColor" stroke-width="2.5"/>`)},
+  {id:'C',t:'C',svg:sv(P('30,10 50,10 50,72 95,72 95,90 30,90'))},
+  {id:'D',t:'D',svg:sv(P('65,8 30,55 58,55 45,92 92,40 64,40 80,8'))},
+  {id:'E',t:'E',svg:sv(P('45,10 75,10 75,35 100,35 100,65 75,65 75,90 45,90 45,65 20,65 20,35 45,35'))},
+  {id:'F',t:'F',svg:sv(P('20,85 100,85 100,20 50,20'))}],ans:['A','B','E'],
+ ex:`<ul><li><b>A</b> Hexagon with equal sides: symmetric ✓ (it has many lines!)</li><li><b>B</b> Oval: fold up–down or across, the halves match ✓</li><li><b>C</b> L-shape: no fold makes the halves match ✗</li><li><b>D</b> Lightning bolt: the top and bottom are different ✗</li><li><b>E</b> Plus sign: symmetric ✓ (4 lines)</li><li><b>F</b> This shape has one slanted side and one straight side, so the two halves never match ✗</li></ul>`});
+
+/* ===== EXTRA GRAPHS (15-20) ===== */
+const wd=['Mon','Tue','Wed','Thu','Fri'];
+add('graph',{type:'fill',calc:1,q:'The bar graph shows the number of books borrowed from a library from Monday to Friday.',
+ fig:chart({type:'bar',t:'Books Borrowed',x:wd,y:[25,40,35,20,45],max:50,step:10,minor:5,yl:'Number of Books',xl:'Day'}),
+ blanks:[{pre:'(a)',a:['40'],post:'books were borrowed on Tuesday.'},{pre:'(b) The fewest books were borrowed on',ch:wd,a:['Thu'],post:'.'},{pre:'(c)',a:['25'],post:'more books were borrowed on Friday than on Thursday.'},{pre:'(d)',a:['165'],post:'books were borrowed altogether.'}],
+ ex:`<ol type="a"><li>The Tuesday bar reaches <b>40</b>.</li><li>The shortest bar is <b>Thursday</b> (20).</li><li>45 − 20 = <b>25</b>.</li><li>25 + 40 + 35 + 20 + 45 = <b>165</b>. (25 + 35 = 60, 40 + 20 = 60, 60 + 60 + 45 = 165)</li></ol>`});
+add('graph',{type:'table',calc:1,q:'The table shows how Primary 4 pupils go to school. In Class 4D, <b>twice as many pupils take the bus as walk</b>. Complete the table.',
+ table:{head:['','4A','4B','4C','4D','Total'],rows:[['Walk','14',{a:['15']},'9','16',{a:['54']}],['Bus','18','12',{a:['15']},{a:['32']},{a:['77']}],['Total','32','27','24',{a:['48']},{a:['131']}]]},
+ ex:`<ul><li>4B walk: 27 − 12 = <b>15</b></li><li>4C bus: 24 − 9 = <b>15</b></li><li>4D bus: twice 16 = 16 × 2 = <b>32</b>; 4D total: 16 + 32 = <b>48</b></li><li>Walk total: 14 + 15 + 9 + 16 = <b>54</b></li><li>Bus total: 18 + 12 + 15 + 32 = <b>77</b></li><li>Grand total: 54 + 77 = <b>131</b>. Check: 32 + 27 + 24 + 48 = 131 ✓</li></ul>`});
+const wk=['Week 1','Week 2','Week 3','Week 4','Week 5','Week 6'];
+const gPlant=chart({type:'line',t:'Height of a Plant',x:['Wk 1','Wk 2','Wk 3','Wk 4','Wk 5','Wk 6'],y:[2,4,7,7,12,15],max:16,step:2,minor:1,yl:'Height (cm)',xl:'Week'});
+add('graph',{type:'fill',calc:1,q:'The line graph shows the height of a plant over six weeks.',fig:gPlant,
+ blanks:[{pre:'(a) The plant was',a:['7'],post:'cm tall in Week 3.'},{pre:'(b) The plant did not grow from',ch:wk,a:['Week 3']},{pre:'to',ch:wk,a:['Week 4'],post:'.'},{pre:'(c) The plant grew the most from',ch:wk,a:['Week 4']},{pre:'to',ch:wk,a:['Week 5'],post:'.'},{pre:'(d) The plant grew',a:['13'],post:'cm from Week 1 to Week 6.'}],
+ ex:`<ol type="a"><li>Week 3 dot is at <b>7 cm</b>.</li><li>The line is <b>flat</b> from Week 3 to Week 4 (7 cm both weeks), so it did not grow.</li><li>Growth each week: +2, +3, 0, <b>+5</b>, +3. The most is <b>Week 4 to Week 5</b> (7 → 12). It is the steepest part.</li><li>15 − 2 = <b>13 cm</b>.</li></ol>`});
+add('graph',{type:'fill',q:'Look at the plant graph. Choose <b>True</b>, <b>False</b> or <b>Cannot tell</b>.',fig:gPlant,
+ blanks:[{pre:'(a) The plant grew every week.',ch:TFC,a:['False']},{pre:'(b) The height in Week 5 is 3 times the height in Week 2.',ch:TFC,a:['True']},{pre:'(c) The plant will be 18 cm tall in Week 7.',ch:TFC,a:['Cannot tell']}],
+ ex:`<ol type="a"><li>From Week 3 to Week 4 it stayed at 7 cm, so it did <b>not</b> grow every week: <b>False</b>.</li><li>Week 2 = 4 cm, Week 5 = 12 cm. 4 × 3 = 12, so <b>True</b>.</li><li>The graph stops at Week 6, so we <b>cannot tell</b>.</li></ol>`});
+const dd=['Mon','Tue','Wed','Thu','Fri','Sat'];
+const gUmb=chart({type:'line',t:'Umbrellas Sold',x:dd,y:[15,20,30,25,25,40],max:45,step:5,minor:1,yl:'Number of Umbrellas',xl:'Day'});
+add('graph',{type:'fill',calc:1,q:'The line graph shows the number of umbrellas a shop sold from Monday to Saturday.',fig:gUmb,
+ blanks:[{pre:'(a) The most umbrellas were sold on',ch:dd,a:['Sat'],post:'.'},{pre:'(b) The same number of umbrellas were sold on',ch:dd,a:['Thu']},{pre:'and',ch:dd,a:['Fri'],post:'.'},{pre:'(c) Twice as many umbrellas were sold on',ch:dd,a:['Wed'],post:'as on Monday.'},{pre:'(d) From Wednesday to Thursday, the number sold',ch:['increased','decreased','stayed the same'],a:['decreased'],post:'.'},{pre:'(e)',a:['65'],post:'umbrellas were sold from Monday to Wednesday.'}],
+ ex:`<ol type="a"><li>Highest dot: <b>Saturday</b> (40).</li><li>The line is flat between <b>Thursday and Friday</b> (25 each).</li><li>Monday = 15. Twice 15 = 30, which is <b>Wednesday</b>.</li><li>30 → 25, the line goes down: <b>decreased</b>.</li><li>15 + 20 + 30 = <b>65</b>.</li></ol>`});
+const mm=['Jan','Feb','Mar','Apr','May'],rv=[20,35,50,40,10];
+const miniB=y=>chart({type:'bar',t:'Rainfall',x:mm,y,max:60,step:10,minor:5,w:260,h:190});
+add('graph',{type:'mc',q:'The line graph shows the rainfall in a town from January to May. Which bar graph shows the same data?',
+ fig:chart({type:'line',t:'Rainfall',x:mm,y:rv,max:60,step:10,minor:5,yl:'Rainfall (mm)',xl:'Month'}),
+ opts:[{id:'A',t:'Graph A',svg:miniB([20,35,40,50,10])},{id:'B',t:'Graph B',svg:miniB(rv)},{id:'C',t:'Graph C',svg:miniB([20,35,50,40,20])},{id:'D',t:'Graph D',svg:miniB([25,35,50,40,10])}],ans:'B',
+ ex:`<p>Read the line graph: Jan 20, Feb 35, Mar 50, Apr 40, May 10.</p><ul><li>Graph A swaps Mar and Apr ✗</li><li><b>Graph B</b>: 20, 35, 50, 40, 10 ✓</li><li>Graph C has May = 20 ✗</li><li>Graph D has Jan = 25 ✗</li></ul>`});
+
+/* ===== MORE: SYMMETRY A (identifying) ===== */
+const K2={semi:`<path d="M15 75 A45 45 0 0 1 105 75 Z" fill="none" stroke="currentColor" stroke-width="2.5"/>`,flag:P('30,90 30,10 95,30 38,48 38,90'),rhom:P('60,16 108,50 60,84 12,50'),step:P('20,85 20,55 50,55 50,30 80,30 80,15 100,15 100,85'),kite:P('60,8 92,38 60,92 28,38'),scal:P('15,85 105,85 40,20'),plus:P('45,10 75,10 75,35 100,35 100,65 75,65 75,90 45,90 45,65 20,65 20,35 45,35'),hex:P('102,50 81,86 39,86 18,50 39,14 81,14'),H:P('25,10 45,10 45,40 75,40 75,10 95,10 95,90 75,90 75,60 45,60 45,90 25,90'),N:P('25,90 25,10 42,10 78,62 78,10 95,10 95,90 78,90 42,38 42,90')};
+add('symA',{type:'multi',q:'Tick (✓) the symmetric figures.',
+ opts:[['A','semi'],['B','flag'],['C','rhom'],['D','step'],['E','kite'],['F','scal']].map(([t,k])=>({id:t,t,svg:sv(K2[k])})),ans:['A','C','E'],
+ ex:`<ul><li><b>A</b> Semicircle: fold down the middle, the halves match ✓</li><li><b>B</b> Flag: the pointed part is only on one side ✗</li><li><b>C</b> Diamond (rhombus): fold up–down or across ✓</li><li><b>D</b> Steps: the left side is low, the right side is high ✗</li><li><b>E</b> Kite: fold from top point to bottom point ✓</li><li><b>F</b> Triangle with 3 different sides ✗</li></ul>`});
+add('symA',{type:'mc',q:'How many lines of symmetry does a circle have?',fig:sv(`<circle cx="60" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="2.5"/>`+DL(60,4,60,96)+DL(14,50,106,50)+DL(28,18,92,82)),
+ opts:[{id:'1',t:'1'},{id:'2',t:'2'},{id:'4',t:'4'},{id:'m',t:'Too many to count (every line through the centre)'}],ans:'m',
+ ex:`<p>Any straight line through the <b>centre</b> of a circle cuts it into two halves that fit exactly. You can draw as many of these lines as you like, so a circle has <b>too many lines of symmetry to count</b>.</p>`});
+add('symA',{type:'multi',q:'Which letters have a <b>horizontal</b> (across) line of symmetry? Tick all.',
+ opts:'BCDEAMNZ'.split('').map(l=>({id:l,t:l,big:1})),ans:['B','C','D','E'],
+ ex:`<p>Draw an imaginary line straight <b>across</b> the middle. Does the top half match the bottom half?</p><ul><li><b>B, C, D, E</b>: yes ✓</li><li><b>A, M</b>: they have a vertical line instead (top and bottom are different).</li><li><b>N, Z</b>: no line of symmetry at all.</li></ul>`});
+add('symA',{type:'fill',figs:true,q:'How many lines of symmetry does each figure have?',
+ blanks:[[K2.rhom,'2'],[K2.kite,'1'],[K2.plus,'4'],[K2.scal,'0'],[K2.hex,'6']].map(([f,a])=>({fig:sv(f),ch:['0','1','2','3','4','5','6'],a:[a],post:'line(s)'})),
+ ex:`<ul><li><b>Rhombus (diamond): 2</b> — top to bottom, and left to right.</li><li><b>Kite: 1</b> — top point to bottom point only.</li><li><b>Plus sign: 4</b> — up–down, across, and both diagonals.</li><li><b>Triangle with 3 different sides: 0</b>.</li><li><b>Hexagon with 6 equal sides: 6</b> — 3 lines corner to corner and 3 lines through the middle of opposite sides.</li></ul>`});
+add('symA',{type:'fill',figs:true,q:'Is the dotted line a line of symmetry? Choose Yes or No.',
+ blanks:[[K2.kite+DL(60,2,60,98),'Yes'],[K2.H+DL(16,50,104,50),'Yes'],[F.trap+DL(10,52,110,52),'No'],[K2.N+DL(60,4,60,96),'No']].map(([f,a])=>({fig:sv(f),ch:YN,a:[a]})),
+ ex:`<ol><li><b>Kite</b>, line from top to bottom point: the halves match — <b>Yes</b>.</li><li><b>Letter H</b>, line across the middle: top half matches bottom half — <b>Yes</b>.</li><li><b>Trapezium</b>, line across: the top edge is shorter than the bottom edge, so the halves do not match — <b>No</b>.</li><li><b>Letter N</b>, line down the middle: the slanted stroke goes the wrong way when folded — <b>No</b>.</li></ol>`});
+add('symA',{type:'mc',q:'A figure is folded along a line and the two halves fit exactly. What is that line called?',
+ opts:[{id:'a',t:'A line of symmetry'},{id:'b',t:'A diagonal'},{id:'c',t:'An edge'},{id:'d',t:'A right angle'}],ans:'a',
+ ex:`<p>When the two halves fit exactly after folding, the fold line is a <b>line of symmetry</b>. A diagonal joins two corners — it is only sometimes a line of symmetry (for example in a square, but not in a rectangle).</p>`});
+add('symA',{type:'mc',q:'Ada says: “A rectangle has 4 lines of symmetry because it has 4 sides.” Do you agree?',fig:sv(F.rect),
+ opts:[{id:'a',t:'Yes, 4 sides means 4 lines of symmetry.'},{id:'b',t:'No, a rectangle has only 2 lines of symmetry. Its diagonals are not lines of symmetry.'},{id:'c',t:'No, a rectangle has no lines of symmetry.'}],ans:'b',
+ ex:`<p><b>I do not agree with Ada.</b> The number of sides does not tell you the number of lines of symmetry.</p><p>A rectangle has <b>2</b> lines: up–down through the middle and across the middle. If you fold along a diagonal, the corners stick out, so the diagonals are <b>not</b> lines of symmetry.</p>`});
+const sq=F.square;
+add('symA',{type:'mc',q:'Which picture shows <b>all</b> the lines of symmetry of a square?',
+ opts:[{id:'A',t:'A',svg:sv(sq+DL(60,6,60,94)+DL(16,50,104,50))},{id:'B',t:'B',svg:sv(sq+DL(18,8,102,92)+DL(18,92,102,8))},{id:'C',t:'C',svg:sv(sq+DL(60,6,60,94)+DL(16,50,104,50)+DL(18,8,102,92)+DL(18,92,102,8))},{id:'D',t:'D',svg:sv(sq+DL(60,6,60,94))}],ans:'C',
+ ex:`<p>A square has <b>4</b> lines of symmetry: up–down, across, and both diagonals. Pictures A, B and D each miss some of them. Only <b>C</b> shows all 4.</p>`});
+add('symA',{type:'mc',q:'Which triangle has <b>3</b> lines of symmetry?',
+ opts:[{id:'a',t:'Sides 4 cm, 4 cm, 4 cm'},{id:'b',t:'Sides 4 cm, 4 cm, 6 cm'},{id:'c',t:'Sides 3 cm, 4 cm, 5 cm'},{id:'d',t:'Sides 5 cm, 6 cm, 7 cm'}],ans:'a',
+ ex:`<ul><li>All 3 sides equal (4, 4, 4): <b>3</b> lines ✓ — one from each corner to the middle of the opposite side.</li><li>2 sides equal (4, 4, 6): only 1 line.</li><li>All sides different (3, 4, 5 and 5, 6, 7): 0 lines.</li></ul>`});
+
+/* ===== MORE: SYMMETRY B (grids) ===== */
+const full=(half,m)=>half.concat(half.map(m)),drop=(arr,rm)=>arr.filter(([r,c])=>!rm.includes(r+','+c));
+add('symB',{type:'grid',q:'The dotted line is a line of symmetry. Shade squares to complete the symmetric figure.',grid:g(6,8,{t:'v',at:4},[[0,3],[1,2],[1,3],[2,1],[3,0],[3,1],[3,2],[3,3],[4,3],[5,3]])});
+add('symB',{type:'grid',q:'The dotted line is a line of symmetry. Shade squares to complete the symmetric figure.',grid:g(6,7,{t:'h',at:3},[[0,0],[0,6],[1,1],[1,3],[1,5],[2,2],[2,3],[2,4]])});
+add('symB',{type:'grid',q:'The slanted dotted line is a line of symmetry. Shade squares to complete the figure.',grid:g(6,6,{t:'d'},[[0,1],[0,3],[1,2],[1,5],[2,2],[3,4],[0,5]])});
+add('symB',{type:'grid',q:'The slanted dotted line is a line of symmetry. Shade squares to complete the figure.',grid:g(6,6,{t:'a'},[[0,0],[0,2],[1,1],[2,0],[1,3],[2,3]])});
+add('symB',{type:'grid',q:'Shade exactly <b>2</b> squares to make the figure symmetric about the dotted line.',grid:g(5,6,{t:'v',at:3},drop(full([[0,0],[1,1],[2,2],[3,1],[4,0],[2,0]],([r,c])=>[r,5-c]),['1,4','4,5']))});
+add('symB',{type:'grid',q:'Shade exactly <b>4</b> squares to make the figure symmetric about the dotted line.',grid:g(6,5,{t:'h',at:3},drop(full([[0,0],[0,4],[1,1],[1,2],[2,0],[2,3],[2,4]],([r,c])=>[5-r,c]),['5,0','4,2','3,3','3,0']))});
+add('symB',{type:'mc',q:'Which square must be shaded so that the figure is symmetric about the dotted line?',
+ grid:{rows:6,cols:5,line:{t:'h',at:3},given:drop(full([[0,1],[0,3],[1,2],[2,0],[2,4]],([r,c])=>[5-r,c]),['4,2']),labels:{'4,2':'P','4,0':'Q','5,2':'R','3,2':'S'}},
+ opts:['P','Q','R','S'].map(x=>({id:x,t:x})),ans:'P',
+ ex:`<p>The line goes <b>across</b>, so each shaded square's partner is in the <b>same column</b>, the same number of rows below the line.</p><p>The middle square in the 2nd row (2nd row above the line) is shaded, but its partner — 2nd row below the line, same column — is empty. That is <b>P</b>.</p><p>Q, R and S have unshaded partners above the line, so shading them would break the symmetry.</p>`});
+add('symB',{type:'mc',q:'Which square must be shaded so that the figure is symmetric about the slanted dotted line?',
+ grid:{rows:5,cols:5,line:{t:'d'},given:[[0,1],[1,0],[0,3],[2,4],[4,2],[1,1],[3,3]],labels:{'3,0':'W','4,0':'X','2,1':'Y','4,1':'Z'}},
+ opts:['W','X','Y','Z'].map(x=>({id:x,t:x})),ans:'W',
+ ex:`<p>For this slanted line, a square in row <i>r</i>, column <i>c</i> has its partner in row <i>c</i>, column <i>r</i>. (Imagine folding the grid corner to corner.)</p><p>The shaded square in row 1, column 4 has its partner in row 4, column 1 — that is <b>W</b>, which is empty. So W must be shaded.</p><p>The partners of X, Y and Z are not shaded.</p>`});
+add('symB',{type:'fill',q:'Fill in the blanks about a symmetric figure.',
+ fig:gridHTML({rows:4,cols:8,line:{t:'v',at:4},given:[],labels:{'1,1':'A','1,6':'B'}},[],true),
+ blanks:[{pre:'(a) There are',a:['2'],post:'squares between square A and the line of symmetry.'},{pre:'(b) There are',a:['2'],post:'squares between square B and the line of symmetry.'},{pre:'(c) Are A and B partners (does the figure stay symmetric with both shaded)?',ch:YN,a:['Yes']},{pre:'(d) A square 2 units to the left of the line has its partner 2 units to the',ch:['left','right'],a:['right'],post:'of the line.'}],
+ ex:`<ol type="a"><li>Between A and the dotted line there are <b>2</b> squares.</li><li>Between B and the line there are also <b>2</b> squares.</li><li>A and B are in the same row and the same distance from the line, on opposite sides, so they are partners — <b>Yes</b>.</li><li>The partner is always on the <b>opposite</b> side, the same distance away: 2 units to the <b>right</b>.</li></ol>`});
+add('symB',{type:'grid',q:'Some squares are missing on <b>both</b> sides. Shade the squares needed to make the figure symmetric about the dotted line.',
+ grid:g(6,6,{t:'v',at:3},drop(full([[0,0],[0,2],[1,1],[2,0],[2,1],[2,2],[3,2],[4,1],[5,0],[5,2]],([r,c])=>[r,5-c]),['0,0','2,1','5,5','3,3']))});
+add('symB',{type:'grid',q:'Shade the <b>smallest number</b> of squares needed to make the square symmetric about the horizontal dotted line.',grid:g(4,4,{t:'h',at:2},[[0,0],[0,3],[1,1],[3,2]])});
+
+/* ===== MORE: TABLES A ===== */
+const fruit={head:['','Mon','Tue','Wed','Thu','Total'],rows:[['Apples','24',{a:['18']},'30','15',{a:['87']}],['Oranges','16','22',{a:['25']},'20',{a:['83']}],['Total','40','40','55','35',{a:['170']}]]};
+add('tabA',{type:'table',calc:1,q:'The table shows the number of apples and oranges sold at a fruit stall. Complete the table.',table:fruit,
+ ex:`<ul><li>Tue apples: 40 − 22 = <b>18</b></li><li>Wed oranges: 55 − 30 = <b>25</b></li><li>Apples total: 24 + 18 + 30 + 15 = <b>87</b></li><li>Oranges total: 16 + 22 + 25 + 20 = <b>83</b></li><li>All fruits: 87 + 83 = <b>170</b>. Check: 40 + 40 + 55 + 35 = 170 ✓</li></ul>`});
+const tbl=(h,rows)=>`<div class="scroll"><table class="tb"><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('')}</table></div>`;
+const days4=['Mon','Tue','Wed','Thu'];
+add('tabA',{type:'fill',calc:1,q:'Use the completed fruit table.',fig:tbl(fruit.head,[['Apples',24,18,30,15,87],['Oranges',16,22,25,20,83],['Total',40,40,55,35,170]]),
+ blanks:[{pre:'(a) The most apples were sold on',ch:days4,a:['Wed'],post:'.'},{pre:'(b) The same number of fruits were sold on',ch:days4,a:['Mon']},{pre:'and',ch:days4,a:['Tue'],post:'.'},{pre:'(c)',a:['8'],post:'more apples than oranges were sold on Monday.'},{pre:'(d) The number of apples sold on',ch:days4,a:['Wed'],post:'was twice the number sold on Thursday.'}],
+ ex:`<ol type="a"><li>Apples row: the biggest number is 30 on <b>Wed</b>.</li><li>Total row: Mon 40 and Tue 40 — <b>Mon and Tue</b>.</li><li>24 − 16 = <b>8</b>.</li><li>Thursday apples = 15. Twice 15 = 30 → <b>Wed</b>.</li></ol>`});
+const pets=['Cat','Dog','Fish','Rabbit'];
+const gPets=chart({type:'bar',t:'Pets Owned by P4 Pupils',x:pets,y:[18,24,12,6],max:30,step:10,minor:2,yl:'Number of Pupils',xl:'Pet'});
+add('tabA',{type:'fill',calc:1,q:'The bar graph shows the pets owned by some P4 pupils. Each pupil owns one pet.',fig:gPets,
+ blanks:[{pre:'(a)',a:['24'],post:'pupils own a dog.'},{pre:'(b) The number of pupils who own a dog is',a:['4'],post:'times the number who own a rabbit.'},{pre:'(c)',a:['6'],post:'fewer pupils own fish than cats.'},{pre:'(d) There are',a:['60'],post:'pupils altogether.'}],
+ ex:`<p>Read the bars: Cat 18, Dog 24, Fish 12, Rabbit 6. (Each small mark is 2.)</p><ol type="a"><li>Dog = <b>24</b>.</li><li>24 ÷ 6 = <b>4</b> times.</li><li>18 − 12 = <b>6</b>.</li><li>18 + 24 + 12 + 6 = <b>60</b>.</li></ol>`});
+add('tabA',{type:'table',calc:1,q:'Use the pets bar graph to complete the table.',fig:gPets,
+ table:{head:['','Cat','Dog','Fish','Rabbit','Total'],rows:[['Girls','10',{a:['11']},'5',{a:['4']},{a:['30']}],['Boys',{a:['8']},'13',{a:['7']},'2',{a:['30']}],['Total',{a:['18']},'24',{a:['12']},'6',{a:['60']}]]},
+ ex:`<ul><li>Read the graph for the Total row: Cat <b>18</b>, Fish <b>12</b>.</li><li>Boys, Cat: 18 − 10 = <b>8</b></li><li>Girls, Dog: 24 − 13 = <b>11</b></li><li>Boys, Fish: 12 − 5 = <b>7</b></li><li>Girls, Rabbit: 6 − 2 = <b>4</b></li><li>Girls total: 10 + 11 + 5 + 4 = <b>30</b>; Boys total: 8 + 13 + 7 + 2 = <b>30</b>; all: <b>60</b> ✓</li></ul>`});
+add('tabA',{type:'fill',q:'Use the completed pets table. Choose <b>True</b>, <b>False</b> or <b>Cannot tell</b>.',fig:tbl(['','Cat','Dog','Fish','Rabbit','Total'],[['Girls',10,11,5,4,30],['Boys',8,13,7,2,30],['Total',18,24,12,6,60]]),
+ blanks:[{pre:'(a) More girls than boys own pets.',ch:TFC,a:['False']},{pre:'(b) Twice as many girls as boys own rabbits.',ch:TFC,a:['True']},{pre:'(c) More boys own dogs than cats.',ch:TFC,a:['True']},{pre:'(d) The cats are older than the dogs.',ch:TFC,a:['Cannot tell']}],
+ ex:`<ol type="a"><li>Girls 30, boys 30 — the same, so <b>False</b>.</li><li>Girls 4, boys 2. 2 × 2 = 4, so <b>True</b>.</li><li>Boys: dogs 13, cats 8. 13 > 8, so <b>True</b>.</li><li>The table does not show ages, so <b>Cannot tell</b>.</li></ol>`});
+add('tabA',{type:'table',calc:1,q:'The table shows the number of stamps four children collected. Use the clues to complete the table.',
+ clues:['Cai collected the same number of stamps in October and November.','Dev collected 12 fewer stamps in November than in October.'],
+ table:{head:['','Ali','Ben','Cai','Dev','Total'],rows:[['October','35','28',{a:['25']},'40',{a:['128']}],['November','30',{a:['32']},{a:['25']},{a:['28']},{a:['115']}],['Total',{a:['65']},'60','50',{a:['68']},{a:['243']}]]},
+ ex:`<ul><li>Cai: same each month, total 50 → 50 ÷ 2 = <b>25</b> each month.</li><li>Ben Nov: 60 − 28 = <b>32</b>.</li><li>Dev Nov: 40 − 12 = <b>28</b>; Dev total: 40 + 28 = <b>68</b>.</li><li>Ali total: 35 + 30 = <b>65</b>.</li><li>October total: 35 + 28 + 25 + 40 = <b>128</b>; November total: 30 + 32 + 25 + 28 = <b>115</b>.</li><li>Grand total: 128 + 115 = <b>243</b>. Check: 65 + 60 + 50 + 68 = 243 ✓</li></ul>`});
+const kids=['Amy','Bala','Chen','Dina'];
+add('tabA',{type:'fill',calc:1,q:'The bar graph shows the number of books four pupils read in a term.',
+ fig:chart({type:'bar',t:'Books Read',x:kids,y:[16,32,24,8],max:40,step:10,minor:2,yl:'Number of Books',xl:'Pupil'}),
+ blanks:[{pre:'(a)',ch:kids,a:['Bala'],post:'read twice as many books as Amy.'},{pre:'(b)',ch:kids,a:['Dina'],post:'read half as many books as Amy.'},{pre:'(c) Chen read',a:['16'],post:'more books than Dina.'},{pre:'(d) The four pupils read',a:['80'],post:'books altogether.'}],
+ ex:`<p>Read the bars (each small mark is 2): Amy 16, Bala 32, Chen 24, Dina 8.</p><ol type="a"><li>Twice 16 = 32 → <b>Bala</b>.</li><li>Half of 16 = 8 → <b>Dina</b>.</li><li>24 − 8 = <b>16</b>.</li><li>16 + 32 + 24 + 8 = <b>80</b>.</li></ol>`});
+const houses=['Red','Blue','Green','Yellow'];
+const scores=tbl(['','Red','Blue','Green','Yellow'],[['Game 1',12,15,9,14],['Game 2',10,8,16,11],['Game 3',14,12,13,9]]);
+add('tabA',{type:'fill',calc:1,q:'The table shows the points four houses scored in three games.',fig:scores,
+ blanks:[{pre:'(a) Blue House scored',a:['15'],post:'points in Game 1.'},{pre:'(b) The highest score in a single game was',a:['16'],post:'points.'},{pre:'(c)',ch:houses,a:['Green'],post:'House scored the most points altogether.'},{pre:'(d) Red House scored',a:['2'],post:'more points than Yellow House altogether.'}],
+ ex:`<p>Totals: Red 12 + 10 + 14 = 36, Blue 15 + 8 + 12 = 35, Green 9 + 16 + 13 = 38, Yellow 14 + 11 + 9 = 34.</p><ol type="a"><li>Blue, Game 1 = <b>15</b>.</li><li>The biggest number in the table is <b>16</b> (Green, Game 2).</li><li>Green has the biggest total, 38 → <b>Green</b>.</li><li>36 − 34 = <b>2</b>.</li></ol>`});
+add('tabA',{type:'fill',q:'Use the house points table. Choose <b>True</b>, <b>False</b> or <b>Cannot tell</b>.',fig:scores,
+ blanks:[{pre:'(a) Green House scored more than Red House in every game.',ch:TFC,a:['False']},{pre:'(b) Yellow House had the lowest total.',ch:TFC,a:['True']},{pre:'(c) Blue House will win the next game.',ch:TFC,a:['Cannot tell']}],
+ ex:`<ol type="a"><li>Game 1: Green 9, Red 12. Green scored less, so <b>False</b>.</li><li>Totals: Red 36, Blue 35, Green 38, Yellow 34. Yellow is lowest, so <b>True</b>.</li><li>The table only shows games already played, so <b>Cannot tell</b>.</li></ol>`});
+add('tabA',{type:'fill',calc:1,q:'The table shows the prices of some stationery.',fig:tbl(['Item','Pen','Notebook','Ruler','Eraser'],[['Price','$3','$5','$2','$1']]),
+ blanks:[{pre:'(a) Mia buys 2 pens and 3 notebooks. She pays $',a:['21'],post:'.'},{pre:'(b) Leo buys 4 rulers and 1 notebook. He pays $',a:['13'],post:'.'},{pre:'(c) Leo pays with $20. His change is $',a:['7'],post:'.'}],
+ ex:`<ol type="a"><li>2 pens: 2 × $3 = $6. 3 notebooks: 3 × $5 = $15. $6 + $15 = <b>$21</b>.</li><li>4 rulers: 4 × $2 = $8. 1 notebook: $5. $8 + $5 = <b>$13</b>.</li><li>$20 − $13 = <b>$7</b>.</li></ol>`});
+add('tabA',{type:'table',calc:1,q:'The table shows the tickets sold at a show. On Saturday, <b>3 times as many adult tickets as child tickets</b> were sold. Complete the table.',
+ table:{head:['','Saturday','Sunday','Total'],rows:[['Children','120',{a:['150']},{a:['270']}],['Adults',{a:['360']},'290',{a:['650']}],['Total',{a:['480']},'440',{a:['920']}]]},
+ ex:`<ul><li>Saturday adults: 120 × 3 = <b>360</b>; Saturday total: 120 + 360 = <b>480</b>.</li><li>Sunday children: 440 − 290 = <b>150</b>.</li><li>Children total: 120 + 150 = <b>270</b>; adults total: 360 + 290 = <b>650</b>.</li><li>Grand total: 270 + 650 = <b>920</b>. Check: 480 + 440 = 920 ✓</li></ul>`});
+add('tabA',{type:'mc',q:'The bar graph shows the number of visitors to a museum. Which table shows the same data?',
+ fig:chart({type:'bar',t:'Museum Visitors',x:days4,y:[20,35,15,30],max:40,step:10,minor:5,yl:'Number of Visitors',xl:'Day'}),
+ opts:[{id:'A',t:'Mon 20 · Tue 30 · Wed 15 · Thu 35'},{id:'B',t:'Mon 20 · Tue 35 · Wed 15 · Thu 30'},{id:'C',t:'Mon 25 · Tue 35 · Wed 15 · Thu 30'},{id:'D',t:'Mon 20 · Tue 35 · Wed 10 · Thu 30'}],ans:'B',
+ ex:`<p>Read each bar: Mon 20, Tue 35, Wed 15, Thu 30 → <b>B</b>.</p><ul><li>A swaps Tue and Thu.</li><li>C has Mon 25.</li><li>D has Wed 10.</li></ul>`});
+add('tabA',{type:'fill',calc:1,q:'The bar graph shows the number of cups of juice sold at a canteen.',
+ fig:chart({type:'bar',t:'Cups of Juice Sold',x:days4,y:[45,30,55,40],max:60,step:10,minor:5,yl:'Number of Cups',xl:'Day'}),
+ blanks:[{pre:'(a)',a:['55'],post:'cups were sold on Wednesday.'},{pre:'(b) On Tuesday,',a:['25'],post:'fewer cups were sold than on Wednesday.'},{pre:'(c) On Monday,',a:['5'],post:'more cups were sold than on Thursday.'},{pre:'(d)',a:['170'],post:'cups were sold altogether.'}],
+ ex:`<p>Read the bars: Mon 45, Tue 30, Wed 55, Thu 40.</p><ol type="a"><li>Wednesday = <b>55</b>.</li><li>55 − 30 = <b>25</b>.</li><li>45 − 40 = <b>5</b>.</li><li>45 + 30 + 55 + 40 = <b>170</b>.</li></ol>`});
+
+/* ===== MORE: LINE GRAPHS B ===== */
+const mt=['9 am','10 am','11 am','12 pm','1 pm','2 pm'];
+const gMus=chart({type:'line',t:'Visitors at a Museum',x:mt,y:[100,250,400,300,300,500],max:600,step:100,minor:50,yl:'Number of Visitors',xl:'Time'});
+add('lineB',{type:'fill',calc:1,q:'The line graph shows the number of visitors at a museum.',fig:gMus,
+ blanks:[{pre:'(a) There were',a:['400'],post:'visitors at 11 am.'},{pre:'(b) The number of visitors was the same at',ch:mt,a:['12 pm']},{pre:'and',ch:mt,a:['1 pm'],post:'.'},{pre:'(c) The number of visitors decreased from',ch:mt,a:['11 am']},{pre:'to',ch:mt,a:['12 pm'],post:'.'},{pre:'(d) There were',a:['5'],post:'times as many visitors at 2 pm as at 9 am.'}],
+ ex:`<ol type="a"><li>11 am dot = <b>400</b>.</li><li>Flat line: <b>12 pm and 1 pm</b> (300 each).</li><li>The line goes down only from <b>11 am to 12 pm</b> (400 → 300).</li><li>2 pm = 500, 9 am = 100. 500 ÷ 100 = <b>5</b>.</li></ol>`});
+add('lineB',{type:'fill',q:'Look at the museum graph. Choose <b>True</b>, <b>False</b> or <b>Cannot tell</b>.',fig:gMus,
+ blanks:[{pre:'(a) The number of visitors increased every hour.',ch:TFC,a:['False']},{pre:'(b) There were 150 more visitors at 10 am than at 9 am.',ch:TFC,a:['True']},{pre:'(c) The museum closes at 3 pm.',ch:TFC,a:['Cannot tell']}],
+ ex:`<ol type="a"><li>It went down from 11 am to 12 pm and stayed the same from 12 pm to 1 pm, so <b>False</b>.</li><li>250 − 100 = 150, so <b>True</b>.</li><li>The graph does not show closing time, so <b>Cannot tell</b>.</li></ol>`});
+const ht=['8 am','9 am','10 am','11 am','12 pm'];
+add('lineB',{type:'fill',calc:1,q:'The line graph shows the distance a hiker had walked from 8 am to 12 pm.',
+ fig:chart({type:'line',t:'Distance Walked',x:ht,y:[0,4,8,8,14],max:16,step:2,minor:1,yl:'Distance (km)',xl:'Time'}),
+ blanks:[{pre:'(a) By 10 am, the hiker had walked',a:['8'],post:'km.'},{pre:'(b) The hiker stopped to rest from',ch:ht,a:['10 am']},{pre:'to',ch:ht,a:['11 am'],post:'.'},{pre:'(c) The hiker walked the farthest in the hour from',ch:ht,a:['11 am']},{pre:'to',ch:ht,a:['12 pm'],post:'.'},{pre:'(d) The hiker walked',a:['14'],post:'km altogether.'}],
+ ex:`<ol type="a"><li>10 am dot = <b>8 km</b>.</li><li>The line is flat from <b>10 am to 11 am</b> — the distance did not change, so the hiker was resting.</li><li>Each hour: 4, 4, 0, <b>6</b> km. The most is <b>11 am to 12 pm</b> (8 → 14).</li><li>The last dot is <b>14 km</b>.</li></ol>`});
+const wk5=['Week 1','Week 2','Week 3','Week 4','Week 5'];
+add('lineB',{type:'fill',calc:1,q:'A shop packs 300 bags of flour every week. The graph shows the number of bags <b>sold</b> each week. At the end of each week, the bags not sold are given to a charity.',
+ fig:chart({type:'line',t:'Bags of Flour Sold',x:['Wk 1','Wk 2','Wk 3','Wk 4','Wk 5'],y:[220,180,240,150,200],max:300,step:50,minor:10,yl:'Number of Bags',xl:'Week'}),
+ blanks:[{pre:'(a)',a:['120'],post:'bags were given to charity in Week 2.'},{pre:'(b) The fewest bags were given to charity in',ch:wk5,a:['Week 3'],post:'.'},{pre:'(c) The number of bags sold was the same as the number given to charity in',ch:wk5,a:['Week 4'],post:'.'}],
+ ex:`<p>Given to charity = 300 − sold. Sold: 220, 180, 240, 150, 200 → given: 80, 120, 60, 150, 100.</p><ol type="a"><li>Week 2: 300 − 180 = <b>120</b>.</li><li>Most sold means fewest left over: <b>Week 3</b> (240 sold, 60 given).</li><li>Half of 300 is 150. In <b>Week 4</b>, 150 sold and 150 given.</li></ol>`});
+const tday=['6 am','9 am','12 pm','3 pm','6 pm'];
+add('lineB',{type:'fill',calc:1,q:'The line graph shows the temperature in a town during one day.',
+ fig:chart({type:'line',t:'Temperature in a Day',x:tday,y:[22,26,32,33,28],max:35,step:5,minor:1,yl:'Temperature (°C)',xl:'Time'}),
+ blanks:[{pre:'(a) It was hottest at',ch:tday,a:['3 pm'],post:'.'},{pre:'(b) The temperature rose by',a:['10'],post:'°C from 6 am to 12 pm.'},{pre:'(c) The temperature rose the most from',ch:tday,a:['9 am']},{pre:'to',ch:tday,a:['12 pm'],post:'.'},{pre:'(d) The temperature dropped by',a:['5'],post:'°C from 3 pm to 6 pm.'}],
+ ex:`<p>Read the dots: 22, 26, 32, 33, 28 °C.</p><ol type="a"><li>Highest: <b>3 pm</b> (33°C).</li><li>32 − 22 = <b>10°C</b>.</li><li>Rises: +4, <b>+6</b>, +1. Biggest: <b>9 am to 12 pm</b>.</li><li>33 − 28 = <b>5°C</b>.</li></ol>`});
+const bt=['8 am','10 am','12 pm','2 pm','4 pm'];
+const gBat=chart({type:'line',t:'Phone Battery Level',x:bt,y:[100,80,60,60,20],max:100,step:20,minor:10,yl:'Battery (%)',xl:'Time'});
+add('lineB',{type:'mc',q:'The line graph shows the battery level of a phone. Which statement is correct?',fig:gBat,
+ opts:[{id:'a',t:'The battery level stayed the same from 12 pm to 2 pm.'},{id:'b',t:'The battery dropped the most from 8 am to 10 am.'},{id:'c',t:'The battery was at half (50%) at 10 am.'},{id:'d',t:'The battery level went up at 2 pm.'}],ans:'a',
+ ex:`<p>Levels: 100, 80, 60, 60, 20.</p><ul><li><b>Correct:</b> 12 pm and 2 pm are both 60% — the line is flat.</li><li>8 am → 10 am dropped 20, but 2 pm → 4 pm dropped <b>40</b>, which is more.</li><li>At 10 am it was 80%, not 50%.</li><li>The line never goes up.</li></ul>`});
+add('lineB',{type:'fill',calc:1,q:'Look at the battery graph again.',fig:gBat,
+ blanks:[{pre:'(a) The battery level at 12 pm was',a:['60'],post:'%.'},{pre:'(b) It dropped by',a:['40'],post:'% from 2 pm to 4 pm.'},{pre:'(c) It dropped by',a:['80'],post:'% from 8 am to 4 pm.'},{pre:'(d) At 10 am, the level was',a:['60'],post:'% more than at 4 pm.'}],
+ ex:`<ol type="a"><li>12 pm dot = <b>60%</b>.</li><li>60 − 20 = <b>40</b>.</li><li>100 − 20 = <b>80</b>.</li><li>80 − 20 = <b>60</b>.</li></ol>`});
+
+/* re-file the earlier questions into the four sub-topics (ids kept so saved answers stay) */
+{const A=['sym1','sym2','sym3','sym4','sym5','sym6','sym7','sym8','sym9','sym19','sym20'],TA=['graph1','graph2','graph3','graph4','graph5','graph15','graph16'];
+ Q.forEach(q=>{if(q.sec==='sym')q.sec=A.includes(q.id)?'symA':'symB';if(q.sec==='graph')q.sec=TA.includes(q.id)?'tabA':'lineB'});
+ const ord=['symA','symB','tabA','lineB'];Q.sort((x,y)=>ord.indexOf(x.sec)-ord.indexOf(y.sec));}
+/* ---------- grid logic ---------- */
+Q.filter(q=>q.type==='grid').forEach(q=>{const t=gridTarget(q.grid),n=t.size-new Set(q.grid.given.map(k)).size;
+ const how={v:'the same row, the same number of squares from the line, on the other side',h:'the same column, the same number of squares above or below the line',d:'the square you get by swapping its row and column number, across the slanted line',a:'the square directly across the slanted line, the same distance away'}[q.grid.line.t];
+ q.ex=`<p>Every shaded square needs a <b>partner</b> on the other side of the line: ${how}.</p><p>Squares on the line itself are their own partner.</p><p>Go through the shaded squares one at a time and shade each partner. You needed to shade <b>${n}</b> squares.</p><p>Green boxes show the squares that should be shaded. Red ✗ shows squares that should not be shaded.</p>`;});
+
+/* ---------- helpers ---------- */
+const norm=s=>String(s??'').toLowerCase().replace(/[\s,$]/g,'');
+const blanksOf=q=>q.type==='table'?q.table.rows.flat().filter(c=>typeof c==='object'):q.blanks;
+const st=id=>(S.ans[id]||{}).st;
+function grade(q,r){
+ if(q.type==='mc')return{ok:r===q.ans};
+ if(q.type==='multi'){const a=new Set(r||[]);return{ok:a.size===q.ans.length&&q.ans.every(x=>a.has(x))}}
+ if(q.type==='grid'){const t=gridTarget(q.grid),u=new Set((r||[]).concat(q.grid.given.map(k)));return{ok:u.size===t.size&&[...t].every(x=>u.has(x))}}
+ const per=blanksOf(q).map((b,i)=>b.a.map(norm).includes(norm((r||[])[i])));return{ok:per.every(Boolean),per};}
+
+/* ---------- views ---------- */
+const app=document.getElementById('app'),homeB=document.getElementById('home');
+const go=v=>{S.view=v;save();render();scrollTo(0,0)};
+homeB.onclick=()=>go({v:'home'});
+const qsOf=sec=>Q.filter(q=>q.sec===sec);
+function render(){const v=S.view;homeB.hidden=v.v==='home';
+ if(v.v==='quiz')return quiz(v);if(v.v==='sum')return summary(v.sec);if(v.v==='rev')return review(v);home();}
+
+function counts(list){const c={ok:0,wrong:0,fixed:0,done:0};list.forEach(q=>{const s=st(q.id);if(s&&s!=='draft'){c.done++;c[s]++}});return c;}
+function home(){
+ const all=counts(Q),mist=Q.filter(q=>st(q.id)==='wrong');
+ app.innerHTML=`<div class="hero"><h2>Practise, check, fix.</h2><p>${Q.length} questions from the Math Sup book · ${all.done} answered · ${all.ok+all.fixed} correct</p><p>ทำแบบฝึกหัด ดูเฉลยทีละข้อ แล้วกลับมาทบทวนข้อที่ผิด · บันทึกอัตโนมัติ</p></div>
+ <div class="secs">${SECS.map(s=>{const qs=qsOf(s.id),c=counts(qs),w=qs.filter(q=>st(q.id)==='wrong').length,n=qs.length;
+  return `<div class="sc"><div><h2>${s.name}</h2><div class="sub">${s.sub}</div></div>
+  <div class="bar"><i style="width:${c.ok/n*100}%;background:var(--good)"></i><i style="width:${c.fixed/n*100}%;background:#7fd3a6"></i><i style="width:${c.wrong/n*100}%;background:var(--bad)"></i></div>
+  <div class="stat">${c.done}/${n} done · ✓ ${c.ok} first try${c.fixed?` · ${c.fixed} fixed`:''}${c.wrong?` · ✗ ${c.wrong} to fix`:''}</div>
+  <div class="row"><button class="btn" data-s="${s.id}">${c.done===0?'Start':c.done===n?'See results':'Continue'}</button>${w?`<button class="btn sec" data-r="${s.id}">Review mistakes (${w})</button>`:''}</div></div>`}).join('')}</div>
+ <div class="row" style="margin-top:18px">${mist.length?`<button class="btn sun" id="ra">Review all mistakes (${mist.length})</button>`:''}<button class="btn sec" id="rs">Reset progress…</button></div>
+ <p class="note">Progress is saved on this device and browser. Questions are new practice items written to match the topics in the book.</p>`;
+ app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const qs=qsOf(b.dataset.s),c=counts(qs);
+  if(c.done===qs.length)return go({v:'sum',sec:b.dataset.s});
+  const i=qs.findIndex(q=>!st(q.id)||st(q.id)==='draft');go({v:'quiz',sec:b.dataset.s,i:Math.max(0,i)})});
+ app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>go({v:'rev',ids:qsOf(b.dataset.r).filter(q=>st(q.id)==='wrong').map(q=>q.id),i:0}));
+ const ra=document.getElementById('ra');if(ra)ra.onclick=()=>go({v:'rev',ids:mist.map(q=>q.id),i:0});
+ document.getElementById('rs').onclick=resetDlg;}
+
+function resetDlg(){const m=document.createElement('div');m.className='modal';
+ m.innerHTML=`<div class="card"><h3 style="margin-top:0">Reset progress?</h3><p>This clears answers and scratchpad drawings. It cannot be undone.</p><div class="row" style="margin-bottom:12px">${SECS.map(s=>`<button class="btn sec" data-x="${s.id}">${s.name}</button>`).join('')}</div><div class="row"><button class="btn" style="background:var(--bad)" data-x="all">Reset everything</button><button class="btn sec" data-x="">Cancel</button></div></div>`;
+ document.body.appendChild(m);m.onclick=e=>{const x=e.target.dataset?.x;if(x===undefined&&e.target!==m)return;
+  if(x){Q.filter(q=>x==='all'||q.sec===x).forEach(q=>{delete S.ans[q.id];delete S.pad[q.id]});save();render()}m.remove()};}
+
+function summary(sec){const qs=qsOf(sec),c=counts(qs),s=SECS.find(x=>x.id===sec),w=qs.filter(q=>st(q.id)==='wrong');
+ app.innerHTML=`<div class="card"><div class="qn">${s.name} · results</div><p class="big">${c.ok+c.fixed}/${qs.length}</p><p>✓ ${c.ok} correct first time${c.fixed?` · ${c.fixed} fixed after review`:''} · ✗ ${w.length} still to fix</p>
+ <div class="mlist">${qs.map((q,i)=>{const t=st(q.id);return `<button class="mi" data-i="${i}">${t==='ok'?'✅':t==='fixed'?'🟢':t==='wrong'?'❌':'⬜'} <span style="flex:1">Q${i+1}. ${strip(q.q)}</span></button>`}).join('')}</div>
+ <div class="actions">${w.length?`<button class="btn sun" id="rv">Review my mistakes (${w.length})</button>`:'<span>All correct! 🎉</span>'}<button class="btn sec" id="bh">Back to topics</button></div></div>`;
+ app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>go({v:'quiz',sec,i:+b.dataset.i}));
+ const rv=document.getElementById('rv');if(rv)rv.onclick=()=>go({v:'rev',ids:w.map(q=>q.id),i:0});
+ document.getElementById('bh').onclick=()=>go({v:'home'});}
+const strip=h=>{const d=document.createElement('div');d.innerHTML=h;d.querySelectorAll('small').forEach(x=>x.remove());const t=d.textContent.trim();return t.length>70?t.slice(0,68)+'…':t};
+
+function quiz(v){const qs=qsOf(v.sec),i=Math.min(v.i,qs.length-1),q=qs[i],s=SECS.find(x=>x.id===v.sec);
+ app.innerHTML=`<div class="qtop"><b>${s.name}</b><b>Question ${i+1} of ${qs.length}</b></div>
+ <div class="dots">${qs.map((x,j)=>`<button class="${st(x.id)||''} ${j===i?'cur':''}" data-j="${j}" aria-label="Question ${j+1}">${j+1}</button>`).join('')}</div>
+ <div id="qc"></div>
+ <div class="actions"><button class="btn sec" id="pv" ${i===0?'disabled':''}>← Back</button><button class="btn" id="nx">${i===qs.length-1?'Finish → results':'Next →'}</button></div>`;
+ app.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>go({v:'quiz',sec:v.sec,i:+b.dataset.j}));
+ document.getElementById('pv').onclick=()=>go({v:'quiz',sec:v.sec,i:i-1});
+ document.getElementById('nx').onclick=()=>go(i===qs.length-1?{v:'sum',sec:v.sec}:{v:'quiz',sec:v.sec,i:i+1});
+ qCard(document.getElementById('qc'),q,i+1,()=>quiz(v));}
+
+function review(v){const ids=v.ids.filter(id=>Q.some(q=>q.id===id));if(!ids.length)return go({v:'home'});
+ const i=Math.min(v.i,ids.length-1),q=Q.find(x=>x.id===ids[i]),s=SECS.find(x=>x.id===q.sec),n=qsOf(q.sec).indexOf(q)+1;
+ app.innerHTML=`<div class="qtop"><b>Reviewing mistakes · ${s.name} Q${n}</b><b>${i+1} of ${ids.length}</b></div><div id="qc"></div>
+ <div class="actions"><button class="btn sec" id="pv" ${i===0?'disabled':''}>← Back</button><button class="btn" id="nx">${i===ids.length-1?'Done':'Next mistake →'}</button></div>`;
+ document.getElementById('pv').onclick=()=>go({...v,i:i-1});
+ document.getElementById('nx').onclick=()=>go(i===ids.length-1?{v:'home'}:{...v,i:i+1});
+ qCard(document.getElementById('qc'),q,n,()=>review(v),true);}
+
+/* ---------- question card ---------- */
+function qCard(el,q,num,rerender,inReview){
+ const a=S.ans[q.id]||(S.ans[q.id]={st:'draft',resp:null});const done=a.st!=='draft';
+ const g=done?grade(q,a.resp):null;
+ let body='';
+ if(q.grid&&q.type==='mc')body+=`<div class="gwrap">${gridHTML(q.grid,[],true)}</div>`;
+ if(q.type==='mc'||q.type==='multi'){const figs=q.opts.some(o=>o.svg||o.big);
+  body+=`<div class="opts ${figs?'figs':''}">${q.opts.map(o=>{const sel=q.type==='mc'?a.resp===o.id:(a.resp||[]).includes(o.id);let c=sel?'sel':'';
+   if(done){const right=q.type==='mc'?q.ans===o.id:q.ans.includes(o.id);c=sel&&right?'good':sel&&!right?'bad':right?'miss':''}
+   return `<button class="opt ${c} ${o.big?'big':''}" data-o="${o.id}" ${done?'disabled':''}>${o.svg||''}<span>${o.t}</span></button>`}).join('')}</div>`;
+  if(done&&!g.ok)body+=`<p class="fix">Dashed green = correct answer${q.type==='multi'?'s you missed':''}.</p>`;}
+ if(q.type==='fill'){body+=`<div class="blanks ${q.figs?'figs':''}">${q.blanks.map((b,j)=>{const r=(a.resp||[])[j]??'',cls=done?(g.per[j]?'g':'b'):'';
+   const ctl=b.ch?`<select class="in ${cls}" data-b="${j}" ${done?'disabled':''}><option value="">choose…</option>${b.ch.map(c=>`<option ${c===r?'selected':''}>${c}</option>`).join('')}</select>`
+    :`<input class="in ${cls}" data-b="${j}" value="${String(r).replace(/"/g,'&quot;')}" ${/^\d+$/.test(b.a[0])?'inputmode="numeric"':''} autocomplete="off" ${done?'disabled':''}>`;
+   return `<div class="bk">${b.fig||''}<div class="bl">${b.pre?`<span>${b.pre}</span>`:''}${ctl}${b.post?`<span>${b.post}</span>`:''}${done&&!g.per[j]?`<span class="fix">→ ${b.a[0]}</span>`:''}</div></div>`}).join('')}</div>`;}
+ if(q.type==='table'){let j=0;body+=`<div class="scroll"><table class="tb"><tr>${q.table.head.map(h=>`<th>${h}</th>`).join('')}</tr>${q.table.rows.map(row=>'<tr>'+row.map(c=>{if(typeof c!=='object')return `<td>${c}</td>`;
+   const r=(a.resp||[])[j]??'',cls=done?(g.per[j]?'g':'b'):'';const h=`<td><input class="in ${cls}" data-b="${j}" inputmode="numeric" autocomplete="off" value="${String(r).replace(/"/g,'&quot;')}" ${done?'disabled':''}>${done&&!g.per[j]?`<span class="fix">${c.a[0]}</span>`:''}</td>`;j++;return h}).join('')+'</tr>').join('')}</table></div>`;}
+ if(q.type==='grid'){body+=`<div class="gwrap" id="gw">${gridHTML(q.grid,a.resp||[],false,done)}</div><div class="legend"><i style="background:var(--ink)"></i>given<i style="background:var(--blue2)"></i>you shaded${done?'<i style="box-shadow:inset 0 0 0 3px var(--good)"></i>should be shaded':''}</div>`;}
+ el.innerHTML=`<div class="card"><div class="qn">Q${num}</div><div class="qt">${q.q}</div>${q.clues?`<ul class="clues">${q.clues.map(c=>`<li>${c}</li>`).join('')}</ul>`:''}${q.fig?`<div class="figbox">${q.fig}</div>`:''}${body}
+ ${done?`<div class="fb ${g.ok?'ok':'no'}"><h3>${g.ok?(a.st==='fixed'?'Correct now! 🌟':'Correct! 🎉'):'Not quite. Here is how to do it:'}</h3><div class="ex">${q.ex}</div></div>`:''}
+ <div class="row" style="margin-top:14px">${done?(a.st==='wrong'?`<button class="btn sun" id="again">↻ Try this question again</button>`:''):`<button class="btn sun" id="chk">Check answer ✓</button>`}</div>
+ ${q.calc?padHTML(q.id):''}</div>`;
+ const setR=r=>{a.resp=r;save()};
+ if(!done){
+  el.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const id=b.dataset.o;if(q.type==='mc')setR(id);else{const s=new Set(a.resp||[]);s.has(id)?s.delete(id):s.add(id);setR([...s])}rerender()});
+  el.querySelectorAll('[data-b]').forEach(inp=>{const f=()=>{const r=(a.resp||[]).slice();r[+inp.dataset.b]=inp.value;setR(r)};inp.oninput=f;inp.onchange=f;
+   inp.onkeydown=e=>{if(e.key==='Enter'){const all=[...el.querySelectorAll('[data-b]')],n=all[all.indexOf(inp)+1];n?n.focus():inp.blur()}}});
+  if(q.type==='grid')el.querySelectorAll('.c[data-k]').forEach(c=>c.onclick=()=>{const s=new Set(a.resp||[]),kk=c.dataset.k;s.has(kk)?s.delete(kk):s.add(kk);setR([...s]);c.classList.toggle('u')});
+  el.querySelector('#chk').onclick=()=>{const r=a.resp;
+   const empty=q.type==='grid'?false:q.type==='mc'?!r:q.type==='multi'?!(r&&r.length):!(r&&blanksOf(q).every((_,j)=>String(r[j]??'').trim()));
+   if(empty&&!el.querySelector('.warn')){const p=document.createElement('p');p.className='warn fix';p.style.color='var(--bad)';p.textContent='Some answers are empty. Tap “Check answer” again to check anyway.';el.querySelector('#chk').after(p);return}
+   const ok=grade(q,r).ok;a.st=ok?(a.retry?'fixed':'ok'):'wrong';save();rerender();
+   setTimeout(()=>{const f=el.querySelector('.fb');if(f)f.scrollIntoView({behavior:'smooth',block:'nearest'})},50)};
+ }else{const ag=el.querySelector('#again');if(ag)ag.onclick=()=>{S.ans[q.id]={st:'draft',resp:null,retry:true};save();
+  if(inReview)go({v:'quiz',sec:q.sec,i:qsOf(q.sec).indexOf(q)});else rerender()}}
+ if(q.calc)padInit(el.querySelector('.pad'),q.id);}
+
+function gridHTML(G,resp,ro,done){const given=new Set(G.given.map(k)),u=new Set(resp),t=done?gridTarget(G):null,mx=Math.max(G.cols,G.rows),cs=Math.min(46,Math.floor(560/mx));
+ let cells='';for(let r=0;r<G.rows;r++)for(let c=0;c<G.cols;c++){const kk=r+','+c;let cl='c';
+  if(given.has(kk))cl+=' g0';else if(done){if(u.has(kk)&&t.has(kk))cl+=' u';else if(u.has(kk))cl+=' extra';else if(t.has(kk))cl+=' miss'}else if(u.has(kk))cl+=' u';
+  if(G.labels&&G.labels[kk]&&!given.has(kk))cl+=' lab';cells+=`<button class="${cl}" ${!given.has(kk)&&!ro&&!done?`data-k="${kk}"`:'tabindex="-1"'} aria-label="row ${r+1} column ${c+1}">${G.labels&&G.labels[kk]||''}</button>`;}
+ const l=G.line,R=G.rows,C=G.cols;let ln='';const e=.6;
+ if(l.t==='v')ln=`<line x1="${l.at}" y1="${-e}" x2="${l.at}" y2="${R+e}"/>`;else if(l.t==='h')ln=`<line x1="${-e}" y1="${l.at}" x2="${C+e}" y2="${l.at}"/>`;
+ else if(l.t==='d')ln=`<line x1="${-e}" y1="${-e}" x2="${C+e}" y2="${R+e}"/>`;else ln=`<line x1="${-e}" y1="${R+e}" x2="${C+e}" y2="${-e}"/>`;
+ return `<div class="grid" style="grid-template-columns:repeat(${C},1fr);width:min(100%,${C*cs}px)">${cells}<svg class="ln" viewBox="0 0 ${C} ${R}" preserveAspectRatio="none">${ln.replace('/>',' stroke="#e0452b" stroke-width="3" stroke-dasharray="7 5" vector-effect="non-scaling-stroke"/>')}</svg></div>`;}
+
+/* ---------- scratchpad ---------- */
+const PW=1000,PH=1400;
+function padHTML(id){const t=S.tool;return `<div class="pad"><div class="ptools"><b>✏️ Scratchpad · ทดเลข</b>
+ ${['#15171c','#1f5fd1','#d02b1f'].map(c=>`<button data-c="${c}" class="${!t.er&&t.c===c?'on':''}" aria-label="pen colour"><span class="sw" style="background:${c}"></span></button>`).join('')}
+ <button data-t="er" class="${t.er?'on':''}">Eraser</button><button data-t="un">Undo</button><button data-t="cl">Clear</button><button data-t="sz">Bigger</button><button data-t="po" class="${t.po?'on':''}" title="Ignore finger touches">Pencil only</button></div>
+ <div class="pbox"><canvas width="${PW*2}" height="${PH*2}"></canvas></div></div>`;}
+function padInit(el,id){const cv=el.querySelector('canvas'),bx=el.querySelector('.pbox'),ctx=cv.getContext('2d');ctx.scale(2,2);
+ let strokes=S.pad[id]||[],cur=null,big=false;
+ const size=()=>{const w=bx.clientWidth;bx.style.height=(w*(big?1.4:0.7))+'px';cv.style.height=(w*1.4)+'px'};size();
+ const ro=new ResizeObserver(size);ro.observe(bx);
+ const drawS=s=>{ctx.globalCompositeOperation=s.e?'destination-out':'source-over';ctx.strokeStyle=s.c;ctx.lineWidth=s.w;ctx.lineCap=ctx.lineJoin='round';ctx.beginPath();const p=s.p;ctx.moveTo(p[0],p[1]);if(p.length===2)ctx.lineTo(p[0]+.1,p[1]);for(let i=2;i<p.length;i+=2)ctx.lineTo(p[i],p[i+1]);ctx.stroke()};
+ const redraw=()=>{ctx.clearRect(0,0,PW,PH);strokes.forEach(drawS);ctx.globalCompositeOperation='source-over'};redraw();
+ const persist=()=>{if(strokes.length)S.pad[id]=strokes;else delete S.pad[id];save()};
+ const pos=e=>{const r=cv.getBoundingClientRect();return[Math.round((e.clientX-r.left)/r.width*PW),Math.round((e.clientY-r.top)/r.height*PH)]};
+ const setTA=()=>{cv.style.touchAction=S.tool.po?'pan-y':'none'};setTA();
+ cv.onpointerdown=e=>{if(S.tool.po&&e.pointerType==='touch')return;if(e.button>0)return;e.preventDefault();cv.setPointerCapture(e.pointerId);
+  cur={c:S.tool.c,w:S.tool.er?30:(e.pointerType==='pen'?3.5:4),e:S.tool.er?1:0,p:pos(e)};drawS(cur)};
+ cv.onpointermove=e=>{if(!cur)return;const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+  evs.forEach(ev=>{const[x,y]=pos(ev),p=cur.p;ctx.globalCompositeOperation=cur.e?'destination-out':'source-over';ctx.strokeStyle=cur.c;ctx.lineWidth=cur.w;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(p[p.length-2],p[p.length-1]);ctx.lineTo(x,y);ctx.stroke();p.push(x,y)});ctx.globalCompositeOperation='source-over'};
+ const end=()=>{if(!cur)return;strokes.push(cur);cur=null;persist()};cv.onpointerup=end;cv.onpointercancel=end;cv.onpointerleave=end;
+ el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{S.tool.c=b.dataset.c;S.tool.er=false;save();el.querySelectorAll('[data-c],[data-t=er]').forEach(x=>x.classList.toggle('on',x===b))});
+ el.querySelector('[data-t=er]').onclick=e=>{S.tool.er=true;save();el.querySelectorAll('[data-c]').forEach(x=>x.classList.remove('on'));e.currentTarget.classList.add('on')};
+ el.querySelector('[data-t=un]').onclick=()=>{strokes.pop();redraw();persist()};
+ el.querySelector('[data-t=cl]').onclick=()=>{strokes=[];redraw();persist()};
+ el.querySelector('[data-t=sz]').onclick=e=>{big=!big;e.currentTarget.textContent=big?'Smaller':'Bigger';size()};
+ el.querySelector('[data-t=po]').onclick=e=>{S.tool.po=!S.tool.po;save();e.currentTarget.classList.toggle('on',S.tool.po);setTA()};}
+
+window.__Q=Q;window.__grade=grade;window.__target=gridTarget;
+render();
+}
+</script>
+</body>
+</html>
