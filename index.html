@@ -35,13 +35,13 @@ div.c{opacity:.55}
 <script>
 {
 const apps=[
- {t:'Math Sup',s:'Symmetry · Tables & line graphs',href:'Mathsup.html',key:'p4-mathsup-v1',n:80},
+ {t:'Math Sup',s:'Symmetry · Tables & line graphs',href:'mathsup.html',key:'p4-mathsup-v1',n:80},
  {t:'Math Fun · Part 1',s:'Decimals · Four operations of decimals',href:'mathfun.html',key:'p4-mathfun1-v1',n:100},
- {t:'Science Fun',s:'Materials · particles, melting, chemical reactions',href:'Scifun.html',key:'p4-scifun-v1',n:80},
- {t:'Science Sup',s:'Light · solar system, day and night, shadows',href:'Scisup.html',key:'p4-scisup-v1',n:60},
- {t:'English Fun',s:'Units 6–7 · jobs, tag & short questions, home, present perfect, used for',href:'Engfun.html',key:'p4-engfun-v1',n:126},
- {t:'Chinese Sup',s:'บทที่ 7–9 · จับคู่ 21 คำ',href:'Chisup.html',key:'p4-chisup-v3',n:1},
- {t:'Chinese Fun',s:'สัตว์และสวนสัตว์ · จับคู่ 25 คำ',href:'Chifun.html',key:'p4-chifun-v3',n:1},
+ {t:'Science Fun',s:'Materials · particles, melting, chemical reactions',href:'scifun.html',key:'p4-scifun-v1',n:80},
+ {t:'Science Sup',s:'Light · solar system, day and night, shadows',href:'scisup.html',key:'p4-scisup-v1',n:60},
+ {t:'English Fun',s:'Units 6–7 · jobs, tag & short questions, home, present perfect, used for',href:'engfun.html',key:'p4-engfun-v1',n:126},
+ {t:'Chinese Sup',s:'บทที่ 7–9 · จับคู่ 21 คำ',href:'chisup.html',key:'p4-chisup-v3',n:1},
+ {t:'Chinese Fun',s:'สัตว์และสวนสัตว์ · จับคู่ 25 คำ',href:'chifun.html',key:'p4-chifun-v3',n:1},
 ];
 const done=k=>{try{const d=JSON.parse(localStorage.getItem(k)||'{}').ans||{};const v=Object.values(d).filter(a=>a.st&&a.st!=='draft');return{d:v.length,ok:v.filter(a=>a.st==='ok'||a.st==='fixed').length}}catch(e){return{d:0,ok:0}}};
 document.getElementById('g').innerHTML=apps.map(a=>{if(!a.href)return `<div class="c"><h2>${a.t}</h2><span class="s">${a.s}</span></div>`;
