@@ -45,7 +45,7 @@ const apps=[
 ];
 const done=k=>{try{const d=JSON.parse(localStorage.getItem(k)||'{}').ans||{};const v=Object.values(d).filter(a=>a.st&&a.st!=='draft');return{d:v.length,ok:v.filter(a=>a.st==='ok'||a.st==='fixed').length}}catch(e){return{d:0,ok:0}}};
 document.getElementById('g').innerHTML=apps.map(a=>{if(!a.href)return `<div class="c"><h2>${a.t}</h2><span class="s">${a.s}</span></div>`;
- const p=done(a.key);return `<a class="c" href="${a.href}"><h2>${a.t}</h2><span class="s">${a.s}</span><div class="bar"><i style="width:${p.d/a.n*100}%"></i></div><span class="st">${p.d}/${a.n} done · ${p.ok} correct</span><span class="go">${p.d?'Continue':'Start'} →</span></a>`}).join('');
+ const p=done(a.key);return `<a class="c" href="${a.href}?t=${Date.now()}"><h2>${a.t}</h2><span class="s">${a.s}</span><div class="bar"><i style="width:${p.d/a.n*100}%"></i></div><span class="st">${p.d}/${a.n} done · ${p.ok} correct</span><span class="go">${p.d?'Continue':'Start'} →</span></a>`}).join('');
 }
 </script>
 </body>
