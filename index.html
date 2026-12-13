@@ -27,25 +27,48 @@ a.c:hover,a.c:focus-visible{border-color:var(--blue);outline:none;box-shadow:0 0
 .go{justify-self:start;background:var(--blue);color:#fff;border-radius:12px;padding:8px 16px;font-weight:800}
 div.c{opacity:.55}
 .note{color:var(--soft);font-size:14px;margin-top:20px}
+.rw{margin-top:28px}.rw h2{font-size:28px;margin:0 0 4px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin:12px 0 18px}
+.kpi div{border-radius:18px;padding:14px 16px;background:light-dark(#fff6d6,#3a3010)}.kpi div:nth-child(2){background:light-dark(#e6efff,#18223d)}.kpi div:nth-child(3){background:light-dark(#eef1f7,#262a34)}
+.kpi b{display:block;font-size:34px;line-height:1.1;font-weight:900}.kpi span{font-size:14px;color:var(--soft);font-weight:700}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}th{font-size:13px;color:var(--soft)}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;align-items:start}
+.box{border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;background:var(--card)}.box h3{margin:0 0 8px;font-size:18px}
+.gb{font-size:14px;font-weight:800;color:light-dark(#7a5a00,#ffd479)}
+.empty{color:var(--soft);font-size:15px}
 </style>
 </head>
 <body>
 <header><div><h1>P4 Practice</h1><p>เลือกวิชาที่จะทำแบบฝึกหัด · Choose a subject</p></div></header>
-<main><div class="grid" id="g"></div><p class="note">ความคืบหน้าบันทึกไว้ในเครื่องนี้ · Progress is saved on this device.</p></main>
+<main><div class="grid" id="g"></div><section class="rw"><h2>🎁 รางวัลกล่องสุ่ม</h2><p class="st">ทำหัวข้อใดหัวข้อหนึ่งจนครบ และได้ถูกตั้งแต่ครั้งแรก<b>80% ขึ้นไป</b> → เปิดกล่องสุ่มได้ 1 กล่อง (หัวข้อละ 1 ครั้ง) · มีทั้งหมด <span id="tot">82</span> กล่อง</p><div id="rw"></div></section><p class="note">ความคืบหน้าและรางวัลบันทึกไว้ใน browser ของเครื่องนี้ · Progress and prizes are saved on this device.</p></main>
 <script>
 {
 const apps=[
- {t:'Math Sup',s:'Symmetry · Tables & line graphs',href:'mathsup.html',key:'p4-mathsup-v1',n:80},
- {t:'Math Fun · Part 1',s:'Decimals · Four operations of decimals',href:'mathfun.html',key:'p4-mathfun1-v1',n:100},
- {t:'Science Fun',s:'Materials · particles, melting, chemical reactions',href:'scifun.html',key:'p4-scifun-v1',n:80},
- {t:'Science Sup',s:'Light · solar system, day and night, shadows',href:'scisup.html',key:'p4-scisup-v1',n:60},
- {t:'English Fun',s:'Units 6–7 · jobs, tag & short questions, home, present perfect, used for',href:'engfun.html',key:'p4-engfun-v1',n:126},
- {t:'Chinese Sup',s:'บทที่ 7–9 · จับคู่ 21 คำ',href:'chisup.html',key:'p4-chisup-v3',n:1},
- {t:'Chinese Fun',s:'สัตว์และสวนสัตว์ · จับคู่ 25 คำ',href:'chifun.html',key:'p4-chifun-v3',n:1},
+ {t:'Math Sup',s:'Symmetry · Tables & line graphs',href:'mathsup.html',key:'p4-mathsup-v1',n:80,tp:4},
+ {t:'Math Fun · Part 1',s:'Decimals · Four operations of decimals',href:'mathfun.html',key:'p4-mathfun1-v1',n:100,tp:10},
+ {t:'Science Fun',s:'Materials · particles, melting, chemical reactions',href:'scifun.html',key:'p4-scifun-v1',n:80,tp:4},
+ {t:'Science Sup',s:'Light · solar system, day and night, shadows',href:'scisup.html',key:'p4-scisup-v1',n:60,tp:3},
+ {t:'English Fun',s:'Units 6–7 · jobs, tag & short questions, home, present perfect, used for',href:'engfun.html',key:'p4-engfun-v1',n:126,tp:6},
+ {t:'Chinese Sup',s:'บทที่ 7–9 · จับคู่ 21 คำ',href:'chisup.html',key:'p4-chisup-v3',n:1,tp:1},
+ {t:'Chinese Fun',s:'สัตว์และสวนสัตว์ · จับคู่ 25 คำ',href:'chifun.html',key:'p4-chifun-v3',n:1,tp:1},
 ];
+const RKEY='p4-rewards-v2',rSave=r=>{try{localStorage.setItem(RKEY,JSON.stringify(r))}catch(e){}};
+const POOL=[['Cash',20,20],['Cash',50,10],['Cash',100,10],['Cash',200,5],['Cash',300,5],['Cash',500,3],['Cash',1000,2],['Robux',100,10],['Robux',200,10],['Robux',500,5],['Robux',1000,2]];
+const rLoad=()=>{let r=null;try{r=JSON.parse(localStorage.getItem(RKEY)||'null')}catch(e){}if(r&&Array.isArray(r.left)&&r.left.length===POOL.length)return r;let o=null;try{o=JSON.parse(localStorage.getItem('p4-rewards-v1')||'null')}catch(e){}const opened=(o&&o.opened)||[],earned=(o&&o.earned)||{};const left=POOL.map(([t,a,n])=>Math.max(0,n-opened.filter(x=>x.t===t&&x.a===a).length));r={left,opened,earned};rSave(r);return r};
+const R=rLoad(),TOTAL=POOL.reduce((a,p)=>a+p[2],0);
+const fmt=n=>n.toLocaleString('en-US');
+const byApp=a=>{const o=(R.opened||[]).filter(x=>String(x.k||'').startsWith(a.key+':'));return{n:o.length,cash:o.filter(x=>x.t==='Cash').reduce((s,x)=>s+x.a,0),rbx:o.filter(x=>x.t==='Robux').reduce((s,x)=>s+x.a,0)}};
+const gb=a=>{const b=byApp(a);return `🎁 เปิดกล่องแล้ว ${b.n}/${a.tp} หัวข้อ${b.cash?` · 💵 ${fmt(b.cash)} บาท`:''}${b.rbx?` · 🎮 ${fmt(b.rbx)} Robux`:''}`};
 const done=k=>{try{const d=JSON.parse(localStorage.getItem(k)||'{}').ans||{};const v=Object.values(d).filter(a=>a.st&&a.st!=='draft');return{d:v.length,ok:v.filter(a=>a.st==='ok'||a.st==='fixed').length}}catch(e){return{d:0,ok:0}}};
 document.getElementById('g').innerHTML=apps.map(a=>{if(!a.href)return `<div class="c"><h2>${a.t}</h2><span class="s">${a.s}</span></div>`;
- const p=done(a.key);return `<a class="c" href="${a.href}?t=${Date.now()}"><h2>${a.t}</h2><span class="s">${a.s}</span><div class="bar"><i style="width:${p.d/a.n*100}%"></i></div><span class="st">${p.d}/${a.n} done · ${p.ok} correct</span><span class="go">${p.d?'Continue':'Start'} →</span></a>`}).join('');
+ const p=done(a.key);return `<a class="c" href="${a.href}?t=${Date.now()}"><h2>${a.t}</h2><span class="s">${a.s}</span><div class="bar"><i style="width:${p.d/a.n*100}%"></i></div><span class="st">${p.d}/${a.n} done · ${p.ok} correct</span><span class="gb">${gb(a)}</span><span class="go">${p.d?'Continue':'Start'} →</span></a>`}).join('');
+
+const op=R.opened||[],cash=op.filter(o=>o.t==='Cash').reduce((a,o)=>a+o.a,0),rbx=op.filter(o=>o.t==='Robux').reduce((a,o)=>a+o.a,0),left=R.left.reduce((a,b)=>a+b,0);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dt=d=>{const x=new Date(d);return x.toLocaleDateString('th-TH',{day:'numeric',month:'short'})+' '+x.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})};
+document.getElementById('rw').innerHTML=`<div class="kpi"><div><b>💵 ${fmt(cash)} บาท</b><span>เงินสดที่ได้รวม</span></div><div><b>🎮 ${fmt(rbx)}</b><span>Robux ที่ได้รวม</span></div><div><b>${op.length} / ${TOTAL}</b><span>กล่องที่เปิดแล้ว · เหลือ ${left} กล่อง</span></div></div>
+<div class="box" style="margin-bottom:18px"><h3>สรุปตามวิชา</h3><div class="scroll"><table><tr><th>วิชา</th><th style="text-align:right">กล่องที่เปิด</th><th style="text-align:right">💵 เงินสด</th><th style="text-align:right">🎮 Robux</th><th style="text-align:right">หัวข้อที่ยังลุ้นได้</th></tr>${apps.filter(a=>a.href).map(a=>{const b=byApp(a);return `<tr><td>${a.t}</td><td class="n">${b.n} / ${a.tp}</td><td class="n">${b.cash?fmt(b.cash)+' บาท':'–'}</td><td class="n">${b.rbx?fmt(b.rbx):'–'}</td><td class="n">${a.tp-b.n}</td></tr>`}).join('')}<tr><td><b>รวม</b></td><td class="n"><b>${op.length} / ${apps.reduce((s,a)=>s+(a.tp||0),0)}</b></td><td class="n"><b>${fmt(cash)} บาท</b></td><td class="n"><b>${fmt(rbx)}</b></td><td class="n"><b>${apps.reduce((s,a)=>s+(a.tp||0),0)-op.length}</b></td></tr></table></div></div><div class="two"><div class="box"><h3>รางวัลที่ได้แล้ว</h3>${op.length?`<div class="scroll"><table><tr><th>วันที่</th><th>วิชา · หัวข้อ</th><th>รางวัล</th></tr>${op.slice().reverse().map(o=>`<tr><td>${dt(o.d)}</td><td>${esc(o.app)}<br><span class="st">${esc(o.topic)}</span></td><td><b>${o.t==='Cash'?'💵 '+fmt(o.a)+' บาท':'🎮 '+fmt(o.a)+' Robux'}</b></td></tr>`).join('')}</table></div>`:'<p class="empty">ยังไม่ได้เปิดกล่อง — ทำหัวข้อให้ได้ถูกครั้งแรก 80% ขึ้นไป เพื่อรับกล่องแรก!</p>'}</div>
+<div class="box"><h3>กล่องที่เหลือในกองรางวัล</h3><div class="scroll"><table><tr><th>รางวัล</th><th style="text-align:right">ทั้งหมด</th><th style="text-align:right">ได้แล้ว</th><th style="text-align:right">เหลือ</th></tr>${POOL.map((p,i)=>`<tr><td>${p[0]==='Cash'?'💵 '+fmt(p[1])+' บาท':'🎮 '+fmt(p[1])+' Robux'}</td><td class="n">${p[2]}</td><td class="n">${R.opened.filter(o=>o.t===p[0]&&o.a===p[1]).length}</td><td class="n"><b>${R.left[i]}</b></td></tr>`).join('')}<tr><td><b>รวม</b></td><td class="n"><b>${TOTAL}</b></td><td class="n"><b>${TOTAL-left}</b></td><td class="n"><b>${left}</b></td></tr></table></div></div></div>`;
 }
 </script>
 </body>

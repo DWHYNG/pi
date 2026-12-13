@@ -139,6 +139,16 @@ table.mul{font-family:ui-monospace,Menlo,monospace;font-size:22px;border-collaps
 .wplan{background:var(--tint);border-radius:14px;padding:12px 14px;margin-bottom:12px;font-size:16px}.wplan ul{margin:6px 0 10px;padding-left:22px}
 .wtxt{width:100%;font:18px/1.6 Nunito,system-ui,sans-serif;border:2px solid var(--line);border-radius:14px;padding:12px;background:var(--bg);color:var(--ink);resize:vertical}
 .wc{font-size:14px;color:var(--soft);margin-top:4px}
+.rpanel{display:flex;gap:14px;align-items:center;border-radius:16px;padding:14px 16px;margin-top:16px;border:2px solid var(--line)}
+.rpanel.ready{border-color:#e0a000;background:light-dark(#fff6d6,#3a3010)}.rpanel.got{border-color:var(--good);background:var(--goodbg)}
+.rpanel .btn{margin-top:8px}
+.gift{font-size:84px;line-height:1;text-align:center}.gift.sm{font-size:44px}
+.rbox{text-align:center;max-width:360px}.rbox .gift{animation:shake .5s ease-in-out infinite}.rbox .gift.open{animation:pop .5s ease-out}
+.rmsg{font-size:20px;font-weight:800;margin:10px 0 4px}.rprize{font-size:34px;font-weight:900;margin:4px 0;color:var(--blue2)}
+.rtag{display:inline-block;font-size:14px;font-weight:800;background:var(--goodbg);color:var(--good);border-radius:10px;padding:4px 10px}.rtag.want{background:light-dark(#fff6d6,#3a3010);color:light-dark(#7a5a00,#ffd479)}.rgoal{font-size:14px;font-weight:700;background:light-dark(#fff6d6,#3a3010);color:light-dark(#6b4f00,#ffd479);border-radius:12px;padding:8px 12px;margin:0 0 12px}
+.rtag.dim{background:var(--tint);color:var(--soft)}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg) scale(1.05)}75%{transform:rotate(12deg) scale(1.05)}}
+@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
 .modal .card{max-width:420px;width:100%}
 .mlist{display:grid;gap:8px}
@@ -530,7 +540,7 @@ function qCard(el,q,num,rerender,inReview){
   el.querySelector('#chk').onclick=()=>{const r=a.resp;
    const empty=q.type==='write'?!((r&&r.trim())||(S.pad[q.id]||[]).length):q.type==='grid'?false:q.type==='mc'?!r:q.type==='multi'?!(r&&r.length):!(r&&blanksOf(q).every((_,j)=>String(r[j]??'').trim()));
    if(empty&&!el.querySelector('.warn')){const p=document.createElement('p');p.className='warn fix';p.style.color='var(--bad)';p.textContent='Some answers are empty. Tap “Check answer” again to check anyway.';el.querySelector('#chk').after(p);return}
-   const ok=grade(q,r).ok;a.st=ok?(a.retry?'fixed':'ok'):'wrong';save();rerender();
+   const ok=grade(q,r).ok;if(q.type==='match'&&a.fs===undefined&&!a.retry)a.fs=q.pairs.filter(p=>(r||{})[p.id]===p.id).length/q.pairs.length;a.st=ok?(a.retry?'fixed':'ok'):'wrong';save();rerender();
    setTimeout(()=>{const f=el.querySelector('.fb');if(f)f.scrollIntoView({behavior:'smooth',block:'nearest'})},50)};
  }else{const ag=el.querySelector('#again');if(ag)ag.onclick=()=>{S.ans[q.id]={st:'draft',resp:q.type==='write'?a.resp:null,retry:q.type!=='write'};save();
   if(inReview)go({v:'quiz',sec:q.sec,i:qsOf(q.sec).indexOf(q)});else rerender()}}
@@ -586,6 +596,45 @@ function padInit(el,id){const cv=el.querySelector('canvas'),bx=el.querySelector(
  el.querySelector('[data-t=po]').onclick=()=>{const on=!fingerOK();S.tool.po=!on;if(on)S.tool.pen=false;save();setTA()};}
 
 window.__Q=Q;window.__grade=grade;window.__target=gridTarget;
+/* ---------- mystery-box rewards (shared by all subjects on this site) ---------- */
+{
+const RKEY='p4-rewards-v2',NOREWARD=['e7'];
+const POOL=[['Cash',20,20],['Cash',50,10],['Cash',100,10],['Cash',200,5],['Cash',300,5],['Cash',500,3],['Cash',1000,2],['Robux',100,10],['Robux',200,10],['Robux',500,5],['Robux',1000,2]];
+const rSave=r=>{try{localStorage.setItem(RKEY,JSON.stringify(r))}catch(e){}};
+const rLoad=()=>{let r=null;try{r=JSON.parse(localStorage.getItem(RKEY)||'null')}catch(e){}if(r&&Array.isArray(r.left)&&r.left.length===POOL.length)return r;let o=null;try{o=JSON.parse(localStorage.getItem('p4-rewards-v1')||'null')}catch(e){}const opened=(o&&o.opened)||[],earned=(o&&o.earned)||{};const left=POOL.map(([t,a,n])=>Math.max(0,n-opened.filter(x=>x.t===t&&x.a===a).length));r={left,opened,earned};rSave(r);return r};
+const prizeTxt=(t,a)=>t==='Cash'?`💵 ${a} บาท`:`🎮 ${a} Robux`;
+const appName=(document.querySelector('header h1')?.firstChild?.textContent||document.title).trim();
+/* first-try score of a topic: fraction 0..1, or null if not finished */
+function firstTry(sec){const qs=Q.filter(q=>q.sec===sec);if(!qs.length||!qs.every(q=>{const s=(S.ans[q.id]||{}).st;return s&&s!=='draft'}))return null;
+ if(qs.length===1&&qs[0].type==='match'){const a=S.ans[qs[0].id]||{};return typeof a.fs==='number'?a.fs:(a.st==='ok'?1:0)}
+ return qs.filter(q=>S.ans[q.id].st==='ok').length/qs.length}
+function rState(sec){if(NOREWARD.includes(sec))return{s:'none'};const k=KEY+':'+sec,r=rLoad();if(r.earned[k])return{s:'opened',p:r.opened.find(o=>o.k===k)};
+ const f=firstTry(sec);if(f===null)return{s:'notdone'};return f>=0.8-1e-9?{s:'ready',f}:{s:'low',f}}
+function openBox(sec,done){const k=KEY+':'+sec,r=rLoad();if(r.earned[k])return done();
+ const total=r.left.reduce((a,b)=>a+b,0);if(!total){showBox(null);return}
+ let x=Math.floor(Math.random()*total),i=0;while(x>=r.left[i]){x-=r.left[i];i++}
+ r.left[i]--;const [t,a]=POOL[i],secName=(SECS.find(s=>s.id===sec)||{}).name||sec;
+ const rec={k,d:Date.now(),app:appName,topic:secName,t,a};r.opened.push(rec);r.earned[k]=1;rSave(r);/* saved BEFORE the reveal: refreshing cannot re-roll */
+ showBox(rec,done)}
+function showBox(rec,done){const m=document.createElement('div');m.className='modal';
+ m.innerHTML=`<div class="card rbox"><div class="gift">🎁</div><p class="rmsg">กำลังเปิดกล่อง…</p></div>`;document.body.appendChild(m);
+ setTimeout(()=>{const c=m.querySelector('.rbox');c.innerHTML=rec?`<div class="gift open">${rec.t==='Cash'?'💵':'🎮'}</div><p class="rmsg">ยินดีด้วย! ได้รางวัล</p><p class="rprize">${prizeTxt(rec.t,rec.a)}</p><p class="stat">${rec.topic} · ${appName}</p><button class="btn" id="rok">เก็บรางวัล ✓</button>`
+  :`<p class="rmsg">กล่องทั้ง ${POOL.reduce((a,p)=>a+p[2],0)} กล่องถูกเปิดหมดแล้ว</p><button class="btn" id="rok">ตกลง</button>`;c.querySelector('#rok').onclick=()=>{m.remove();done&&done()}},matchMedia('(prefers-reduced-motion:reduce)').matches?200:1600);}
+function panel(sec){const st=rState(sec);if(st.s==='none'||st.s==='notdone')return '';const pct=v=>Math.round(v*100)+'%';
+ if(st.s==='ready')return `<div class="rpanel ready"><div class="gift sm">🎁</div><div><b>ได้ถูกตั้งแต่ครั้งแรก ${pct(st.f)}</b> — ถึง 80% แล้ว! เปิดกล่องสุ่มได้ 1 กล่อง<br><button class="btn sun" data-open="${sec}">🎁 เปิดกล่องสุ่ม!</button></div></div>`;
+ if(st.s==='opened')return `<div class="rpanel got"><div class="gift sm">${st.p&&st.p.t==='Cash'?'💵':'🎮'}</div><div><b>รางวัลจากหัวข้อนี้:</b> ${st.p?prizeTxt(st.p.t,st.p.a):'เปิดแล้ว'}<br><span class="stat">แต่ละหัวข้อเปิดกล่องได้ 1 ครั้ง · ดูรางวัลทั้งหมดที่หน้า All subjects</span></div></div>`;
+ return `<div class="rpanel low"><div class="gift sm">🔒</div><div><b>ได้ถูกตั้งแต่ครั้งแรก ${pct(st.f)}</b> — ต้องได้ 80% ขึ้นไปจึงจะได้กล่องสุ่ม<br><span class="stat">ทบทวนข้อที่ผิด แล้วกด Reset หัวข้อนี้ที่หน้า Home เพื่อลองทำใหม่ทั้งหัวข้อ</span></div></div>`}
+function need(sec){const qs=Q.filter(q=>q.sec===sec),m=qs.length===1&&qs[0].type==='match',n=m?qs[0].pairs.length:qs.length;return{n,k:Math.ceil(n*0.8-1e-9),u:m?'คู่':'ข้อ'}}
+const _quiz=quiz;quiz=function(v){_quiz(v);const st=rState(v.sec);if(st.s!=='notdone')return;const nd=need(v.sec),done=Q.filter(q=>q.sec===v.sec&&(S.ans[q.id]||{}).st&&S.ans[q.id].st!=='draft'),ok=Q.filter(q=>q.sec===v.sec&&(S.ans[q.id]||{}).st==='ok').length,wrong=done.length-ok,maxWrong=nd.n-nd.k;
+ const top=app.querySelector('.qtop');if(top)top.insertAdjacentHTML('afterend',`<div class="rgoal">🎁 เป้าหมาย: ตอบถูกครั้งแรก <b>${nd.k} จาก ${nd.n} ${nd.u}</b> ขึ้นไป → ได้เปิดกล่องสุ่ม${nd.u==='ข้อ'?` · ตอนนี้ถูก ${ok} ผิด ${wrong} ${wrong>maxWrong?'(หัวข้อนี้ไม่ได้กล่องแล้ว ลองใหม่ด้วย Reset)':`(ผิดได้อีก ${maxWrong-wrong} ข้อ)`}`:''}</div>`)};
+const bindOpen=root=>root.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openBox(b.dataset.open,()=>render()));
+const _home=home,_summary=summary;
+home=function(){_home();SECS.forEach(s=>{const b=app.querySelector(`[data-s="${s.id}"]`);if(!b)return;const st=rState(s.id),card=b.closest('.sc');
+ const nd=need(s.id),tag=st.s==='ready'?`<button class="btn sun" data-open="${s.id}">🎁 เปิดกล่องสุ่ม!</button>`:st.s==='opened'?`<span class="rtag">🎁 ได้ ${st.p?prizeTxt(st.p.t,st.p.a):'รางวัลแล้ว'}</span>`:st.s==='none'?'':st.s==='low'?`<span class="rtag dim">🔒 ได้ถูกครั้งแรก ${Math.round(st.f*nd.n)}/${nd.n} ${nd.u} · ต้องได้ ${nd.k} ${nd.u} จึงจะได้กล่อง</span>`:`<span class="rtag want">🎁 ตอบถูกครั้งแรก <b>${nd.k} จาก ${nd.n} ${nd.u}</b> ขึ้นไป → ได้เปิดกล่องสุ่ม 1 กล่อง</span>`;
+ if(tag)card.insertAdjacentHTML('beforeend',`<div>${tag}</div>`)});bindOpen(app)};
+summary=function(sec){_summary(sec);const c=app.querySelector('.card .actions');if(c){c.insertAdjacentHTML('beforebegin',panel(sec));bindOpen(app)}};
+}
+
 render();
 }
 </script>
