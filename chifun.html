@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chinese Fun vocabulary</title>
+<meta name="claude:search" content="A Chinese vocabulary memory quiz about animals and the zoo: pets and farm animals, describing words, wild animals and zoo words. All words are on one board: the pupil taps a Chinese word with its pinyin, then taps its Thai meaning to make a pair, then checks the answers. A speaker button reads words aloud.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12141a);--ink:light-dark(#15171c,#eef0f5);--soft:light-dark(#5b6170,#a7adbb);--line:light-dark(#d9dce4,#323745);--card:light-dark(#ffffff,#1b1e26);--tint:light-dark(#f3f5fb,#1f232c);--blue:#1d3fbf;--blue2:light-dark(#2f5fe0,#7d9dff);--sun:#ffc83d;--good:light-dark(#11804a,#4fd18b);--goodbg:light-dark(#e4f6ec,#15301f);--bad:light-dark(#c62d1f,#ff7a6b);--badbg:light-dark(#fdeceb,#3a1a17);--dash:#e0452b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--blue);color:#fff;padding:14px 16px}
+header .in{max-width:900px;margin:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:24px;line-height:1.1;margin:0;font-weight:900;flex:1}
+header h1 small{display:block;font-size:14px;font-weight:600;opacity:.85}
+.hbtn{background:rgba(255,255,255,.15);border:0;border-radius:12px;padding:10px 14px;min-height:44px;color:#fff;font-weight:800}
+main{max-width:900px;margin:auto;padding:16px}
+.btn{border:0;border-radius:14px;padding:12px 18px;min-height:48px;font-weight:800;background:var(--blue2);color:#fff}
+.btn.sec{background:var(--tint);color:var(--ink);border:1.5px solid var(--line)}
+.btn.sun{background:var(--sun);color:#1a1500}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+</style>
+<header><div class="in"><h1 id="ttl">Chinese Fun · 中文<small>สัตว์ · ท่องศัพท์จีน</small></h1><a class="hbtn" id="menu" href="./" hidden style="text-decoration:none;align-items:center">☰ All subjects</a><button class="hbtn" id="home" hidden>⌂ Home</button></div></header>
+<style>
+.secs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.sc{border:1.5px solid var(--line);border-radius:20px;padding:16px;background:var(--card);display:grid;gap:10px}
+.sc h2{margin:0;font-size:22px;line-height:1.15}
+.sc .sub{color:var(--soft);font-size:14px;font-weight:700}
+.bar{height:12px;border-radius:9px;background:var(--tint);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.stat{font-size:14px;color:var(--soft)}
+.hero{display:grid;gap:8px;margin:4px 0 18px}
+.hero h2{font-size:32px;line-height:1.05;margin:0;font-weight:900}
+.hero p{margin:0;color:var(--soft)}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.qtop b{font-size:15px;color:var(--soft)}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.dots button{width:36px;height:36px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-size:14px;font-weight:800}
+.dots .ok{background:var(--good);border-color:var(--good);color:#fff}
+.dots .wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.dots .fixed{background:var(--goodbg);border-color:var(--good);color:var(--good)}
+.dots .draft{border-color:var(--blue2)}
+.dots .cur{outline:3px solid var(--sun);outline-offset:1px}
+.card{border:1.5px solid var(--line);border-radius:20px;padding:18px;background:var(--card)}
+.qn{font-weight:900;color:var(--blue2);font-size:15px}
+.qt{font-size:20px;font-weight:700;line-height:1.4;margin:4px 0 14px}
+.qt small{display:block;font-size:16px;font-weight:600;color:var(--soft);margin-top:6px}
+.figbox{display:flex;justify-content:center;margin:6px 0 16px}
+.figbox svg{width:100%;max-width:460px;height:auto}
+svg text{fill:var(--ink);font-family:Nunito,system-ui,sans-serif}
+.fig{color:var(--ink)}
+.clues{margin:0 0 14px;padding-left:22px}
+.clues li{margin:4px 0}
+</style>
+<style>
+.opts{display:grid;gap:10px}
+.opts.figs{grid-template-columns:repeat(auto-fill,minmax(min(46%,150px),1fr))}
+.opt{display:flex;align-items:center;gap:10px;text-align:left;border:2px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--card);min-height:52px;font-weight:700;position:relative}
+.figs .opt{flex-direction:column;justify-content:center;text-align:center;padding:10px}
+.opt svg{width:100%;max-width:150px;height:auto}
+.opt.big{font-size:40px;font-weight:900;justify-content:center}
+.opt.sel{border-color:var(--blue2);background:light-dark(#e9efff,#1c2647)}
+.opt.sel::after{content:"✓";position:absolute;top:6px;right:9px;color:var(--blue2);font-weight:900;font-size:18px}
+.opt.good{border-color:var(--good);background:var(--goodbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt.good::after{content:"✓";color:var(--good);position:absolute;top:6px;right:9px;font-weight:900;font-size:18px}
+.opt.bad::after{content:"✗";color:var(--bad);position:absolute;top:6px;right:9px;font-weight:900;font-size:18px}
+.opt.miss{border-color:var(--good);border-style:dashed}
+.blanks{display:grid;gap:12px}
+.blanks.figs{grid-template-columns:repeat(auto-fill,minmax(min(46%,170px),1fr))}
+.bk{border-radius:14px}
+.figs .bk{border:1.5px solid var(--line);padding:10px;text-align:center}
+.bk svg{width:100%;max-width:150px;height:auto}
+.bl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:18px;font-weight:600}
+.figs .bl{justify-content:center}
+input.in,select.in{font-size:18px;font-weight:800;min-height:46px;border:2px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--bg);width:7.5em;text-align:center}
+select.in{width:auto;min-width:6em;text-align:left}
+.in.g{border-color:var(--good);background:var(--goodbg)}
+.in.b{border-color:var(--bad);background:var(--badbg)}
+.fix{font-size:15px;font-weight:800;color:var(--good)}
+table.tb{border-collapse:collapse;width:100%;font-size:16px;min-width:500px}
+.tb th,.tb td{border:1.5px solid var(--line);padding:6px;text-align:center}
+.tb th{background:var(--tint);font-weight:800}
+.tb td:first-child{text-align:left;font-weight:700;background:var(--tint)}
+.tb input.in{width:100%;max-width:5.5em;padding:4px;min-height:40px}
+.tb .fix{display:block;font-size:13px}
+.scroll{overflow-x:auto}
+</style>
+<style>
+.gwrap{display:flex;justify-content:center;margin:4px 0 8px}
+.grid{position:relative;display:grid;border:2px solid var(--ink);touch-action:manipulation;user-select:none}
+.grid .c{border:1px solid light-dark(#b9bfcc,#4a5060);background:var(--bg);aspect-ratio:1;position:relative;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:15px;padding:0}
+.grid .c.g0{background:var(--ink);cursor:default}
+.grid .c.lab{background:#fff2c2;color:#15171c}
+.grid .c.u{background:var(--blue2)}
+.grid .c.miss{box-shadow:inset 0 0 0 4px var(--good);background:var(--goodbg)}
+.grid .c.extra{background:var(--bad)}
+.grid .c.extra::after{content:"✗";color:#fff}
+.grid .c.okc{background:var(--good)}
+.grid svg.ln{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.legend{font-size:14px;color:var(--soft);text-align:center}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin:0 4px 0 10px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;justify-content:space-between}
+.fb{margin-top:16px;border-radius:16px;padding:14px 16px;border:2px solid}
+.fb.ok{border-color:var(--good);background:var(--goodbg)}
+.fb.no{border-color:var(--bad);background:var(--badbg)}
+.fb h3{margin:0 0 6px;font-size:20px}
+.fb.ok h3{color:var(--good)}.fb.no h3{color:var(--bad)}
+.ex{line-height:1.6}
+.ex p{margin:6px 0}
+.ex ul,.ex ol{margin:6px 0;padding-left:22px}
+.ex b{color:var(--ink)}
+table.mul{font-family:ui-monospace,Menlo,monospace;font-size:22px;border-collapse:collapse;margin:8px 0}
+.mul td{width:1.3em;text-align:center;padding:0 2px}
+.mul .cr td{font-size:14px;color:var(--bad);font-weight:800;height:18px}
+.mul .rs td{border-top:2px solid var(--ink);font-weight:900;color:var(--blue2)}
+</style>
+<style>
+.pad{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;margin-top:18px;border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
+.ptools{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:8px;background:var(--tint);border-bottom:1.5px solid var(--line)}
+.ptools b{font-size:15px;margin-right:auto;padding-left:4px}
+.ptools button{min-width:44px;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:800;font-size:15px;padding:0 10px}
+.ptools button.on{border-color:var(--blue2);box-shadow:inset 0 0 0 2px var(--blue2)}
+.ptools .sw{width:22px;height:22px;border-radius:50%;display:inline-block;vertical-align:middle}
+.pbox{position:relative;overflow:hidden;background-color:#fff;background-image:linear-gradient(#dfe5f2 1px,transparent 1px),linear-gradient(90deg,#dfe5f2 1px,transparent 1px);background-size:28px 28px}
+.pbox canvas{position:absolute;left:0;top:0;width:100%;touch-action:none;display:block}
+.mcount{font-size:15px;color:var(--soft);margin-bottom:8px}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:10px}.mcol{display:grid;gap:8px;align-content:start}
+.mt{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;text-align:left;border:2px solid var(--line);border-radius:14px;padding:8px 12px;background:var(--card);min-height:56px;font-weight:700;font-size:16px}
+.mt .hz{font-size:26px}.mt .py{font-size:14px}
+.mt.sel{border-color:var(--blue2);box-shadow:0 0 0 3px var(--sun)}
+.mt.paired{border-color:var(--pc);background:color-mix(in srgb,var(--pc) 16%,var(--card))}
+.mt .mn{font-style:normal;position:absolute;top:-8px;right:-6px;background:var(--pc,#888);color:#fff;border-radius:10px;font-size:12px;padding:1px 7px}
+.mt.good{border-color:var(--good);background:var(--goodbg)}.mt.bad{border-color:var(--bad);background:var(--badbg)}
+.mfix{flex-basis:100%;font-size:13px;color:var(--good);font-weight:800}
+.wlist{display:grid;gap:6px}.wlist div{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.wlist .hz{font-size:24px}
+.hz{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:34px;font-weight:700;line-height:1.3}
+.qt .hz{display:block;font-size:56px;margin-top:8px}.qt small+.hz{display:block}
+.opt .hz{font-size:32px}.opt .py,.py{color:var(--blue2);font-weight:800}
+.say{border:0;background:var(--tint);border-radius:12px;min-width:44px;min-height:44px;font-size:22px;vertical-align:middle;margin-left:6px}
+.wcard{background:var(--tint);border-radius:14px;padding:12px 14px;line-height:1.7}.wcard .hz{font-size:40px}.wcard .exl .hz{font-size:24px}.exl{margin-top:6px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
+.modal .card{max-width:420px;width:100%}
+.mlist{display:grid;gap:8px}
+.mi{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--card);text-align:left;min-height:52px;width:100%}
+.mi .tag{font-size:12px;font-weight:800;border-radius:8px;padding:2px 8px;color:#fff;background:var(--bad);white-space:nowrap}
+.mi .tag.f{background:var(--good)}
+.big{font-size:44px;font-weight:900;line-height:1}
+.note{font-size:14px;color:var(--soft);margin-top:18px}
+</style>
+<main id="app"></main>
+<script>
+{
+/* ---------- storage ---------- */
+const KEY='p4-chifun-v3';
+let S={ans:{},pad:{},view:{v:'home'},tool:{c:'#15171c',er:false,po:false}};
+try{const t=localStorage.getItem(KEY);if(t)Object.assign(S,JSON.parse(t))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- drawing helpers ---------- */
+const sv=(inner,vb='0 0 120 100')=>`<svg class="fig" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+const P=(pts,f='none')=>`<polygon points="${pts}" fill="${f}" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>`;
+const L=(x1,y1,x2,y2,d)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" stroke-width="2.2" ${d?'stroke-dasharray="4 4"':''}/>`;
+const DL=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#e0452b" stroke-width="2.4" stroke-dasharray="5 4"/>`;
+const T=(x,y,t,s=12,a='middle')=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="800" text-anchor="${a}">${t}</text>`;
+const F={
+ trap:P('20,80 100,80 80,25 40,25'),
+ rtri:P('30,85 30,15 78,85'),
+ arrowUp:P('60,10 95,45 75,45 75,90 45,90 45,45 25,45'),
+ letF:P('35,10 90,10 90,25 52,25 52,42 80,42 80,57 52,57 52,90 35,90'),
+ para:P('12,80 42,20 108,20 78,80'),
+ heart:`<path d="M60 88 C22 62 10 38 28 22 C42 11 56 18 60 30 C64 18 78 11 92 22 C110 38 98 62 60 88Z" fill="none" stroke="currentColor" stroke-width="2.5"/>`,
+ square:P('25,15 95,15 95,85 25,85'),
+ rect:P('12,28 108,28 108,72 12,72'),
+ iso:P('60,10 95,88 25,88'),
+ equi:P('60,12 104,88 16,88'),
+ letE:P('30,10 90,10 90,26 48,26 48,42 80,42 80,58 48,58 48,74 90,74 90,90 30,90'),
+ arrowR:P('10,40 66,40 66,18 110,50 66,82 66,60 10,60'),
+};
+/* cuboid helper */
+function box(x,y,w,h,dx,dy){const A=[x,y],B=[x+w,y],C=[x+w,y+h],D=[x,y+h],a=[x+dx,y-dy],b=[x+w+dx,y-dy],c=[x+w+dx,y+h-dy],d=[x+dx,y+h-dy];
+ const l=(p,q,dd)=>L(p[0],p[1],q[0],q[1],dd);
+ return l(A,B)+l(B,C)+l(C,D)+l(D,A)+l(A,a)+l(B,b)+l(C,c)+l(a,b)+l(b,c)+l(D,d,1)+l(d,a,1)+l(d,c,1);}
+const SOL={
+ cube:sv(box(22,38,52,52,26,24)),
+ cuboid:sv(box(10,45,72,38,26,20)),
+ cyl:sv(`<ellipse cx="60" cy="20" rx="34" ry="10" fill="none" stroke="currentColor" stroke-width="2.2"/>`+L(26,20,26,80)+L(94,20,94,80)+`<path d="M26 80 A34 10 0 0 0 94 80" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M26 80 A34 10 0 0 1 94 80" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 4"/>`),
+ cone:sv(L(60,8,25,82)+L(60,8,95,82)+`<path d="M25 82 A35 10 0 0 0 95 82" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M25 82 A35 10 0 0 1 95 82" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 4"/>`),
+ pyr:sv(L(15,82,80,82)+L(80,82,106,62)+L(60,10,15,82)+L(60,10,80,82)+L(60,10,106,62)+L(60,10,41,62,1)+L(15,82,41,62,1)+L(41,62,106,62,1)),
+ prism:sv(P('14,88 56,88 35,52')+L(35,52,85,24)+L(56,88,106,60)+L(85,24,106,60)+L(14,88,64,60,1)+L(64,60,106,60,1)+L(64,60,85,24,1)),
+};
+function net(cells){const s=18,xs=cells.map(c=>c[0]),ys=cells.map(c=>c[1]),w=(Math.max(...xs)+1)*s,h=(Math.max(...ys)+1)*s;
+ return sv(cells.map(([x,y])=>`<rect x="${x*s+2}" y="${y*s+2}" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2"/>`).join(''),`0 0 ${w+4} ${h+4}`);}
+
+/* charts */
+function chart(c){
+ const W=c.w||400,H=c.h||260,Lx=c.yl?58:44,R=W-14,Tp=34,B=H-(c.xl?48:30);
+ const sy=v=>B-(v/c.max)*(B-Tp),n=c.x.length,bw=(R-Lx)/n,cx=i=>Lx+bw*(i+.5);
+ let s=`<text x="${(Lx+R)/2}" y="18" font-size="15" font-weight="900" text-anchor="middle">${c.t}</text>`;
+ const mi=c.minor||c.step;
+ for(let v=0;v<=c.max+1e-9;v+=mi){const y=sy(v),mj=Math.abs(v/c.step-Math.round(v/c.step))<1e-9;
+  s+=`<line x1="${Lx-(mj?6:3)}" x2="${Lx}" y1="${y}" y2="${y}" stroke="currentColor" stroke-width="1.5"/>`;
+  if(mj){s+=`<line x1="${Lx}" x2="${R}" y1="${y}" y2="${y}" stroke="currentColor" stroke-opacity=".13"/>`+T(Lx-9,y+4,v,12,'end')}}
+ if(c.guide!==false)c.y.forEach((v,i)=>{if(v>0)s+=`<line x1="${Lx}" x2="${cx(i)}" y1="${sy(v)}" y2="${sy(v)}" stroke="currentColor" stroke-opacity=".55" stroke-dasharray="3 3"/>`});
+ if(c.type==='bar')c.y.forEach((v,i)=>{s+=`<rect x="${cx(i)-bw*.28}" y="${sy(v)}" width="${bw*.56}" height="${B-sy(v)}" fill="#5b6fb8"/>`});
+ else{s+=`<polyline points="${c.y.map((v,i)=>cx(i)+','+sy(v)).join(' ')}" fill="none" stroke="currentColor" stroke-width="2.4"/>`;
+  c.y.forEach((v,i)=>{s+=`<circle cx="${cx(i)}" cy="${sy(v)}" r="4" fill="currentColor"/><line x1="${cx(i)}" x2="${cx(i)}" y1="${B}" y2="${B+5}" stroke="currentColor" stroke-width="1.5"/>`})}
+ c.x.forEach((t,i)=>{s+=T(cx(i),B+19,t,12)});
+ s+=`<line x1="${Lx}" y1="${Tp-6}" x2="${Lx}" y2="${B}" stroke="currentColor" stroke-width="2"/><line x1="${Lx}" y1="${B}" x2="${R}" y2="${B}" stroke="currentColor" stroke-width="2"/>`;
+ if(c.yl)s+=`<text transform="translate(14 ${(Tp+B)/2}) rotate(-90)" font-size="12" font-weight="800" text-anchor="middle">${c.yl}</text>`;
+ if(c.xl)s+=T((Lx+R)/2,H-8,c.xl,12);
+ return `<svg class="fig" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+}
+
+/* ---------- multiplication working ---------- */
+function mulTable(a,b){const ds=String(a).split('').map(Number),n=ds.length;let carry=0,carries=[],res=[],steps=[];
+ for(let i=n-1;i>=0;i--){const v=ds[i]*b+carry,pl=['ones','tens','hundreds','thousands','ten thousands'][n-1-i];
+  steps.push(`<li><b>${pl}:</b> ${ds[i]} × ${b}${carry?` + ${carry} (carried)`:''} = ${v}. Write <b>${v%10}</b>${Math.floor(v/10)?`, carry <b>${Math.floor(v/10)}</b>`:''}.</li>`);
+  carries[i]=carry;res.unshift(v%10);carry=Math.floor(v/10);}
+ if(carry){res.unshift(carry);steps.push(`<li>Nothing left to multiply, so write the carried <b>${carry}</b> in front.</li>`)}
+ const W=Math.max(res.length,n+1),pad=(arr,len)=>Array(len-arr.length).fill('').concat(arr);
+ const cr=pad(ds.map((_,i)=>i<n-1&&carries[i+1]?carries[i+1]:'').concat(['']).slice(1),W);
+ /* carry shown above the digit it is added to */
+ const crow=pad(ds.map((_,i)=>carries[i]||''),W);
+ const row=a=>'<tr>'+a.map(x=>`<td>${x}</td>`).join('')+'</tr>';
+ const t=`<table class="mul"><tr class="cr">${crow.map(x=>`<td>${x}</td>`).join('')}</tr>${row(pad(ds,W))}${row(pad(['×',b],W))}<tr class="rs">${pad(res,W).map(x=>`<td>${x}</td>`).join('')}</tr></table>`;
+ return {t,steps:`<ol>${steps.join('')}</ol>`,v:a*b};}
+function mulEx(a,b){const m=mulTable(a,b);return `<p>Line up the numbers and multiply each digit by <b>${b}</b>, starting from the ones. Small red numbers are the carries.</p>${m.t}${m.steps}<p>So ${a} × ${b} = <b>${m.v}</b>.</p><p>Check: ${a} is about ${Math.round(a/1000)*1000}, and ${Math.round(a/1000)*1000} × ${b} = ${Math.round(a/1000)*1000*b}, which is close to ${m.v}. ✓</p>`;}
+function tensEx(x,y){/* y is a multiple of 10 */const t=y/10,m=mulTable(x,t);
+ return `<p>${y} = ${t} × 10, so ${x} × ${y} = ${x} × ${t} × 10.</p><p><b>Step 1:</b> work out ${x} × ${t}.</p>${m.t}${m.steps}<p><b>Step 2:</b> multiply by 10 by adding a zero: ${m.v} × 10 = <b>${m.v*10}</b>.</p>`;}
+
+const mir=(l,R,C)=>([r,c])=>l.t==='v'?[r,2*l.at-1-c]:l.t==='h'?[2*l.at-1-r,c]:l.t==='d'?[c,r]:[R-1-c,C-1-r];
+const k=([r,c])=>r+','+c;
+function gridTarget(G){const m=mir(G.line,G.rows,G.cols),s=new Set(G.given.map(k));G.given.forEach(p=>s.add(k(m(p))));return s;}
+/* ---------- questions ---------- */
+const SECS=[{id:'m',name:'จับคู่คำศัพท์ สัตว์',sub:'25 คำ · จับคู่ตัวจีนกับความหมาย'},];
+const Q=[],cnt={};
+const add=(sec,o)=>{cnt[sec]=(cnt[sec]||0)+1;Q.push(Object.assign({sec,id:sec+cnt[sec]},o))};
+const YN=['Yes','No'];
+/* ---------- science helpers ---------- */
+const hashS=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+const shuf=(arr,seed)=>{let a=arr.slice(),t=seed>>>0;const rnd=()=>{t=t+0x6D2B79F5>>>0;let r=Math.imul(t^t>>>15,1|t);r^=r+Math.imul(r^r>>>7,61|r);return((r^r>>>14)>>>0)/4294967296};for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const nextId=sec=>sec+((cnt[sec]||0)+1);
+/* MC: first option is correct; options are shuffled per question */
+const MC=(sec,q,opts,ex,o={})=>{const id=nextId(sec);const os=opts.map((t,i)=>typeof t==='string'?{id:'o'+i,t}:{id:'o'+i,...t});add(sec,Object.assign({type:'mc',q,opts:o.keep?os:shuf(os,hashS(id)),ans:'o0',ex},o))};
+/* MU: tick all — right[] then wrong[] */
+const MU=(sec,q,right,wrong,ex,o={})=>{const id=nextId(sec);const os=right.concat(wrong).map((t,i)=>typeof t==='string'?{id:'o'+i,t}:{id:'o'+i,...t});add(sec,Object.assign({type:'multi',q:q+'<small>Tick all that are correct.</small>',opts:shuf(os,hashS(id)),ans:right.map((_,i)=>'o'+i),ex},o))};
+const TF2=['True','False'];
+const TF=(sec,q,st,ex,ch=TF2)=>add(sec,{type:'fill',q,blanks:st.map(([t,a])=>({pre:t,ch,a:[a]})),ex});
+const SEL=(sec,q,bl,ex,o={})=>add(sec,Object.assign({type:'fill',q,blanks:bl.map(([pre,ch,a,post])=>({pre,ch,a:[a],post})),ex},o));
+/* particle pictures */
+const circ=(x,y,r=6.5,f='#5b6fb8')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="#2a3570" stroke-width="1"/>`;
+const PS=()=>{let s='';for(let r=0;r<5;r++)for(let c=0;c<7;c++)s+=circ(18+c*14,22+r*14);return s};
+const PLQ=[[16,44],[29,40],[43,46],[57,41],[71,47],[85,42],[98,48],[22,57],[36,55],[50,59],[64,55],[78,60],[93,61],[15,71],[30,70],[44,73],[58,69],[72,74],[87,73],[101,75],[23,85],[37,86],[52,84],[66,87],[80,86],[95,88]];
+const PL=()=>PLQ.map(([x,y])=>circ(x,y)).join('');
+const PG=()=>[[20,20],[70,15],[100,40],[40,55],[85,80],[20,85],[55,90]].map(([x,y])=>circ(x,y)).join('');
+const fbox=s=>sv(`<rect x="4" y="4" width="112" height="92" rx="6" fill="none" stroke="currentColor" stroke-width="2"/>`+s);
+const solidPic=fbox(PS()),liquidPic=fbox(PL()),gasPic=fbox(PG());
+/* ---------- Chinese vocab generator ---------- */
+const TONES={a:'āáǎà',e:'ēéěè',i:'īíǐì',o:'ōóǒò',u:'ūúǔù',ü:'ǖǘǚǜ'};
+const TMAP={};Object.entries(TONES).forEach(([b,s])=>[...s].forEach((c,i)=>TMAP[c]=[b,i]));
+function toneVariants(py,seed){const chars=[...py],idx=chars.map((c,i)=>TMAP[c]?i:-1).filter(i=>i>=0),out=new Set();
+ let k=seed;for(let n=0;n<40&&out.size<6;n++){k=(k*1103515245+12345)>>>0;if(!idx.length)break;const i=idx[k%idx.length],[b,t]=TMAP[chars[i]],nt=(t+1+(k>>>8)%3)%4,c2=chars.slice();c2[i]=TONES[b][nt];const s=c2.join('');if(s!==py)out.add(s)}
+ return [...out];}
+const hz=t=>`<span class="hz">${t}</span>`;
+const say=t=>`<button class="say" data-say="${t.replace(/[＿_]/g,'')}" aria-label="Listen">🔊</button>`;
+const card=w=>`<div class="wcard">${hz(w.h)} ${say(w.h)}<div class="py">${w.p}</div><div>${w.t}</div>${w.ex?`<div class="exl">${hz(w.ex[0])} ${say(w.ex[0])} <span class="py">${w.ex[1]}</span> — ${w.ex[2]}</div>`:''}</div>`;
+function pick(list,n,seed,f=()=>true){return shuf(list.filter(f),seed).slice(0,n)}
+function vocab(sec,words,all){
+ words.forEach(w=>{const others=all.filter(o=>o!==w),sd=hashS(w.h+sec);
+  MC(sec,`คำนี้แปลว่าอะไร?<br>${hz(w.h)}<span class="py" style="font-size:24px">${w.p}</span> ${say(w.h)}`,[w.t,...pick(others,4,sd+1,o=>o.t!==w.t).map(o=>o.t)],card(w));
+ });}
+
+function matchQ(W){const pairs=W.map((w,i)=>({id:'w'+i,h:w.h,p:w.p,r:w.t}));
+ add('m',{type:'match',q:'จับคู่คำศัพท์กับความหมาย<small>แตะคำจีน แล้วแตะความหมายที่คู่กัน · แตะคู่ที่จับแล้วอีกครั้งเพื่อยกเลิก</small>',pairs,right:shuf(pairs.map(p=>p.id),hashS('match'+W.length)),
+  ex:`<p><b>คำศัพท์ทั้งหมด</b></p><div class="wlist">${W.map(w=>`<div>${hz(w.h)} ${say(w.h)} <span class="py">${w.p}</span> — ${w.t}</div>`).join('')}</div>`});}
+const W=[{"h": "猫", "p": "māo", "t": "แมว"}, {"h": "鼠", "p": "shǔ", "t": "หนู"}, {"h": "鸟", "p": "niǎo", "t": "นก"}, {"h": "兔子", "p": "tù zi", "t": "กระต่าย"}, {"h": "猪", "p": "zhū", "t": "หมู"}, {"h": "鸡", "p": "jī", "t": "ไก่"}, {"h": "可爱", "p": "kě'ài", "t": "น่ารัก"}, {"h": "美丽", "p": "měi lì", "t": "สวยงาม"}, {"h": "肥", "p": "féi", "t": "อ้วน"}, {"h": "瘦", "p": "shòu", "t": "ผอม"}, {"h": "几", "p": "jǐ", "t": "กี่"}, {"h": "些", "p": "xiē", "t": "บางส่วน"}, {"h": "大象", "p": "dà xiàng", "t": "ช้าง"}, {"h": "老虎", "p": "lǎo hǔ", "t": "เสือ"}, {"h": "猴子", "p": "hóu zi", "t": "ลิง"}, {"h": "熊猫", "p": "xióng māo", "t": "แพนด้า"}, {"h": "蛇", "p": "shé", "t": "งู"}, {"h": "鳄鱼", "p": "è yú", "t": "จระเข้"}, {"h": "动物", "p": "dòng wù", "t": "สัตว์"}, {"h": "园", "p": "yuán", "t": "สวน"}, {"h": "动物园", "p": "dòng wù yuán", "t": "สวนสัตว์"}, {"h": "表演", "p": "biǎo yǎn", "t": "แสดง, การแสดง"}, {"h": "跑来跑去", "p": "pǎo lái pǎo qù", "t": "วิ่งไปวิ่งมา"}, {"h": "条", "p": "tiáo", "t": "เส้น ผืน แผ่น (ลักษณนาม)"}, {"h": "张开", "p": "zhāng kāi", "t": "อ้าออก, เปิดออก"}];
+matchQ(W);
+/* mix question types within each topic (ids stay fixed) */
+{const ord=SECS.map(x=>x.id);const r=new Map(Q.map(q=>[q,hashS(q.id+'mix')]));Q.sort((x,y)=>ord.indexOf(x.sec)-ord.indexOf(y.sec)||r.get(x)-r.get(y))}
+/* ---------- grid logic ---------- */
+Q.filter(q=>q.type==='grid').forEach(q=>{const t=gridTarget(q.grid),n=t.size-new Set(q.grid.given.map(k)).size;
+ const how={v:'the same row, the same number of squares from the line, on the other side',h:'the same column, the same number of squares above or below the line',d:'the square you get by swapping its row and column number, across the slanted line',a:'the square directly across the slanted line, the same distance away'}[q.grid.line.t];
+ q.ex=`<p>Every shaded square needs a <b>partner</b> on the other side of the line: ${how}.</p><p>Squares on the line itself are their own partner.</p><p>Go through the shaded squares one at a time and shade each partner. You needed to shade <b>${n}</b> squares.</p><p>Green boxes show the squares that should be shaded. Red ✗ shows squares that should not be shaded.</p>`;});
+
+/* ---------- helpers ---------- */
+const MSEL={},MC_COL=['#e76f51','#2a9d8f','#d4a017','#8e7dbe','#f4a261','#3a86ff','#ff006e','#06a77d'];
+const norm=s=>String(s??'').toLowerCase().replace(/[\s,$]/g,'');
+const blanksOf=q=>q.type==='table'?q.table.rows.flat().filter(c=>typeof c==='object'):q.blanks;
+const st=id=>(S.ans[id]||{}).st;
+function grade(q,r){
+ if(q.type==='match'){const m=r||{};return{ok:q.pairs.every(p=>m[p.id]===p.id)}}
+ if(q.type==='mc')return{ok:r===q.ans};
+ if(q.type==='multi'){const a=new Set(r||[]);return{ok:a.size===q.ans.length&&q.ans.every(x=>a.has(x))}}
+ if(q.type==='grid'){const t=gridTarget(q.grid),u=new Set((r||[]).concat(q.grid.given.map(k)));return{ok:u.size===t.size&&[...t].every(x=>u.has(x))}}
+ const per=blanksOf(q).map((b,i)=>b.a.map(norm).includes(norm((r||[])[i])));return{ok:per.every(Boolean),per};}
+
+/* ---------- views ---------- */
+const app=document.getElementById('app'),homeB=document.getElementById('home');
+const go=v=>{S.view=v;save();render();scrollTo(0,0)};
+homeB.onclick=()=>go({v:'home'});
+if(/github\.io$/.test(location.hostname))document.getElementById('menu').hidden=false;
+const qsOf=sec=>Q.filter(q=>q.sec===sec);
+function render(){const v=S.view;homeB.hidden=v.v==='home';
+ if(v.v==='quiz')return quiz(v);if(v.v==='sum')return summary(v.sec);if(v.v==='rev')return review(v);home();}
+
+function counts(list){const c={ok:0,wrong:0,fixed:0,done:0};list.forEach(q=>{const s=st(q.id);if(s&&s!=='draft'){c.done++;c[s]++}});return c;}
+function home(){
+ const all=counts(Q),mist=Q.filter(q=>st(q.id)==='wrong');
+ app.innerHTML=`<div class="hero"><h2>Practise, check, fix.</h2><p>${Q.length} questions · สัตว์ · ท่องศัพท์จีน · ${all.done} answered · ${all.ok+all.fixed} correct</p><p>ทำแบบฝึกหัด ดูเฉลยทีละข้อ แล้วกลับมาทบทวนข้อที่ผิด · บันทึกอัตโนมัติ</p></div>
+ <div class="secs">${SECS.map(s=>{const qs=qsOf(s.id),c=counts(qs),w=qs.filter(q=>st(q.id)==='wrong').length,n=qs.length;
+  return `<div class="sc"><div><h2>${s.name}</h2><div class="sub">${s.sub}</div></div>
+  <div class="bar"><i style="width:${c.ok/n*100}%;background:var(--good)"></i><i style="width:${c.fixed/n*100}%;background:#7fd3a6"></i><i style="width:${c.wrong/n*100}%;background:var(--bad)"></i></div>
+  <div class="stat">${c.done}/${n} done · ✓ ${c.ok} first try${c.fixed?` · ${c.fixed} fixed`:''}${c.wrong?` · ✗ ${c.wrong} to fix`:''}</div>
+  <div class="row"><button class="btn" data-s="${s.id}">${c.done===0?'Start':c.done===n?'See results':'Continue'}</button>${w?`<button class="btn sec" data-r="${s.id}">Review mistakes (${w})</button>`:''}</div></div>`}).join('')}</div>
+ <div class="row" style="margin-top:18px">${mist.length?`<button class="btn sun" id="ra">Review all mistakes (${mist.length})</button>`:''}<button class="btn sec" id="rs">Reset progress…</button></div>
+ <p class="note">Progress is saved on this device and browser. Tap 🔊 to hear a word. Tap a Chinese word, then tap its meaning. Tap a pair again to undo.</p>`;
+ app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const qs=qsOf(b.dataset.s),c=counts(qs);
+  if(c.done===qs.length)return go({v:'sum',sec:b.dataset.s});
+  const i=qs.findIndex(q=>!st(q.id)||st(q.id)==='draft');go({v:'quiz',sec:b.dataset.s,i:Math.max(0,i)})});
+ app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>go({v:'rev',ids:qsOf(b.dataset.r).filter(q=>st(q.id)==='wrong').map(q=>q.id),i:0}));
+ const ra=document.getElementById('ra');if(ra)ra.onclick=()=>go({v:'rev',ids:mist.map(q=>q.id),i:0});
+ document.getElementById('rs').onclick=resetDlg;}
+
+function resetDlg(){const m=document.createElement('div');m.className='modal';
+ m.innerHTML=`<div class="card"><h3 style="margin-top:0">Reset progress?</h3><p>This clears answers and scratchpad drawings. It cannot be undone.</p><div class="row" style="margin-bottom:12px">${SECS.map(s=>`<button class="btn sec" data-x="${s.id}">${s.name}</button>`).join('')}</div><div class="row"><button class="btn" style="background:var(--bad)" data-x="all">Reset everything</button><button class="btn sec" data-x="">Cancel</button></div></div>`;
+ document.body.appendChild(m);m.onclick=e=>{const x=e.target.dataset?.x;if(x===undefined&&e.target!==m)return;
+  if(x){Q.filter(q=>x==='all'||q.sec===x).forEach(q=>{delete S.ans[q.id];delete S.pad[q.id]});save();render()}m.remove()};}
+
+function summary(sec){const qs=qsOf(sec),c=counts(qs),s=SECS.find(x=>x.id===sec),w=qs.filter(q=>st(q.id)==='wrong');
+ app.innerHTML=`<div class="card"><div class="qn">${s.name} · results</div><p class="big">${c.ok+c.fixed}/${qs.length}</p><p>✓ ${c.ok} correct first time${c.fixed?` · ${c.fixed} fixed after review`:''} · ✗ ${w.length} still to fix</p>
+ <div class="mlist">${qs.map((q,i)=>{const t=st(q.id);return `<button class="mi" data-i="${i}">${t==='ok'?'✅':t==='fixed'?'🟢':t==='wrong'?'❌':'⬜'} <span style="flex:1">Q${i+1}. ${strip(q.q)}</span></button>`}).join('')}</div>
+ <div class="actions">${w.length?`<button class="btn sun" id="rv">Review my mistakes (${w.length})</button>`:'<span>All correct! 🎉</span>'}<button class="btn sec" id="bh">Back to topics</button></div></div>`;
+ app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>go({v:'quiz',sec,i:+b.dataset.i}));
+ const rv=document.getElementById('rv');if(rv)rv.onclick=()=>go({v:'rev',ids:w.map(q=>q.id),i:0});
+ document.getElementById('bh').onclick=()=>go({v:'home'});}
+const strip=h=>{const d=document.createElement('div');d.innerHTML=h;d.querySelectorAll('small').forEach(x=>x.remove());const t=d.textContent.trim();return t.length>70?t.slice(0,68)+'…':t};
+
+function quiz(v){const qs=qsOf(v.sec),i=Math.min(v.i,qs.length-1),q=qs[i],s=SECS.find(x=>x.id===v.sec);
+ app.innerHTML=`<div class="qtop"><b>${s.name}</b><b>Question ${i+1} of ${qs.length}</b></div>
+ <div class="dots">${qs.map((x,j)=>`<button class="${st(x.id)||''} ${j===i?'cur':''}" data-j="${j}" aria-label="Question ${j+1}">${j+1}</button>`).join('')}</div>
+ <div id="qc"></div>
+ <div class="actions"><button class="btn sec" id="pv" ${i===0?'disabled':''}>← Back</button><button class="btn" id="nx">${i===qs.length-1?'Finish → results':'Next →'}</button></div>`;
+ app.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>go({v:'quiz',sec:v.sec,i:+b.dataset.j}));
+ document.getElementById('pv').onclick=()=>go({v:'quiz',sec:v.sec,i:i-1});
+ document.getElementById('nx').onclick=()=>go(i===qs.length-1?{v:'sum',sec:v.sec}:{v:'quiz',sec:v.sec,i:i+1});
+ qCard(document.getElementById('qc'),q,i+1,()=>quiz(v));}
+
+function review(v){const ids=v.ids.filter(id=>Q.some(q=>q.id===id));if(!ids.length)return go({v:'home'});
+ const i=Math.min(v.i,ids.length-1),q=Q.find(x=>x.id===ids[i]),s=SECS.find(x=>x.id===q.sec),n=qsOf(q.sec).indexOf(q)+1;
+ app.innerHTML=`<div class="qtop"><b>Reviewing mistakes · ${s.name} Q${n}</b><b>${i+1} of ${ids.length}</b></div><div id="qc"></div>
+ <div class="actions"><button class="btn sec" id="pv" ${i===0?'disabled':''}>← Back</button><button class="btn" id="nx">${i===ids.length-1?'Done':'Next mistake →'}</button></div>`;
+ document.getElementById('pv').onclick=()=>go({...v,i:i-1});
+ document.getElementById('nx').onclick=()=>go(i===ids.length-1?{v:'home'}:{...v,i:i+1});
+ qCard(document.getElementById('qc'),q,n,()=>review(v),true);}
+
+/* ---------- question card ---------- */
+function qCard(el,q,num,rerender,inReview){
+ const a=S.ans[q.id]||(S.ans[q.id]={st:'draft',resp:null});const done=a.st!=='draft';
+ const g=done?grade(q,a.resp):null;
+ let body='';
+ if(q.grid&&q.type==='mc')body+=`<div class="gwrap">${gridHTML(q.grid,[],true)}</div>`;
+ if(q.type==='mc'||q.type==='multi'){const figs=q.opts.some(o=>o.svg||o.big);
+  body+=`<div class="opts ${figs?'figs':''}">${q.opts.map(o=>{const sel=q.type==='mc'?a.resp===o.id:(a.resp||[]).includes(o.id);let c=sel?'sel':'';
+   if(done){const right=q.type==='mc'?q.ans===o.id:q.ans.includes(o.id);c=sel&&right?'good':sel&&!right?'bad':right?'miss':''}
+   return `<button class="opt ${c} ${o.big?'big':''}" data-o="${o.id}" ${done?'disabled':''}>${o.svg||''}<span>${o.t}</span></button>`}).join('')}</div>`;
+  if(done&&!g.ok)body+=`<p class="fix">Dashed green = correct answer${q.type==='multi'?'s you missed':''}.</p>`;}
+ if(q.type==='fill'){body+=`<div class="blanks ${q.figs?'figs':''}">${q.blanks.map((b,j)=>{const r=(a.resp||[])[j]??'',cls=done?(g.per[j]?'g':'b'):'';
+   const ctl=b.ch?`<select class="in ${cls}" data-b="${j}" ${done?'disabled':''}><option value="">choose…</option>${b.ch.map(c=>`<option ${c===r?'selected':''}>${c}</option>`).join('')}</select>`
+    :`<input class="in ${cls}" data-b="${j}" value="${String(r).replace(/"/g,'&quot;')}" ${/^\d+$/.test(b.a[0])?'inputmode="numeric"':''} autocomplete="off" ${done?'disabled':''}>`;
+   return `<div class="bk">${b.fig||''}<div class="bl">${b.pre?`<span>${b.pre}</span>`:''}${ctl}${b.post?`<span>${b.post}</span>`:''}${done&&!g.per[j]?`<span class="fix">→ ${b.a[0]}</span>`:''}</div></div>`}).join('')}</div>`;}
+ if(q.type==='table'){let j=0;body+=`<div class="scroll"><table class="tb"><tr>${q.table.head.map(h=>`<th>${h}</th>`).join('')}</tr>${q.table.rows.map(row=>'<tr>'+row.map(c=>{if(typeof c!=='object')return `<td>${c}</td>`;
+   const r=(a.resp||[])[j]??'',cls=done?(g.per[j]?'g':'b'):'';const h=`<td><input class="in ${cls}" data-b="${j}" inputmode="numeric" autocomplete="off" value="${String(r).replace(/"/g,'&quot;')}" ${done?'disabled':''}>${done&&!g.per[j]?`<span class="fix">${c.a[0]}</span>`:''}</td>`;j++;return h}).join('')+'</tr>').join('')}</table></div>`;}
+ if(q.type==='match'){const m=a.resp||{},inv={};Object.entries(m).forEach(([l,rr])=>inv[rr]=l);const order=Object.keys(m);const sel=MSEL[q.id]||{};
+  const num=l=>order.indexOf(l)+1,col=l=>MC_COL[(num(l)-1)%MC_COL.length];
+  const L=q.pairs.map(p=>{const pr=m[p.id],cls=done?(pr===p.id?'good':'bad'):pr?'paired':sel.s==='l'&&sel.id===p.id?'sel':'';const fix=done&&pr!==p.id?`<span class="mfix">→ ${p.r}</span>`:'';
+   return `<button class="mt ${cls}" data-ml="${p.id}" ${done?'disabled':''} style="${pr&&!done?'--pc:'+col(p.id):''}">${pr&&!done?`<i class="mn">${num(p.id)}</i>`:''}<span class="hz">${p.h}</span><span class="py">${p.p}</span>${fix}</button>`}).join('');
+  const R=shuf(q.pairs.map(p=>p.id),hashS('m'+(a.round||0)+q.id)).map(id=>{const p=q.pairs.find(x=>x.id===id),l=inv[id],cls=done?(l?(l===id?'good':'bad'):'bad'):l?'paired':sel.s==='r'&&sel.id===id?'sel':'';
+   return `<button class="mt ${cls}" data-mr="${id}" ${done?'disabled':''} style="${l&&!done?'--pc:'+col(l):''}">${l&&!done?`<i class="mn">${num(l)}</i>`:''}<span>${p.r}</span></button>`}).join('');
+  body+=`<div class="mcount">${done?`ถูก <b>${q.pairs.filter(p=>m[p.id]===p.id).length}</b> / ${q.pairs.length} คู่${g.ok?' 🎉':' · กด “Try this question again” เพื่อแก้เฉพาะคู่ที่ผิด'}`:`จับคู่แล้ว <b>${order.length}</b> / ${q.pairs.length}`}</div><div class="mgrid"><div class="mcol">${L}</div><div class="mcol">${R}</div></div>`}
+ if(q.type==='grid'){body+=`<div class="gwrap" id="gw">${gridHTML(q.grid,a.resp||[],false,done)}</div><div class="legend"><i style="background:var(--ink)"></i>given<i style="background:var(--blue2)"></i>you shaded${done?'<i style="box-shadow:inset 0 0 0 3px var(--good)"></i>should be shaded':''}</div>`;}
+ el.innerHTML=`<div class="card"><div class="qn">Q${num}</div><div class="qt">${q.q}</div>${q.clues?`<ul class="clues">${q.clues.map(c=>`<li>${c}</li>`).join('')}</ul>`:''}${q.fig?`<div class="figbox">${q.fig}</div>`:''}${body}
+ ${done?`<div class="fb ${g.ok?'ok':'no'}"><h3>${g.ok?(a.st==='fixed'?'Correct now! 🌟':'Correct! 🎉'):'Not quite. Here is how to do it:'}</h3><div class="ex">${q.ex}</div></div>`:''}
+ <div class="row" style="margin-top:14px">${done?(a.st==='wrong'||q.type==='match'?`<button class="btn sun" id="again">${a.st==='wrong'?'↻ Try this question again':'↻ เล่นอีกรอบ (สลับคำใหม่)'}</button>`:''):`<button class="btn sun" id="chk">Check answer ✓</button>`}</div>
+ ${q.calc?padHTML(q.id):''}</div>`;
+ const setR=r=>{a.resp=r;save()};
+ if(!done&&q.type==='match'){const tap=(s,id)=>{const m=Object.assign({},a.resp||{}),sel=MSEL[q.id];
+   const lid=s==='l'?(m[id]!==undefined?id:null):Object.keys(m).find(k=>m[k]===id);
+   if(lid&&!(sel&&sel.s!==s)){delete m[lid];MSEL[q.id]=null;setR(m);return rerender()}
+   if(sel&&sel.s!==s){const l=s==='l'?id:sel.id,r=s==='r'?id:sel.id;Object.keys(m).forEach(k=>{if(k===l||m[k]===r)delete m[k]});m[l]=r;MSEL[q.id]=null;setR(m)}
+   else MSEL[q.id]=sel&&sel.s===s&&sel.id===id?null:{s,id};rerender()};
+  el.querySelectorAll('[data-ml]').forEach(b=>b.onclick=()=>tap('l',b.dataset.ml));el.querySelectorAll('[data-mr]').forEach(b=>b.onclick=()=>tap('r',b.dataset.mr))}
+
+ if(!done){
+  el.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const id=b.dataset.o;if(q.type==='mc')setR(id);else{const s=new Set(a.resp||[]);s.has(id)?s.delete(id):s.add(id);setR([...s])}rerender()});
+  el.querySelectorAll('[data-b]').forEach(inp=>{const f=()=>{const r=(a.resp||[]).slice();r[+inp.dataset.b]=inp.value;setR(r)};inp.oninput=f;inp.onchange=f;
+   inp.onkeydown=e=>{if(e.key==='Enter'){const all=[...el.querySelectorAll('[data-b]')],n=all[all.indexOf(inp)+1];n?n.focus():inp.blur()}}});
+  if(q.type==='grid')el.querySelectorAll('.c[data-k]').forEach(c=>c.onclick=()=>{const s=new Set(a.resp||[]),kk=c.dataset.k;s.has(kk)?s.delete(kk):s.add(kk);setR([...s]);c.classList.toggle('u')});
+  el.querySelector('#chk').onclick=()=>{const r=a.resp;
+   const empty=q.type==='match'?Object.keys(r||{}).length<q.pairs.length:q.type==='grid'?false:q.type==='mc'?!r:q.type==='multi'?!(r&&r.length):!(r&&blanksOf(q).every((_,j)=>String(r[j]??'').trim()));
+   if(empty&&!el.querySelector('.warn')){const p=document.createElement('p');p.className='warn fix';p.style.color='var(--bad)';p.textContent='Some answers are empty. Tap “Check answer” again to check anyway.';el.querySelector('#chk').after(p);return}
+   const ok=grade(q,r).ok;a.st=ok?(a.retry?'fixed':'ok'):'wrong';save();rerender();
+   setTimeout(()=>{const f=el.querySelector('.fb');if(f)f.scrollIntoView({behavior:'smooth',block:'nearest'})},50)};
+ }else{const ag=el.querySelector('#again');if(ag)ag.onclick=()=>{S.ans[q.id]=q.type==='match'?(a.st==='wrong'?{st:'draft',resp:Object.fromEntries(Object.entries(a.resp||{}).filter(([l,r])=>l===r)),retry:true,round:a.round||0}:{st:'draft',resp:{},round:(a.round||0)+1}):{st:'draft',resp:null,retry:true};save();
+  if(inReview)go({v:'quiz',sec:q.sec,i:qsOf(q.sec).indexOf(q)});else rerender()}}
+ if(q.calc)padInit(el.querySelector('.pad'),q.id);}
+
+function gridHTML(G,resp,ro,done){const given=new Set(G.given.map(k)),u=new Set(resp),t=done?gridTarget(G):null,mx=Math.max(G.cols,G.rows),cs=Math.min(46,Math.floor(560/mx));
+ let cells='';for(let r=0;r<G.rows;r++)for(let c=0;c<G.cols;c++){const kk=r+','+c;let cl='c';
+  if(given.has(kk))cl+=' g0';else if(done){if(u.has(kk)&&t.has(kk))cl+=' u';else if(u.has(kk))cl+=' extra';else if(t.has(kk))cl+=' miss'}else if(u.has(kk))cl+=' u';
+  if(G.labels&&G.labels[kk]&&!given.has(kk))cl+=' lab';cells+=`<button class="${cl}" ${!given.has(kk)&&!ro&&!done?`data-k="${kk}"`:'tabindex="-1"'} aria-label="row ${r+1} column ${c+1}">${G.labels&&G.labels[kk]||''}</button>`;}
+ const l=G.line,R=G.rows,C=G.cols;let ln='';const e=.6;
+ if(l.t==='v')ln=`<line x1="${l.at}" y1="${-e}" x2="${l.at}" y2="${R+e}"/>`;else if(l.t==='h')ln=`<line x1="${-e}" y1="${l.at}" x2="${C+e}" y2="${l.at}"/>`;
+ else if(l.t==='d')ln=`<line x1="${-e}" y1="${-e}" x2="${C+e}" y2="${R+e}"/>`;else ln=`<line x1="${-e}" y1="${R+e}" x2="${C+e}" y2="${-e}"/>`;
+ return `<div class="grid" style="grid-template-columns:repeat(${C},1fr);width:min(100%,${C*cs}px)">${cells}<svg class="ln" viewBox="0 0 ${C} ${R}" preserveAspectRatio="none">${ln.replace('/>',' stroke="#e0452b" stroke-width="3" stroke-dasharray="7 5" vector-effect="non-scaling-stroke"/>')}</svg></div>`;}
+
+/* ---------- scratchpad ---------- */
+const PW=1000,PH=1400;
+function padHTML(id){const t=S.tool;return `<div class="pad"><div class="ptools"><b>✏️ Scratchpad · ทดเลข</b>
+ ${['#15171c','#1f5fd1','#d02b1f'].map(c=>`<button data-c="${c}" class="${!t.er&&t.c===c?'on':''}" aria-label="pen colour"><span class="sw" style="background:${c}"></span></button>`).join('')}
+ <button data-t="er" class="${t.er?'on':''}">Eraser</button><button data-t="un">Undo</button><button data-t="cl">Clear</button><button data-t="sz">Bigger</button><button data-t="po" class="${t.po?'on':''}" title="Ignore finger touches">Pencil only</button></div>
+ <div class="pbox"><canvas width="${PW*2}" height="${PH*2}"></canvas></div></div>`;}
+function padInit(el,id){const cv=el.querySelector('canvas'),bx=el.querySelector('.pbox'),ctx=cv.getContext('2d');ctx.scale(2,2);
+ let strokes=S.pad[id]||[],cur=null,curId=null,big=false,saveT=null;
+ const size=()=>{const w=bx.clientWidth;bx.style.height=(w*(big?1.4:0.7))+'px';cv.style.height=(w*1.4)+'px'};size();
+ const ro=new ResizeObserver(size);ro.observe(bx);
+ const drawS=s=>{ctx.globalCompositeOperation=s.e?'destination-out':'source-over';ctx.strokeStyle=s.c;ctx.lineWidth=s.w;ctx.lineCap=ctx.lineJoin='round';ctx.beginPath();const p=s.p;ctx.moveTo(p[0],p[1]);if(p.length===2)ctx.lineTo(p[0]+.1,p[1]);for(let i=2;i<p.length;i+=2)ctx.lineTo(p[i],p[i+1]);ctx.stroke();ctx.globalCompositeOperation='source-over'};
+ const redraw=()=>{ctx.clearRect(0,0,PW,PH);strokes.forEach(drawS);if(cur)drawS(cur)};redraw();
+ const persist=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{if(strokes.length)S.pad[id]=strokes;else delete S.pad[id];save()},400)};
+ const pos=e=>{const r=cv.getBoundingClientRect();return[Math.round((e.clientX-r.left)/r.width*PW*10)/10,Math.round((e.clientY-r.top)/r.height*PH*10)/10]};
+ /* finger drawing is allowed until an Apple Pencil / stylus is used, or "Pencil only" is on */
+ const fingerOK=()=>!(S.tool.po||S.tool.pen);
+ const setTA=()=>{cv.style.touchAction=fingerOK()?'none':'pan-y';el.querySelector('[data-t=po]').classList.toggle('on',!fingerOK())};setTA();
+ const start=e=>{if(e.button>0)return;
+  if(e.pointerType==='pen'){if(!S.tool.pen){S.tool.pen=true;save();setTA()}if(cur&&cur.k!=='pen'){cur=null;curId=null;redraw()}}
+  else if(e.pointerType==='touch'&&!fingerOK())return;
+  if(cur)return;/* another finger/palm while drawing: ignore */
+  e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}
+  curId=e.pointerId;cur={c:S.tool.c,w:S.tool.er?30:(e.pointerType==='pen'?3.2:4),e:S.tool.er?1:0,p:pos(e),k:e.pointerType};drawS(cur)};
+ const move=e=>{if(!cur||e.pointerId!==curId)return;e.preventDefault();const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+  ctx.globalCompositeOperation=cur.e?'destination-out':'source-over';ctx.strokeStyle=cur.c;ctx.lineWidth=cur.w;ctx.lineCap=ctx.lineJoin='round';
+  const p=cur.p;ctx.beginPath();ctx.moveTo(p[p.length-2],p[p.length-1]);(evs.length?evs:[e]).forEach(ev=>{const[x,y]=pos(ev);ctx.lineTo(x,y);p.push(x,y)});ctx.stroke();ctx.globalCompositeOperation='source-over'};
+ const end=e=>{if(!cur||e.pointerId!==curId)return;strokes.push({c:cur.c,w:cur.w,e:cur.e,p:cur.p});cur=null;curId=null;persist()};
+ cv.addEventListener('pointerdown',start,{passive:false});cv.addEventListener('pointermove',move,{passive:false});
+ cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+ /* stop iPad from scrolling, zooming or starting handwriting (Scribble) while drawing */
+ const block=ev=>{const pen=[...ev.touches].some(t=>t.touchType==='stylus');if(pen||fingerOK()||cur)ev.preventDefault()};
+ cv.addEventListener('touchstart',block,{passive:false});cv.addEventListener('touchmove',block,{passive:false});
+ cv.addEventListener('contextmenu',ev=>ev.preventDefault());
+ el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{S.tool.c=b.dataset.c;S.tool.er=false;save();el.querySelectorAll('[data-c],[data-t=er]').forEach(x=>x.classList.toggle('on',x===b))});
+ el.querySelector('[data-t=er]').onclick=e=>{S.tool.er=true;save();el.querySelectorAll('[data-c]').forEach(x=>x.classList.remove('on'));e.currentTarget.classList.add('on')};
+ el.querySelector('[data-t=un]').onclick=()=>{strokes.pop();redraw();persist()};
+ el.querySelector('[data-t=cl]').onclick=()=>{strokes=[];redraw();persist()};
+ el.querySelector('[data-t=sz]').onclick=e=>{big=!big;e.currentTarget.textContent=big?'Smaller':'Bigger';size()};
+ el.querySelector('[data-t=po]').onclick=()=>{const on=!fingerOK();S.tool.po=!on;if(on)S.tool.pen=false;save();setTA()};}
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(!b)return;e.preventDefault();e.stopPropagation();try{const u=new SpeechSynthesisUtterance(b.dataset.say);u.lang='zh-CN';u.rate=.75;const v=speechSynthesis.getVoices().find(v=>/zh[-_]CN|cmn/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(_){}} ,true);
+window.__Q=Q;window.__grade=grade;window.__target=gridTarget;
+render();
+}
+</script>
+</body>
+</html>
